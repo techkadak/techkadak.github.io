@@ -2,6 +2,170 @@
   "_schema": "See docs/SCHEMA.md",
   "apps": [
     {
+      "slug": "screenshot-tile",
+      "name": "Screenshot Tile",
+      "category": [
+        "Android Apps",
+        "Open Source/GitHub"
+      ],
+      "what": "Quick settings tile ya floating button se screenshot — bina root, partial screenshot bhi.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (GPL-3.0)",
+      "limit": null,
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/com.github.cvzi.screenshottile/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cvzi/ScreenshotTile"
+        },
+        {
+          "label": "Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.github.cvzi.screenshottile"
+        }
+      ],
+      "icon": "assets/icons/screenshot-tile.png",
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "fdroidPackage": "com.github.cvzi.screenshottile",
+      "apk_source": "fdroid:com.github.cvzi.screenshottile",
+      "package_name": "com.github.cvzi.screenshottile",
+      "added": "2026-12-02"
+    },
+    {
+      "slug": "freesound",
+      "name": "Freesound",
+      "category": [
+        "Student Tech"
+      ],
+      "what": "Lakhon free sound effects ka library — videos, games, podcasts ke liye.",
+      "pricing": "Free",
+      "priceNote": "Free (har sound ka Creative Commons license alag)",
+      "limit": "Har sound ka license (CC0 / CC-BY) check karo; download ke liye account.",
+      "platforms": "Web (browser)",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://freesound.org/"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "added": "2026-12-02"
+    },
+    {
+      "slug": "acode",
+      "name": "Acode",
+      "category": [
+        "Android Apps",
+        "Open Source/GitHub",
+        "Student Tech"
+      ],
+      "what": "Phone pe code editor: HTML, CSS, JS, Python waghera, GitHub, plugins aur terminal.",
+      "pricing": "Freemium",
+      "priceNote": "Free + paid version, open source (MIT)",
+      "limit": "Kuch features/plugins paid; free version me ads ho sakte hain.",
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://acode.foxdebug.com/"
+        },
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/com.foxdebug.acode/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/deadlyjack/Acode"
+        },
+        {
+          "label": "Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.foxdebug.acode"
+        }
+      ],
+      "icon": "assets/icons/acode.png",
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "fdroidPackage": "com.foxdebug.acode",
+      "apk_source": "fdroid:com.foxdebug.acode",
+      "package_name": "com.foxdebug.acode",
+      "added": "2026-12-02"
+    },
+    {
+      "slug": "google-fonts",
+      "name": "Google Fonts",
+      "category": [
+        "Open Source/GitHub"
+      ],
+      "what": "1,000+ free fonts — thumbnails, posters, websites me commercial use bhi free.",
+      "pricing": "Free",
+      "priceNote": "Free, open source fonts (mostly OFL)",
+      "limit": null,
+      "platforms": "Web (browser)",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://fonts.google.com/"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "added": "2026-12-02"
+    },
+    {
+      "slug": "total-commander",
+      "name": "Total Commander",
+      "category": [
+        "Android Apps"
+      ],
+      "what": "Powerful file manager: do-panel view, ZIP, FTP/LAN plugins, root — bilkul free, no ads.",
+      "pricing": "Free",
+      "priceNote": "Free, no ads",
+      "limit": "Look purana-sa; open source nahi.",
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.ghisler.android.TotalCommander"
+        },
+        {
+          "label": "Website",
+          "url": "https://www.ghisler.com/android.htm"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "package_name": "com.ghisler.android.TotalCommander",
+      "added": "2026-12-02"
+    },
+    {
       "slug": "medilog",
       "name": "MediLog",
       "category": [
