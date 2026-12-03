@@ -2,6 +2,166 @@
   "_schema": "See docs/SCHEMA.md",
   "apps": [
     {
+      "slug": "ocr-text-scanner",
+      "name": "OCR (Text Scanner)",
+      "category": [
+        "Android Apps",
+        "Open Source/GitHub",
+        "Student Tech"
+      ],
+      "what": "Photo se text nikalo (OCR) — offline, Hindi samet kai languages (Tesseract).",
+      "pricing": "Free",
+      "priceNote": "Free, open source (Apache-2.0)",
+      "limit": "Language data alag download; haath ki likhawat kam pakadta hai.",
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/io.github.subhamtyagi.ocr/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/SubhamTyagi/android-ocr"
+        }
+      ],
+      "icon": "assets/icons/ocr-text-scanner.png",
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "fdroidPackage": "io.github.subhamtyagi.ocr",
+      "apk_source": "github:SubhamTyagi/android-ocr",
+      "package_name": "io.github.subhamtyagi.ocr",
+      "added": "2026-12-03"
+    },
+    {
+      "slug": "ezgif",
+      "name": "Ezgif",
+      "category": [
+        "Student Tech"
+      ],
+      "what": "Browser me GIF banao, video ko GIF, crop/resize/compress — sab free online.",
+      "pricing": "Free",
+      "priceNote": "Free (site pe ads)",
+      "limit": "File size limit; site pe ads.",
+      "platforms": "Web (browser)",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://ezgif.com/"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "added": "2026-12-03"
+    },
+    {
+      "slug": "cpu-info",
+      "name": "CPU Info",
+      "category": [
+        "Android Apps",
+        "Open Source/GitHub"
+      ],
+      "what": "Phone ka poora hardware info: processor, RAM, battery, sensors, display — naya/second-hand phone check karne ke liye.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (Apache-2.0)",
+      "limit": null,
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/com.kgurgul.cpuinfo/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kamgurgul/cpu-info"
+        },
+        {
+          "label": "Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.kgurgul.cpuinfo"
+        }
+      ],
+      "icon": "assets/icons/cpu-info.png",
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "fdroidPackage": "com.kgurgul.cpuinfo",
+      "apk_source": "github:kamgurgul/cpu-info",
+      "package_name": "com.kgurgul.cpuinfo",
+      "added": "2026-12-03"
+    },
+    {
+      "slug": "hail",
+      "name": "Hail",
+      "category": [
+        "Android Apps",
+        "Open Source/GitHub"
+      ],
+      "what": "Faltu ya background me chalne wali apps ko freeze karo, zarurat pe ek tap se wapas.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (GPL-3.0+)",
+      "limit": "Shizuku/root/device owner jaisa setup chahiye.",
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/com.aistra.hail/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aistra0528/Hail"
+        }
+      ],
+      "icon": "assets/icons/hail.png",
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "fdroidPackage": "com.aistra.hail",
+      "apk_source": "github:aistra0528/Hail",
+      "package_name": "com.aistra.hail",
+      "added": "2026-12-03"
+    },
+    {
+      "slug": "lmms",
+      "name": "LMMS",
+      "category": [
+        "Open Source/GitHub",
+        "Paid ka FREE Jawab"
+      ],
+      "what": "Music banao PC pe: beats, melodies, samples, VST plugins — music production free me.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (GPL-2.0)",
+      "limit": "FL Studio jaisa polish nahi.",
+      "platforms": "Windows, macOS, Linux",
+      "replaces": "FL Studio",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://lmms.io/"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "added": "2026-12-03"
+    },
+    {
       "slug": "screenshot-tile",
       "name": "Screenshot Tile",
       "category": [
