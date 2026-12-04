@@ -2,6 +2,179 @@
   "_schema": "See docs/SCHEMA.md",
   "apps": [
     {
+      "slug": "sms-import-export",
+      "name": "SMS Import / Export",
+      "category": [
+        "Android Apps",
+        "Open Source/GitHub"
+      ],
+      "what": "SMS, MMS aur call logs ka backup file me — naye phone me wapas import.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (GPL-3.0+)",
+      "limit": null,
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/com.github.tmo1.sms_ie/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tmo1/sms-ie"
+        }
+      ],
+      "icon": "assets/icons/sms-import-export.png",
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "fdroidPackage": "com.github.tmo1.sms_ie",
+      "apk_source": "fdroid:com.github.tmo1.sms_ie",
+      "package_name": "com.github.tmo1.sms_ie",
+      "added": "2026-12-04"
+    },
+    {
+      "slug": "musescore",
+      "name": "MuseScore Studio",
+      "category": [
+        "Open Source/GitHub"
+      ],
+      "what": "Music notation software: sheet music likho, playback suno, PDF/MIDI export.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (GPL-3.0); musescore.com Pro alag paid",
+      "limit": null,
+      "platforms": "Windows, macOS, Linux",
+      "replaces": "Sibelius / Finale",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://musescore.org/"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "added": "2026-12-04"
+    },
+    {
+      "slug": "translate-you",
+      "name": "Translate You",
+      "category": [
+        "Android Apps",
+        "Open Source/GitHub",
+        "Student Tech"
+      ],
+      "what": "Translator jo kai free engines (LibreTranslate, Lingva waghera) use karta hai — bina tracking.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (GPL-3.0)",
+      "limit": null,
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://you-apps.github.io/"
+        },
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/com.bnyro.translate/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/you-apps/TranslateYou"
+        }
+      ],
+      "icon": "assets/icons/translate-you.png",
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "fdroidPackage": "com.bnyro.translate",
+      "apk_source": "github:you-apps/TranslateYou",
+      "package_name": "com.bnyro.translate",
+      "added": "2026-12-04"
+    },
+    {
+      "slug": "stellarium",
+      "name": "Stellarium",
+      "category": [
+        "Open Source/GitHub",
+        "Student Tech"
+      ],
+      "what": "Computer pe planetarium: aaj raat aasmaan me kaunse taare, planets, constellation dikhenge.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (GPL)",
+      "limit": "Mobile wala Stellarium app alag hai (uske kuch features paid).",
+      "platforms": "Windows, macOS, Linux, Web",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://stellarium.org/"
+        },
+        {
+          "label": "Web",
+          "url": "https://stellarium-web.org/"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "added": "2026-12-04"
+    },
+    {
+      "slug": "ppsspp",
+      "name": "PPSSPP",
+      "category": [
+        "Android Apps",
+        "Open Source/GitHub",
+        "Paid ka FREE Jawab"
+      ],
+      "what": "PSP games phone/PC pe khelo, HD graphics ke saath. Gold version paid hai, free version me bhi poora emulator.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (GPL-2.0+)",
+      "limit": "Games (ISO) ki apni legal copy honi chahiye.",
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://www.ppsspp.org/"
+        },
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/org.ppsspp.ppsspp/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hrydgard/ppsspp"
+        },
+        {
+          "label": "Play Store",
+          "url": "https://play.google.com/store/apps/details?id=org.ppsspp.ppsspp"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "fdroidPackage": "org.ppsspp.ppsspp",
+      "apk_source": "fdroid:org.ppsspp.ppsspp",
+      "package_name": "org.ppsspp.ppsspp",
+      "added": "2026-12-04"
+    },
+    {
       "slug": "ocr-text-scanner",
       "name": "OCR (Text Scanner)",
       "category": [
