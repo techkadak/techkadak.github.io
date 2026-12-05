@@ -2,6 +2,162 @@
   "_schema": "See docs/SCHEMA.md",
   "apps": [
     {
+      "slug": "keepassxc",
+      "name": "KeePassXC",
+      "category": [
+        "Open Source/GitHub"
+      ],
+      "what": "PC ka offline password manager: ek master password, saare passwords encrypted file me.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (GPL)",
+      "limit": "Sync khud karna padta hai (Drive/Syncthing).",
+      "platforms": "Windows, macOS, Linux",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://keepassxc.org/"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "transistor",
+      "name": "Transistor",
+      "category": [
+        "Android Apps",
+        "Open Source/GitHub"
+      ],
+      "what": "Simple internet radio app: duniya bhar ke radio stations search karke suno.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (MIT)",
+      "limit": null,
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://codeberg.org/y20k/transistor"
+        },
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/org.y20k.transistor/"
+        },
+        {
+          "label": "Codeberg",
+          "url": "https://codeberg.org/y20k/transistor"
+        }
+      ],
+      "icon": "assets/icons/transistor.png",
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "fdroidPackage": "org.y20k.transistor",
+      "apk_source": "fdroid:org.y20k.transistor",
+      "package_name": "org.y20k.transistor",
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "paperize",
+      "name": "Paperize",
+      "category": [
+        "Android Apps",
+        "Open Source/GitHub"
+      ],
+      "what": "Wallpaper changer: apni photos ka folder do, time ke hisaab se wallpaper khud badlega.",
+      "pricing": "Free",
+      "priceNote": "Free, open source (GPL-3.0)",
+      "limit": null,
+      "platforms": "Android",
+      "replaces": null,
+      "links": [
+        {
+          "label": "F-Droid",
+          "url": "https://f-droid.org/packages/com.anthonyla.paperize/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Anthonyy232/Paperize"
+        }
+      ],
+      "icon": "assets/icons/paperize.png",
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "fdroidPackage": "com.anthonyla.paperize",
+      "apk_source": "github:Anthonyy232/Paperize",
+      "package_name": "com.anthonyla.paperize",
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "veracrypt",
+      "name": "VeraCrypt",
+      "category": [
+        "Open Source/GitHub"
+      ],
+      "what": "Pendrive ya folder ko password-locked encrypted drive bana do — laptop chori ho to bhi data safe.",
+      "pricing": "Free",
+      "priceNote": "Free, open source",
+      "limit": "Password bhool gaye to data wapas nahi milega.",
+      "platforms": "Windows, macOS, Linux",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://veracrypt.io/"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "umang",
+      "name": "UMANG",
+      "category": [
+        "Android Apps",
+        "Student Tech"
+      ],
+      "what": "Ek app me 1,000+ government services: EPFO, scholarship, DigiLocker, gas booking, exam results waghera.",
+      "pricing": "Free",
+      "priceNote": "Free (Government of India)",
+      "limit": null,
+      "platforms": "Android, iOS, Web",
+      "replaces": null,
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://web.umang.gov.in/"
+        },
+        {
+          "label": "Play Store",
+          "url": "https://play.google.com/store/apps/details?id=in.gov.umang.negd.g2c"
+        }
+      ],
+      "icon": null,
+      "posts": [],
+      "verified": "2026-11-04",
+      "source": "queue",
+      "aiAdded": false,
+      "affiliate": "",
+      "package_name": "in.gov.umang.negd.g2c",
+      "added": "2026-12-05"
+    },
+    {
       "slug": "sms-import-export",
       "name": "SMS Import / Export",
       "category": [
