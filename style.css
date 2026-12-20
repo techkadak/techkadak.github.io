@@ -888,3 +888,164 @@ body.modal-open .bottombar{pointer-events:none}
   .ad-logo{width:40px;height:40px}
   .ad-round{width:40px;height:40px}
 }
+
+/* ===== Dark Neon poori website (2026-12-20, reference 1000156697) =====
+   Kaala background, neon-lime glow, TECH KADAK header, hero character,
+   category tiles, search bar, Latest Apps dark list cards lime Download
+   button ke saath, dark bottom nav. Fake rating/size nahi.
+   Flicker fix barkarar: background fixed composited layer (body::before)
+   par hi hai, bade panels par backdrop-blur nahi, sirf header/bottom-nav
+   par halka blur. */
+html{background:#040704;color-scheme:dark}
+:root,body.light,body:not(.light){
+  --bg:#040704; --bg2:#070c05; --panel:#0a1007; --panel2:#101a0a;
+  --card:#0a1007; --line:rgba(168,255,0,.45); --line-soft:rgba(168,255,0,.22);
+  --text:#ffffff; --muted:#c9d8bd; --faint:#93a983;
+  --shadow:0 18px 42px rgba(0,0,0,.6);
+  --glow:0 0 26px rgba(140,230,0,.45);
+}
+body,body.light{background:transparent;color:#fff;transition:none}
+body::before{background:
+  radial-gradient(460px 340px at 112% -60px,rgba(120,220,0,.34),rgba(120,220,0,0) 62%),
+  radial-gradient(400px 340px at -100px 420px,rgba(90,200,0,.20),rgba(90,200,0,0) 62%),
+  radial-gradient(440px 380px at 114% 1500px,rgba(110,220,0,.16),rgba(110,220,0,0) 62%),
+  radial-gradient(420px 360px at -110px 2600px,rgba(100,210,0,.14),rgba(100,210,0,0) 62%),
+  linear-gradient(165deg,#0b1206 0%,#050805 45%,#020402 100%)}
+/* AMOLED variant: theme toggle se aur kaala */
+body:not(.light)::before{background:
+  radial-gradient(460px 340px at 112% -60px,rgba(120,220,0,.26),rgba(120,220,0,0) 62%),
+  radial-gradient(400px 340px at -100px 900px,rgba(90,200,0,.14),rgba(90,200,0,0) 62%),
+  linear-gradient(165deg,#050805 0%,#000 60%)}
+/* surfaces: dark cards, lime glow kinari */
+.panel,.card,.trend,.popcat,.collection,.latest-sec,.newsletter,.drawer,.suggest,
+.hero-cards a,.side-daily button,.meta-grid div,.phone-frame,.limit,.article{
+  background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%,rgba(140,230,0,.06))!important;
+  border:1.5px solid rgba(168,255,0,.38)!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.20),0 0 22px rgba(120,210,0,.16),0 18px 42px rgba(0,0,0,.55)!important;
+  color:#fff}
+.panel,.latest-sec,.newsletter,.hero{backdrop-filter:none;-webkit-backdrop-filter:none}
+.card:hover,.trend:hover{border-color:rgba(198,255,77,.85)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25),0 0 30px rgba(140,230,0,.4),0 20px 44px rgba(0,0,0,.6)!important}
+/* header: dark pill, TECH KADAK verified */
+header{background:linear-gradient(120deg,rgba(28,40,18,.92),rgba(8,12,6,.94))!important;
+  border:1.5px solid rgba(198,255,77,.45);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 0 24px rgba(120,210,0,.28),0 14px 34px rgba(0,0,0,.6);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand-txt b{color:#fff;font-family:"Baloo 2","Nunito",sans-serif}
+.brand-txt b::after{content:"✓";display:inline-grid;place-items:center;width:19px;height:19px;margin-left:7px;
+  border-radius:50%;background:var(--lime);color:#0a2a00;font-size:12px;vertical-align:2px;
+  box-shadow:0 0 14px rgba(140,230,0,.7)}
+.brand-txt small{color:#b9cba4}
+.brand-logo{border:2.5px solid var(--lime);box-shadow:0 0 20px rgba(140,230,0,.55)}
+.icon-btn{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.28);color:#fff;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.5)}
+.icon-btn:hover{border-color:rgba(198,255,77,.8)}
+.topnav a{color:#dfeccf}.topnav a:hover{background:rgba(168,255,0,.14);color:#fff}
+.topnav a.on{background:linear-gradient(160deg,#dcff7d,#a8ff00 48%,#79d900);color:#0a2a00}
+.store-btn{background:linear-gradient(160deg,#dcff7d,#a8ff00 48%,#79d900);color:#0a2a00}
+/* hero: Discover Best Android Apps + character */
+.hero{background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 55%,rgba(140,230,0,.09))!important;
+  border:1.5px solid rgba(168,255,0,.45);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 0 34px rgba(120,210,0,.28),0 26px 60px rgba(0,0,0,.6)}
+.hero h1,body.light .hero h1{color:#fff;text-shadow:none;font-family:"Baloo 2","Nunito",sans-serif}
+.hero h1 em,body.light .hero h1 em{color:var(--lime);text-shadow:0 0 28px rgba(140,230,0,.65)}
+.hero p,body.light .hero p{color:#eef6e6}
+.hero-hi,body.light .hero-hi{color:#b9cba4}
+.hero .searchbox{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.30);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 14px 30px rgba(0,0,0,.5)}
+.hero .searchbox:focus-within{border-color:rgba(198,255,77,.85);box-shadow:0 0 24px rgba(140,230,0,.4)}
+.hero .searchbox input{color:#fff}
+.hero .searchbox input::placeholder{color:rgba(255,255,255,.62)}
+.searchbox kbd{border-color:rgba(255,255,255,.3);color:#c9d8bd}
+.hero-stats b,body.light .hero-stats b{color:var(--lime);text-shadow:0 0 18px rgba(140,230,0,.5)}
+.hero-stats small,body.light .hero-stats small{color:#93a983}
+.hero-char img{border:4px solid rgba(198,255,77,.8);box-shadow:0 0 46px rgba(140,230,0,.55),0 26px 54px rgba(0,0,0,.65)}
+.ring{border:3px solid rgba(168,255,0,.55);box-shadow:0 0 34px rgba(140,230,0,.45)}
+.float-badge.b1{background:linear-gradient(160deg,#dcff7d,#8fe800);color:#0a2a00}
+.float-badge.b2{background:rgba(20,34,12,.92);color:#d8ff8a;border:1.5px solid rgba(168,255,0,.6)}
+.float-badge.b3{background:linear-gradient(160deg,#ff7aa8,#ff2e7e);color:#fff}
+.hero-cards a{color:#fff}
+body.light .hero-cards b,body.light .hero-cards small{color:#fff}
+.hero-cards small{color:#b9cba4!important}
+/* buttons */
+.btn{background:linear-gradient(160deg,#dcff7d,#a8ff00 48%,#79d900);color:#0a2a00;
+  border:1.5px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 2.5px 0 rgba(255,255,255,.85),inset 0 -10px 18px rgba(60,140,0,.35),0 14px 32px rgba(120,220,0,.5)}
+.btn.ghost{background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));color:#fff;
+  border:1.5px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 12px 26px rgba(0,0,0,.5)}
+.btn.ghost:hover{border-color:rgba(198,255,77,.8)}
+/* text rang */
+.sec-head h2{color:#fff}
+.sec-head p,.card .tag,.card p,.trend small,.popcat small,.collection small,.article-body,
+.m-desc,.limit,.founder p,.newsletter p,.join p,.check-list,.foot-grid a,.foot-note,
+.foot-base,.empty,.filter-count,.meta-grid small{color:#c9d8bd!important}
+.sec-head h2::after{background:linear-gradient(90deg,var(--lime),rgba(168,255,0,0))}
+.viewall,body.light .viewall,.read-more,body.light .read-more,.popcat .pc-count,
+body.light .popcat .pc-count,.article .a-cat,body.light .article .a-cat,
+.news-msg,body.light .news-msg{color:#c6ff4d!important}
+.viewall{border:1.5px solid rgba(168,255,0,.6);border-radius:999px;padding:8px 16px;
+  background:rgba(168,255,0,.10);box-shadow:0 0 16px rgba(120,210,0,.25)}
+.tags span,body:not(.light) .tags span{background:rgba(168,255,0,.12);color:#d8ff8a;border:1px solid rgba(168,255,0,.5)}
+.trend .t-tag,body.light .trend .t-tag{border:1px solid rgba(168,255,0,.55);color:#d8ff8a}
+.trend .rank{background:linear-gradient(160deg,#dcff7d,#8fe800);color:#0a2a00;box-shadow:0 0 18px rgba(140,230,0,.55)}
+.card .ic,.trend .t-ic,.app-ic{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  border:1.5px solid rgba(255,255,255,.28)!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 12px 26px rgba(0,0,0,.55)}
+/* app cards: reference jaisi dark list, lime Download pill */
+.dl-btn{width:auto;height:auto;min-height:48px;padding:12px 22px;border-radius:999px;
+  background:linear-gradient(160deg,#dcff7d,#a8ff00 48%,#79d900);color:#0a2a00;
+  font-size:16px;font-weight:900;white-space:nowrap;
+  box-shadow:inset 0 2.5px 0 rgba(255,255,255,.85),inset 0 -8px 16px rgba(60,140,0,.35),0 12px 28px rgba(120,220,0,.5)}
+.dl-btn:hover{transform:translateY(-2px)}
+.free-badge{background:linear-gradient(160deg,#dcff7d,#8fe800);color:#0a2a00}
+.new-badge{background:linear-gradient(160deg,#ff7aa8,#ff2e7e);color:#fff}
+.fav-btn{background:rgba(255,255,255,.07);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.fav-btn.on{color:#ff5d8f;border-color:#ff5d8f}
+.chip{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.chip.on{background:linear-gradient(160deg,#dcff7d,#8fe800);color:#0a2a00;border-color:rgba(255,255,255,.5)}
+/* category tiles */
+.cat-grid{background:transparent;border:none;overflow:visible;gap:10px}
+.cat{background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 55%,rgba(140,230,0,.07))!important;
+  color:#fff!important;border:1.5px solid rgba(255,255,255,.26)!important;border-radius:24px;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.24),0 14px 30px rgba(0,0,0,.55)!important}
+.cat.on{background:linear-gradient(160deg,#dcff7d,#8fe800)!important;color:#0a2a00!important;
+  border-color:rgba(255,255,255,.55)!important;box-shadow:0 0 26px rgba(140,230,0,.55)!important}
+.cat small{color:#93a983}.cat.on small{color:#0a2a00}
+.dots i{background:rgba(255,255,255,.25)}.dots i.on{background:var(--lime);box-shadow:0 0 12px rgba(140,230,0,.7)}
+.sort select{background:rgba(255,255,255,.07);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.sort select option{color:#0a1400}
+.newsletter input{background:rgba(255,255,255,.07);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.newsletter input::placeholder{color:rgba(255,255,255,.55)}
+.recent-row button{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.28);color:#fff}
+.suggest button{color:#fff}.suggest button:hover{background:rgba(168,255,0,.12)}
+.suggest small{color:#93a983}
+.drawer a{color:#fff}.drawer a:hover{background:rgba(168,255,0,.12)}
+.drawer-close{border-color:rgba(255,255,255,.3);color:#fff}
+.drawer-social a{border-color:rgba(255,255,255,.3)}
+.drawer-logo{border:3px solid var(--lime);box-shadow:0 0 30px rgba(140,230,0,.5)}
+.sheet .close,.dl-icon,.search-clear{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.limit b,body.light .limit b,.sheet .m-sub b,body.light .sheet .m-sub b{color:#c6ff4d}
+.badge{background:linear-gradient(160deg,#dcff7d,#8fe800);color:#0a2a00;box-shadow:0 8px 22px rgba(120,220,0,.5)}
+.founder-img,.join img{border:4px solid rgba(198,255,77,.8);box-shadow:0 0 40px rgba(140,230,0,.45),0 24px 50px rgba(0,0,0,.65)}
+footer{background:linear-gradient(180deg,transparent,rgba(10,18,6,.85));border-top:1px solid rgba(168,255,0,.22)}
+.foot-grid a:hover,body.light .foot-grid a:hover{color:#c6ff4d}
+.follow-btn{background:linear-gradient(160deg,#dcff7d,#8fe800);color:#0a2a00}
+#toTop{background:rgba(10,16,7,.9);color:var(--lime);border:2px solid rgba(198,255,77,.8);
+  box-shadow:0 0 20px rgba(120,210,0,.4);backdrop-filter:none;-webkit-backdrop-filter:none}
+.toast{background:linear-gradient(160deg,#dcff7d,#8fe800);color:#0a2a00}
+.ticker{background:linear-gradient(90deg,#8fe800,#c6ff4d,#8fe800);color:#0a2a00}
+/* bottom nav dark, sliding lime indicator barkarar */
+.bottombar{background:linear-gradient(130deg,rgba(30,44,20,.92),rgba(6,10,5,.95) 58%,rgba(18,32,12,.93))!important;
+  border:1.5px solid rgba(198,255,77,.5);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 0 26px rgba(140,230,0,.35),0 22px 48px rgba(0,0,0,.7);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bottombar a{color:#eef6e6}
+.bottombar a.on{color:#0a2a00}
+@media(max-width:759px){
+  .hero{border-radius:36px}
+  .cards-grid{grid-template-columns:minmax(0,1fr)}
+  .card{border-radius:26px}
+  .cat-grid{gap:8px}
+  .cat{border-radius:20px}
+}

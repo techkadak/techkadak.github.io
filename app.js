@@ -124,7 +124,7 @@ function card(a){
     </div>
     <div class="tags"><span>Open Source</span><span>${esc(a.cat)}</span></div>
     <div class="card-foot"><small>📅 ${esc(a.date)} · Guide ready</small>
-      <a class="dl-btn" href="${a.link}" target="_blank" rel="noopener" data-dl="${esc(a.name)}" aria-label="${esc(a.name)} download">⬇</a>
+      <a class="dl-btn" href="${a.link}" target="_blank" rel="noopener" data-dl="${esc(a.name)}" aria-label="${esc(a.name)} download">Download ⬇</a>
     </div></article>`;
 }
 function bindCards(root){
