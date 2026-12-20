@@ -160,6 +160,15 @@ $('#dailyGrid').innerHTML=daily.map(card).join(''); bindCards($('#dailyGrid'));
 $('#sideDaily').innerHTML='<div class="side-daily">'+daily.map(a=>
   `<button data-open="${a.slug}">${iconHTML(a,'s-ic')}<span><b>${esc(a.name)}</b><small>${esc(a.tag)}</small></span></button>`).join('')+'</div>';
 bindCards($('#sideDaily'));
+/* latest Instagram post: data.js ka TK_LATEST badlo, ye section apne aap badal jayega */
+(function(){
+  const L=window.TK_LATEST; if(!L||!$('#latestGrid'))return;
+  const list=(L.apps||[]).map(s=>apps.find(a=>a.slug===s)).filter(Boolean);
+  $('#latestGrid').innerHTML=list.map(card).join(''); bindCards($('#latestGrid'));
+  const link=$('#latestPostLink'); if(link&&L.url)link.href=L.url;
+  const meta=$('#latestMeta');
+  if(meta)meta.textContent='“'+(L.title||'Latest post')+'” · '+(L.date||'')+' · Instagram '+(L.type==='reel'?'reel':'post')+' ke saare apps, seedha yahin se download karo ⬇';
+})();
 
 /* trending / popular: trending flag wale, bina fake count ke */
 const trending=apps.filter(a=>a.trending);
@@ -306,7 +315,7 @@ function openGuide(slug){
       <button class="close" onclick="closeGuide()" aria-label="Band karo">✕</button>
     </div>
     <div class="dl-bar">
-      <a class="btn dl-main" href="${a.link}" target="_blank" rel="noopener">⬇ Download Karo</a>
+      ${a.link?`<a class="btn dl-main" href="${a.link}" target="_blank" rel="noopener">⬇ Download Karo</a>`:`<span class="btn dl-main dl-off">⏳ Official Link Jald Aayega</span>`}
       <button class="dl-icon${fav?' on':''}" id="mFav" aria-label="Favorite">${fav?'❤️':'🤍'}</button>
       <button class="dl-icon" id="mShare" aria-label="Share karo">🔗</button>
     </div>
@@ -325,7 +334,7 @@ function openGuide(slug){
       <p>${esc(g)}</p></div>`).join('')}</div>
     <div class="limit"><b>Sach wali limit:</b> ${esc(a.limit)}</div>
     <div class="m-actions">
-      <a class="btn" href="${a.link}" target="_blank" rel="noopener">⬇ Official Link Se Download Karo</a>
+      ${a.link?`<a class="btn" href="${a.link}" target="_blank" rel="noopener">⬇ Official Link Se Download Karo</a>`:``}
       <a class="btn ghost" href="https://t.me/techkadak" target="_blank" rel="noopener">⚠️ Problem Batao</a>
     </div>
     <p style="color:var(--faint);font-size:13px;margin-top:14px">Guide by Tech Kadak (Rohit Saini). Screenshot steps samjhane ke liye hain; asli app screen version ke hisaab se thodi alag ho sakti hai.</p>

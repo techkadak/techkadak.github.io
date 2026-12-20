@@ -423,3 +423,9 @@ body.light .news-msg{color:var(--lime-dark)}
   .sheet .m-ic{width:80px;height:80px;border-radius:23px;font-size:42px}
   .dl-bar .dl-main{font-size:17px}
 }
+
+/* latest Instagram post section */
+.latest-sec{border:1.5px solid var(--lime);border-radius:22px;padding:22px 18px;margin-top:26px;background:linear-gradient(135deg,rgba(168,255,0,.10),transparent 55%)}
+.latest-sec .sec-head{align-items:center}
+.dl-off{opacity:.45;cursor:default}
+@media(max-width:759px){.latest-sec{padding:18px 14px;border-radius:18px}}
