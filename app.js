@@ -348,7 +348,7 @@ if(location.hash.startsWith('#app-')) openGuide(location.hash.slice(5));
 
 /* PWA service worker (https par hi chalega) */
 if('serviceWorker' in navigator&&location.protocol==='https:'){
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 }
 
 /* internet jaye to offline game page */
