@@ -1,5 +1,5 @@
 /* Tech Kadak service worker — site files cache, taaki dobara khulne par tez load ho. */
-const CACHE = 'techkadak-v9';
+const CACHE = 'techkadak-v10';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'assets.js', 'privacy.html','terms.html','offline.html','manifest.json','icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

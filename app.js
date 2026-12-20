@@ -419,11 +419,34 @@ function animateCount(el,target){
 animateCount(document.querySelector('[data-count="apps"]'),apps.length);
 animateCount(document.querySelector('[data-count="cats"]'),new Set(apps.map(a=>a.cat)).size);
 
-/* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-}),{threshold:.08});
-$$('.reveal').forEach(el=>io.observe(el));
+/* reveal on scroll — threshold 0 rakho: bade sections (apps/collections)
+   viewport se kai guna lambe hain, 8% threshold kabhi pura nahi hota tha
+   aur poora section blank (opacity:0) reh jata tha. rootMargin se section
+   screen mein aane se pehle hi reveal ho jata hai. */
+const revealEls=$$('.reveal');
+function showReveal(el){el.classList.add('in');}
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){showReveal(e.target);io.unobserve(e.target);}
+  }),{threshold:0,rootMargin:'0px 0px 20% 0px'});
+  revealEls.forEach(el=>io.observe(el));
+}else{
+  revealEls.forEach(showReveal);
+}
+/* safety net: tez scroll / anchor jump mein koi section chhoot jaye to
+   scroll rukne par jo bhi screen ke paas hai use dikha do — blank kabhi nahi. */
+let revealTick=false;
+function revealCheck(){
+  revealTick=false;
+  revealEls.forEach(el=>{
+    if(!el.classList.contains('in')&&el.getBoundingClientRect().top<innerHeight*1.2)showReveal(el);
+  });
+}
+window.addEventListener('scroll',()=>{
+  if(!revealTick){revealTick=true;requestAnimationFrame(revealCheck);}
+},{passive:true});
+window.addEventListener('resize',revealCheck);
+setTimeout(revealCheck,600);
 
 /* bottom nav active + toTop */
 const sections=['top','apps','categories','collections','about'];
