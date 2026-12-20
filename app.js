@@ -22,7 +22,7 @@ const FDROID_PKG={gkd:'li.songe.gkd','lavender-photos':'com.kaii.photos','next-p
   shizuku:'moe.shizuku.privileged.api',melonds:'me.magnum.melonds',ironfox:'org.ironfoxoss.ironfox',
   newpipe:'org.schabi.newpipe','organic-maps':'app.organicmaps',joplin:'net.cozic.joplin',ppsspp:'org.ppsspp.ppsspp'};
 function iconURLs(a){
-  if((a.slug==='kadakstore'||a.slug==='kadakwalls')&&window.TK_LOGO)return[window.TK_LOGO];
+  if(a.slug==='kadakstore'&&window.TK_LOGO)return[window.TK_LOGO];
   const urls=[]; let pkg=FDROID_PKG[a.slug];
   const fm=a.link.match(/f-droid\.org\/packages\/([^/]+)/); if(fm)pkg=fm[1];
   if(pkg)urls.push('https://f-droid.org/repo/'+pkg+'/en-US/icon.png');
