@@ -22,7 +22,7 @@ img{max-width:100%}
 ::selection{background:var(--lime);color:#0a1400}
 ::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}::-webkit-scrollbar-track{background:var(--bg2)}
 .ticker{background:var(--lime);color:#0a1400;overflow:hidden;font-weight:800;font-size:13px;padding:5px 0;white-space:nowrap}
-.ticker-in{display:inline-block;animation:tick 38s linear infinite}
+.ticker-in{display:inline-block;animation:tick 420s linear infinite}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 header{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:18px;padding:10px 18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
 .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
