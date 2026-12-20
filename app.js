@@ -294,11 +294,13 @@ function showModal(hash){
   else if(hash)history.replaceState({tkModal:true},'',hash);
   modalOpen=true;
   $('#modal').classList.add('open'); document.body.style.overflow='hidden';
+  document.body.classList.add('modal-open');
   $('#sheet').scrollTop=0;
 }
 function hideModal(){
   modalOpen=false;
   $('#modal').classList.remove('open'); document.body.style.overflow='';
+  document.body.classList.remove('modal-open');
 }
 function openGuide(slug){
   const a=apps.find(x=>x.slug===slug); if(!a)return;
@@ -306,40 +308,85 @@ function openGuide(slug){
   const related=apps.filter(x=>x.cat===a.cat&&x.slug!==slug).slice(0,3);
   const fav=favs.has(slug);
   const host=(()=>{try{return new URL(a.link).hostname}catch(e){return 'official page'}})();
+  const isGithub=/github\.com/.test(a.link||'');
+  const isNew=a.date===latestDate;
+  const logo=window.TK_LOGO||'';
+  const featurePills=[
+    [a.emoji||'⚡',a.tag],
+    ['</>','Open Source'],
+    ['🏷️',a.cat],
+    ...(a.trending?[['🔥','Trending']]:[]),
+    ['₹0','Bilkul Free'],
+  ];
+  $('#sheet').className='sheet app-detail';
   $('#sheet').innerHTML=`
-    <div class="grab" aria-hidden="true"></div>
-    <div class="m-head">
-      ${iconHTML(a,'m-ic')}
-      <div class="m-title"><h2>${esc(a.name)}</h2>
-      <p class="m-sub"><b>${esc(a.tag)}</b><br>${esc(a.cat)} · FREE ✓ · 📅 ${esc(a.date)}</p></div>
-      <button class="close" onclick="closeGuide()" aria-label="Band karo">✕</button>
+    <div class="ad-topbar">
+      <button class="ad-round" onclick="closeGuide()" aria-label="Wapas jao">←</button>
+      ${logo?`<img class="ad-logo" src="${logo}" alt="Tech Kadak logo">`:''}
+      <div class="ad-brand">TECH <em>KADAK</em> <span class="ad-verified" aria-label="Verified">✓</span></div>
+      <button class="ad-round" id="mSearch" aria-label="Search karo">🔍</button>
+      <button class="ad-round" id="mShare" aria-label="Share karo">⋮</button>
     </div>
-    <div class="dl-bar">
-      ${a.link?`<a class="btn dl-main" href="${a.link}" target="_blank" rel="noopener">⬇ Download Karo</a>`:`<span class="btn dl-main dl-off">⏳ Official Link Jald Aayega</span>`}
-      <button class="dl-icon${fav?' on':''}" id="mFav" aria-label="Favorite">${fav?'❤️':'🤍'}</button>
-      <button class="dl-icon" id="mShare" aria-label="Share karo">🔗</button>
-    </div>
-    <p class="m-desc">${esc(a.desc)}</p>
-    <div class="meta-grid">
-      <div><small>Category</small><b>${esc(a.cat)}</b></div>
-      <div><small>Price</small><b>FREE ✓</b></div>
-      <div><small>Download Source</small><b>${esc(host)}</b></div>
-      <div><small>License</small><b>Open Source</b></div>
-      <div><small>Platform</small><b>Android</b></div>
-      <div><small>Website Par Aaya</small><b>${esc(a.date)}</b></div>
-    </div>
-    <h3 style="margin-top:22px">📸 Screenshot-wise Guide — step by step</h3>
-    <div class="steps">${a.guide.map((g,i)=>`<div class="step">
-      <div class="phone-frame"><div class="n">${i+1}</div><div class="e">${STEP_ICONS[i]}</div><b>${STEP_TITLES[i]}</b></div>
-      <p>${esc(g)}</p></div>`).join('')}</div>
-    <div class="limit"><b>Sach wali limit:</b> ${esc(a.limit)}</div>
-    <div class="m-actions">
-      ${a.link?`<a class="btn" href="${a.link}" target="_blank" rel="noopener">⬇ Official Link Se Download Karo</a>`:``}
-      <a class="btn ghost" href="https://t.me/techkadak" target="_blank" rel="noopener">⚠️ Problem Batao</a>
-    </div>
-    <p style="color:var(--faint);font-size:13px;margin-top:14px">Guide by Tech Kadak (Rohit Saini). Screenshot steps samjhane ke liye hain; asli app screen version ke hisaab se thodi alag ho sakti hai.</p>
-    ${related.length?`<div class="related"><h3>🔥 Isi Type Ke Aur Apps</h3>
-      <div class="cards-grid">${related.map(card).join('')}</div></div>`:''}`;
+    <div class="ad-hero">
+      <div class="ad-head">
+        ${iconHTML(a,'m-ic')}
+        <div class="m-title">
+          <h2>${esc(a.name)}</h2>
+          <p class="ad-meta-line">📅 ${esc(a.date)} · ${esc(host)}</p>
+          <span class="ad-cat-pill">▶ ${esc(a.cat)}</span>
+        </div>
+        <div class="ad-badges">
+          <span class="ad-free">FREE ✓</span>
+          ${isNew?'<span class="ad-new">NEW ⚡</span>':''}
+          <button class="ad-fav${fav?' on':''}" id="mFav" aria-label="Favorite">${fav?'❤️':'🤍'}</button>
+        </div>
+      </div>
+      <p class="m-desc">${esc(a.desc)}</p>
+      <div class="ad-pills">${featurePills.map(f=>
+        `<span class="ad-pill"><i>${esc(f[0])}</i>${esc(f[1])}</span>`).join('')}</div>
+      <div class="ad-stats">
+        <div><span>⬇️</span><b>FREE</b><small>Price ₹0</small></div>
+        <div><span>📅</span><b>${esc(a.date)}</b><small>Website Par Aaya</small></div>
+        <div><span>🌐</span><b>${esc(host)}</b><small>Download Source</small></div>
+        <div><span>${isGithub?'🐙':'🔓'}</span><b>Open Source</b><small>${isGithub?'GitHub':'License'}</small></div>
+      </div>
+      <div class="ad-dl-row">
+        ${a.link?`<a class="ad-download" href="${a.link}" target="_blank" rel="noopener">Download Now <span>⬇</span></a>`:`<span class="ad-download dl-off">⏳ Link Jald Aayega</span>`}
+        ${a.link?`<a class="ad-source" href="${a.link}" target="_blank" rel="noopener">${isGithub?'🐙 GitHub Source':'🌐 Official Source'}</a>`:''}
+      </div>
+      <div class="ad-accordions">
+        <button class="ad-row" data-acc="shots" aria-expanded="false"><span>🖼️</span>Screenshots<em>›</em></button>
+        <div class="ad-panel" id="acc-shots" hidden>
+          <p class="ad-note">Ye guide wale preview frames hain — asli app screen version ke hisaab se thodi alag ho sakti hai.</p>
+          <div class="steps">${a.guide.map((g,i)=>`<div class="step">
+            <div class="phone-frame"><div class="n">${i+1}</div><div class="e">${STEP_ICONS[i]}</div><b>${STEP_TITLES[i]}</b></div>
+            <p>${esc(g)}</p></div>`).join('')}</div>
+        </div>
+        <button class="ad-row" data-acc="info" aria-expanded="false"><span>ℹ️</span>More Info<em>›</em></button>
+        <div class="ad-panel" id="acc-info" hidden>
+          <div class="meta-grid">
+            <div><small>Category</small><b>${esc(a.cat)}</b></div>
+            <div><small>Price</small><b>FREE ✓</b></div>
+            <div><small>Download Source</small><b>${esc(host)}</b></div>
+            <div><small>License</small><b>Open Source</b></div>
+            <div><small>Platform</small><b>Android</b></div>
+            <div><small>Website Par Aaya</small><b>${esc(a.date)}</b></div>
+          </div>
+          <div class="limit"><b>Sach wali limit:</b> ${esc(a.limit)}</div>
+          <div class="m-actions">
+            <a class="btn ghost" href="https://t.me/techkadak" target="_blank" rel="noopener">⚠️ Problem Batao</a>
+          </div>
+          <p class="ad-note">Guide by Tech Kadak (Rohit Saini).</p>
+        </div>
+        <button class="ad-row" data-acc="how" aria-expanded="true"><span>📖</span>How to Use<em>›</em></button>
+        <div class="ad-panel" id="acc-how">
+          <ol class="ad-how">${a.guide.map((g,i)=>
+            `<li><b>${STEP_ICONS[i]} ${STEP_TITLES[i]}</b><p>${esc(g)}</p></li>`).join('')}</ol>
+        </div>
+      </div>
+      ${related.length?`<div class="related"><h3>🔥 Isi Type Ke Aur Apps</h3>
+        <div class="cards-grid">${related.map(card).join('')}</div></div>`:''}
+    </div>`;
   bindCards($('#sheet'));
   $('#mFav').onclick=()=>{toggleFav(slug);openGuide(slug);};
   $('#mShare').onclick=async()=>{
@@ -349,10 +396,18 @@ function openGuide(slug){
     else{try{await navigator.clipboard.writeText(url);toast('🔗 Link copy ho gaya');}
       catch(e){toast('Link: '+url);}}
   };
+  $$('#sheet .ad-row').forEach(b=>b.onclick=()=>{
+    const panel=$('#acc-'+b.dataset.acc), open=panel.hidden;
+    panel.hidden=!open; b.setAttribute('aria-expanded',open); b.classList.toggle('open',open);
+  });
+  const howBtn=$('#sheet .ad-row[data-acc="how"]'); if(howBtn)howBtn.classList.add('open');
+  const ms=$('#mSearch'); if(ms)ms.onclick=()=>{closeGuide();
+    setTimeout(()=>{window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>qInput.focus(),350);},60);};
   showModal('#app-'+slug);
 }
 function openArticle(i){
   const n=news[i]; if(!n)return;
+  $('#sheet').className='sheet';
   $('#sheet').innerHTML=`
     <div class="grab" aria-hidden="true"></div>
     <button class="close" onclick="closeGuide()" style="margin-bottom:12px">✕ Band Karo</button>
@@ -377,6 +432,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeGuide();}
 
 /* bell: daily updates panel */
 $('#bellBtn').onclick=()=>{
+  $('#sheet').className='sheet';
   $('#sheet').innerHTML=`
     <div class="grab" aria-hidden="true"></div>
     <button class="close" onclick="closeGuide()" style="margin-bottom:12px">✕ Band Karo</button>

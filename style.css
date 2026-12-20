@@ -747,3 +747,144 @@ header,.bottombar{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   transform:translateZ(0);backface-visibility:hidden}
 .reveal{transform:none;transition:opacity .45s ease}
 .reveal.in{transform:none}
+
+/* ===== App detail pop-up: dark neon style (2026-12-20, reference image) =====
+   Kaala background, neon-lime glow kinari, bada icon, feature pills,
+   Download Now + GitHub Source, Screenshots/More Info/How to Use rows.
+   Fake rating/downloads nahi — asal date/source/category hi dikhta hai. */
+.modal{background:rgba(0,0,0,.88)}
+.sheet.app-detail{
+  background:
+    radial-gradient(420px 300px at 108% -60px,rgba(120,220,0,.30),rgba(120,220,0,0) 62%),
+    radial-gradient(380px 320px at -90px 320px,rgba(90,200,0,.20),rgba(90,200,0,0) 62%),
+    radial-gradient(420px 360px at 112% 980px,rgba(110,220,0,.16),rgba(110,220,0,0) 62%),
+    linear-gradient(165deg,#0b1206 0%,#050805 45%,#020402 100%)!important;
+  border:2px solid rgba(168,255,0,.75)!important;
+  box-shadow:0 0 0 1px rgba(198,255,77,.35),0 0 34px rgba(140,230,0,.45),0 30px 70px rgba(0,0,0,.75)!important;
+  color:#fff;padding:14px 16px calc(112px + env(safe-area-inset-bottom));
+}
+.ad-topbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;
+  margin:-4px -4px 16px;padding:10px 12px;border-radius:999px;
+  background:linear-gradient(120deg,rgba(28,40,18,.92),rgba(8,12,6,.94));
+  border:1.5px solid rgba(198,255,77,.45);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 14px 34px rgba(0,0,0,.55)}
+.ad-round{width:44px;height:44px;flex-shrink:0;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.28);color:#fff;
+  font-size:19px;display:grid;place-items:center;font-family:inherit}
+.ad-round:active{transform:scale(.94)}
+.ad-logo{width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  border:2.5px solid var(--lime);box-shadow:0 0 18px rgba(168,255,0,.55)}
+.ad-brand{flex:1;min-width:0;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;
+  font-style:italic;font-size:clamp(19px,5.4vw,26px);letter-spacing:.4px;white-space:nowrap;overflow:hidden}
+.ad-brand em{color:var(--lime);text-shadow:0 0 18px rgba(168,255,0,.6)}
+.ad-verified{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;
+  background:var(--lime);color:#0a2a00;font-size:13px;font-style:normal;vertical-align:2px}
+.ad-hero{border-radius:34px;padding:22px 18px 24px;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 55%,rgba(140,230,0,.07));
+  border:2px solid rgba(168,255,0,.65);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),0 0 28px rgba(140,230,0,.35)}
+.ad-head{display:flex;gap:16px;align-items:flex-start}
+.sheet.app-detail .m-ic{width:104px;height:104px;border-radius:28px;font-size:52px;flex-shrink:0;
+  border:2px solid rgba(255,255,255,.35)!important;
+  box-shadow:0 16px 36px rgba(0,0,0,.6),0 0 22px rgba(168,255,0,.28)}
+.sheet.app-detail .m-title{padding-top:2px}
+.sheet.app-detail .m-title h2{font-size:clamp(30px,8vw,42px);line-height:1.05}
+.ad-meta-line{color:#c9d8bd;font-weight:700;margin:7px 0 12px;font-size:15px;overflow-wrap:anywhere}
+.ad-cat-pill{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;
+  background:rgba(20,34,12,.9);border:1.5px solid rgba(168,255,0,.65);color:#fff;
+  font-weight:800;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.ad-badges{display:flex;flex-direction:column;gap:9px;align-items:stretch;margin-left:auto;flex-shrink:0}
+.ad-free,.ad-new{text-align:center;font-weight:900;font-size:15px;letter-spacing:.4px;
+  padding:10px 20px;border-radius:999px;white-space:nowrap}
+.ad-free{background:linear-gradient(160deg,#d4ff6a,#8fe800);color:#0a2a00;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 10px 24px rgba(120,220,0,.5)}
+.ad-new{background:linear-gradient(160deg,#ff7aa8,#ff2e7e);color:#fff;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 10px 24px rgba(255,46,126,.45)}
+.ad-fav{align-self:center;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:21px;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center}
+.sheet.app-detail .m-desc{color:#eef6e6!important;font-size:17.5px;line-height:1.55;margin-top:20px}
+.ad-pills{display:flex;gap:10px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none}
+.ad-pills::-webkit-scrollbar{display:none}
+.ad-pill{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;padding:13px 20px 13px 14px;
+  border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1.5px solid rgba(255,255,255,.24);font-weight:800;font-size:15.5px;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25)}
+.ad-pill i{font-style:normal;color:var(--lime);font-size:19px;font-weight:900}
+.ad-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px;
+  border-radius:26px;padding:20px 8px;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25)}
+.ad-stats>div{text-align:center;padding:0 6px;min-width:0}
+.ad-stats>div+div{border-left:1.5px solid rgba(255,255,255,.16)}
+.ad-stats span{display:block;font-size:25px;line-height:1.15}
+.ad-stats b{display:block;font-size:clamp(14px,4vw,19px);margin:7px 0 3px;overflow-wrap:anywhere}
+.ad-stats small{color:#b9cba4;font-weight:700;font-size:12.5px}
+.ad-dl-row{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-top:22px}
+.ad-download,.ad-source{display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:68px;padding:14px 16px;border-radius:999px;font-weight:900;
+  font-size:clamp(17px,4.8vw,22px);text-align:center;transition:transform .18s}
+.ad-download{background:linear-gradient(160deg,#dcff7d,#a8ff00 48%,#79d900);color:#0a2a00;
+  border:1.5px solid rgba(255,255,255,.6);
+  box-shadow:inset 0 2.5px 0 rgba(255,255,255,.85),inset 0 -10px 18px rgba(60,140,0,.35),0 16px 36px rgba(120,220,0,.55)}
+.ad-download:hover{transform:translateY(-2px)}
+.ad-source{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.04));color:#fff;
+  border:1.5px solid rgba(255,255,255,.4);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 14px 30px rgba(0,0,0,.5)}
+.ad-accordions{display:grid;gap:13px;margin-top:24px}
+.ad-row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;cursor:pointer;
+  padding:20px 22px;border-radius:24px;color:#fff;font-family:inherit;font-weight:800;font-size:19px;
+  background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1.5px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25)}
+.ad-row span{font-size:25px}
+.ad-row em{margin-left:auto;font-style:normal;font-size:30px;line-height:1;color:#c9d8bd;transition:transform .25s}
+.ad-row.open em{transform:rotate(90deg);color:var(--lime)}
+.ad-row.open{border-color:rgba(168,255,0,.65)}
+.ad-panel{padding:4px 4px 10px}
+.ad-note{color:#b9cba4;font-size:13.5px;font-weight:600;margin:10px 2px}
+.sheet.app-detail .phone-frame{background:linear-gradient(160deg,#16220d,#080d05)!important;
+  border:2px solid rgba(168,255,0,.45)!important;color:#fff}
+.sheet.app-detail .phone-frame::before{background:rgba(198,255,77,.55)}
+.sheet.app-detail .step p{color:#c9d8bd}
+.sheet.app-detail .meta-grid div{background:rgba(255,255,255,.06)!important;
+  border:1.5px solid rgba(255,255,255,.2)!important;color:#fff}
+.sheet.app-detail .meta-grid small{color:#b9cba4!important}
+.sheet.app-detail .limit{background:rgba(168,255,0,.08)!important;
+  border:1.5px solid rgba(168,255,0,.5)!important;color:#e6f3da!important}
+.sheet.app-detail .limit b{color:#c6ff4d}
+.ad-how{list-style:none;display:grid;gap:12px}
+.ad-how li{border-radius:20px;padding:16px 18px;
+  background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1.5px solid rgba(255,255,255,.2)}
+.ad-how b{color:#c6ff4d;font-size:16.5px}
+.ad-how p{color:#dfeccf;margin-top:6px;line-height:1.6}
+.sheet.app-detail .related h3{color:#fff}
+.sheet.app-detail .card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;
+  border:1.5px solid rgba(255,255,255,.24)!important;color:#fff}
+.sheet.app-detail .card .tag,.sheet.app-detail .card p{color:#c9d8bd!important}
+.sheet.app-detail .card .meta-grid{display:none}
+/* dark glass bottom nav, lime Home — pop-up khula ho tab bhi dikhe */
+.bottombar{z-index:110;
+  background:linear-gradient(130deg,rgba(30,44,20,.88),rgba(6,10,5,.92) 58%,rgba(18,32,12,.9))!important;
+  border:1.5px solid rgba(198,255,77,.5);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 0 26px rgba(140,230,0,.35),0 22px 48px rgba(0,0,0,.65)}
+body.modal-open .bottombar{pointer-events:none}
+@media(max-width:759px){
+  .modal{align-items:stretch}
+  .sheet.app-detail{width:100%;max-height:100dvh;height:100dvh;border-radius:0;
+    border-left:none!important;border-right:none!important}
+  .sheet.app-detail .m-ic{width:88px;height:88px;border-radius:25px;font-size:44px}
+  .ad-hero{padding:18px 14px 20px;border-radius:30px}
+  .ad-badges .ad-free,.ad-badges .ad-new{padding:9px 15px;font-size:14px}
+  .ad-dl-row{grid-template-columns:minmax(0,1fr)}
+  .ad-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .ad-stats>div:nth-child(3){border-left:none}
+}
+@media(max-width:400px){
+  .ad-head{gap:12px}
+  .sheet.app-detail .m-ic{width:76px;height:76px;border-radius:22px}
+  .ad-brand{font-size:18px}
+  .ad-logo{width:40px;height:40px}
+  .ad-round{width:40px;height:40px}
+}
