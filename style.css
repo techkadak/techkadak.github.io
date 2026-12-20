@@ -395,3 +395,30 @@ body.light .news-msg{color:var(--lime-dark)}
   .popcat-grid{grid-template-columns:minmax(0,1fr)}
   .hero-cta .btn{font-size:14px}
 }
+
+/* ===== App icon + pop-up fix (2026-12-20): asli icon, download bar, back button ===== */
+.app-ic{display:grid;place-items:center;overflow:hidden;flex-shrink:0;background:linear-gradient(145deg,var(--panel2),var(--bg2));border:1.5px solid var(--line)}
+.app-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.app-ic.noimg{color:var(--text)}
+.card .ic{border-radius:18px}
+.trend .t-ic{border-radius:15px}
+.s-ic{width:42px;height:42px;border-radius:12px;font-size:22px}
+.r-ic{width:30px;height:30px;border-radius:9px;font-size:16px}
+.suggest .s-ic{width:38px;height:38px;border-radius:11px}
+.sheet{padding-top:0}
+.sheet .grab{width:52px;height:6px;border-radius:99px;background:var(--line);margin:14px auto 16px}
+.m-head{display:flex;gap:16px;align-items:flex-start}
+.sheet .m-ic{width:92px;height:92px;border-radius:26px;font-size:48px;box-shadow:var(--shadow)}
+.m-title{flex:1;min-width:0;padding-top:4px}
+.m-title h2{overflow-wrap:anywhere}
+.sheet .m-head .close{float:none;flex-shrink:0;width:44px;height:44px;padding:0;border-radius:50%;font-size:17px;display:grid;place-items:center}
+.dl-bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;background:var(--panel);padding:14px 0 12px;margin-top:16px;border-bottom:1.5px solid var(--line-soft)}
+.dl-bar .dl-main{flex:1;justify-content:center;font-size:18px;padding:16px 18px;min-height:56px}
+.dl-icon{width:56px;height:56px;flex-shrink:0;border-radius:50%;border:1.5px solid var(--line);background:var(--panel2);color:var(--text);font-size:22px;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.dl-icon:active{transform:scale(.94)}
+.m-desc{color:var(--muted);font-size:16px;line-height:1.65;margin-top:16px}
+@media(max-width:759px){
+  .sheet{padding-top:0}
+  .sheet .m-ic{width:80px;height:80px;border-radius:23px;font-size:42px}
+  .dl-bar .dl-main{font-size:17px}
+}

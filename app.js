@@ -12,6 +12,36 @@ let activeCat='All Apps', query='', sortMode='trending', shown=12;
 let filters={trending:false,new:false,favs:false};
 const latestDate=apps.reduce((m,a)=>a.date>m?a.date:m,'');
 
+/* asli app icon: F-Droid icon -> GitHub avatar/site icon -> emoji fallback.
+   Icon na mile to tile khaali nahi dikhta, emoji aa jata hai. */
+const FDROID_PKG={gkd:'li.songe.gkd','lavender-photos':'com.kaii.photos','next-player':'dev.anilbeesetti.nextplayer',
+  mihon:'app.mihon','droid-ify':'com.looker.droidify',obtainium:'dev.imranr.obtainium',
+  'breezy-weather':'org.breezyweather',auxio:'org.oxycblt.auxio',heliboard:'helium314.keyboard',
+  photok:'dev.leonlatsch.photok',kvaesitso:'de.mm20.launcher2.release',fairemail:'eu.faircode.email',
+  keepassdx:'com.kunzisoft.keepass.libre',seal:'com.junkfood.seal',localsend:'org.localsend.localsend_app',
+  shizuku:'moe.shizuku.privileged.api',melonds:'me.magnum.melonds',ironfox:'org.ironfoxoss.ironfox',
+  newpipe:'org.schabi.newpipe','organic-maps':'app.organicmaps',joplin:'net.cozic.joplin',ppsspp:'org.ppsspp.ppsspp'};
+function iconURLs(a){
+  if((a.slug==='kadakstore'||a.slug==='kadakwalls')&&window.TK_LOGO)return[window.TK_LOGO];
+  const urls=[]; let pkg=FDROID_PKG[a.slug];
+  const fm=a.link.match(/f-droid\.org\/packages\/([^/]+)/); if(fm)pkg=fm[1];
+  if(pkg)urls.push('https://f-droid.org/repo/'+pkg+'/en-US/icon.png');
+  const gm=a.link.match(/github\.com\/([^/]+)\//);
+  if(gm)urls.push('https://github.com/'+gm[1]+'.png?size=160');
+  else{try{urls.push('https://www.google.com/s2/favicons?domain='+new URL(a.link).hostname+'&sz=128');}catch(e){}}
+  return urls;
+}
+window.tkIconErr=function(img){
+  const fb=img.dataset.fb;
+  if(fb){img.removeAttribute('data-fb');img.src=fb;return;}
+  const tile=img.parentElement; tile.classList.add('noimg'); tile.textContent=img.dataset.emoji||'📱';
+};
+function iconHTML(a,cls){
+  const u=iconURLs(a);
+  if(!u.length)return `<span class="${cls} app-ic noimg">${a.emoji}</span>`;
+  return `<span class="${cls} app-ic"><img src="${u[0]}" ${u[1]?`data-fb="${u[1]}"`:''} data-emoji="${a.emoji}" alt="${esc(a.name)} icon" loading="lazy" onerror="tkIconErr(this)"></span>`;
+}
+
 /* logo + favicon (Rohit ka diya hua logo) */
 if(window.TK_LOGO) $$('[data-logo]').forEach(img=>img.src=window.TK_LOGO);
 if(window.TK_FAVICON){const l=document.createElement('link');l.rel='icon';l.href=window.TK_FAVICON;document.head.appendChild(l);}
@@ -80,7 +110,7 @@ function card(a){
   return `<article class="card" data-open="${a.slug}" tabindex="0" role="button" aria-label="${esc(a.name)} guide kholo">
     <span class="free-badge">FREE ✓</span>${a.date===latestDate?'<span class="new-badge">🆕 NEW</span>':''}
     <button class="fav-btn${fav?' on':''}" data-fav="${a.slug}" aria-label="Favorite">${fav?'❤️':'🤍'}</button>
-    <div class="ic">${a.emoji}</div>
+    ${iconHTML(a,'ic')}
     <h3>${esc(a.name)}</h3>
     <div class="tag">${esc(a.tag)}</div>
     <p>${esc(a.desc)}</p>
@@ -128,13 +158,13 @@ $('#todayLine').textContent=new Date().toLocaleDateString('hi-IN',{weekday:'long
 const daily=dailyApps();
 $('#dailyGrid').innerHTML=daily.map(card).join(''); bindCards($('#dailyGrid'));
 $('#sideDaily').innerHTML='<div class="side-daily">'+daily.map(a=>
-  `<button data-open="${a.slug}"><span class="s-ic">${a.emoji}</span><span><b>${esc(a.name)}</b><small>${esc(a.tag)}</small></span></button>`).join('')+'</div>';
+  `<button data-open="${a.slug}">${iconHTML(a,'s-ic')}<span><b>${esc(a.name)}</b><small>${esc(a.tag)}</small></span></button>`).join('')+'</div>';
 bindCards($('#sideDaily'));
 
 /* trending / popular: trending flag wale, bina fake count ke */
 const trending=apps.filter(a=>a.trending);
 const trendRow=(a,i)=>`<button class="trend" data-open="${a.slug}">
-  <span class="rank">${i+1}</span><span class="t-ic">${a.emoji}</span>
+  <span class="rank">${i+1}</span>${iconHTML(a,'t-ic')}
   <span><b>${esc(a.name)}</b><small>${esc(a.tag)}</small></span>
   <span class="t-tag">🔥 ${esc(a.cat)}</span></button>`;
 $('#trendList').innerHTML=trending.slice(0,5).map(trendRow).join(''); bindCards($('#trendList'));
@@ -178,7 +208,7 @@ qInput.addEventListener('input',()=>{
   const artHits=news.map((n,i)=>({n,i})).filter(x=>(x.n.title+' '+x.n.cat).toLowerCase().includes(query)).slice(0,3);
   suggest.innerHTML=(hits.length||artHits.length)
     ? (hits.length?'<div class="suggest-head">📱 Apps</div>'+hits.map(a=>
-      `<button data-open="${a.slug}"><span class="s-ic">${a.emoji}</span><span><b>${esc(a.name)}</b><small>${esc(a.tag)} · ${esc(a.cat)}</small></span></button>`).join(''):'')
+      `<button data-open="${a.slug}">${iconHTML(a,'s-ic')}<span><b>${esc(a.name)}</b><small>${esc(a.tag)} · ${esc(a.cat)}</small></span></button>`).join(''):'')
       +(artHits.length?'<div class="suggest-head">📰 Articles</div>'+artHits.map(x=>
       `<button data-article="${x.i}"><span class="s-ic">📰</span><span><b>${esc(x.n.title)}</b><small>${esc(x.n.cat)} · ${esc(x.n.date)}</small></span></button>`).join(''):'')
     :'<button disabled>😅 Kuch nahi mila — doosra naam try karo</button>';
@@ -229,7 +259,7 @@ function renderFavs(){
   const rec=recent.map(s=>apps.find(a=>a.slug===s)).filter(Boolean);
   $('#recentWrap').style.display=rec.length?'block':'none';
   $('#recentRow').innerHTML=rec.map(a=>
-    `<button data-open="${a.slug}"><span>${a.emoji}</span>${esc(a.name)}</button>`).join('');
+    `<button data-open="${a.slug}">${iconHTML(a,'r-ic')}${esc(a.name)}</button>`).join('');
   bindCards($('#recentRow'));
 }
 
@@ -249,17 +279,46 @@ $('#ownGrid').innerHTML=own.map(card).join(''); bindCards($('#ownGrid'));
 /* guide modal */
 const STEP_TITLES=['Download','Install','Pehli Baar Kholo','Set Karo'];
 const STEP_ICONS=['⬇️','📲','🚀','⚙️'];
+let modalOpen=false, modalPushed=false, suppressPop=false;
+function showModal(hash){
+  if(!modalOpen){history.pushState({tkModal:true},'',hash||location.href);modalPushed=true;}
+  else if(hash)history.replaceState({tkModal:true},'',hash);
+  modalOpen=true;
+  $('#modal').classList.add('open'); document.body.style.overflow='hidden';
+  $('#sheet').scrollTop=0;
+}
+function hideModal(){
+  modalOpen=false;
+  $('#modal').classList.remove('open'); document.body.style.overflow='';
+}
 function openGuide(slug){
   const a=apps.find(x=>x.slug===slug); if(!a)return;
   recent=[slug,...recent.filter(s=>s!==slug)].slice(0,8); store.set('recent',recent); renderFavs();
   const related=apps.filter(x=>x.cat===a.cat&&x.slug!==slug).slice(0,3);
   const fav=favs.has(slug);
+  const host=(()=>{try{return new URL(a.link).hostname}catch(e){return 'official page'}})();
   $('#sheet').innerHTML=`
-    <button class="close" onclick="closeGuide()">✕ Band Karo</button>
-    <div class="m-ic">${a.emoji}</div>
-    <h2>${esc(a.name)}</h2>
-    <p class="m-sub"><b>${esc(a.tag)}</b> · ${esc(a.cat)} · FREE ✓ · 📅 ${esc(a.date)}</p>
-    <p>${esc(a.desc)}</p>
+    <div class="grab" aria-hidden="true"></div>
+    <div class="m-head">
+      ${iconHTML(a,'m-ic')}
+      <div class="m-title"><h2>${esc(a.name)}</h2>
+      <p class="m-sub"><b>${esc(a.tag)}</b><br>${esc(a.cat)} · FREE ✓ · 📅 ${esc(a.date)}</p></div>
+      <button class="close" onclick="closeGuide()" aria-label="Band karo">✕</button>
+    </div>
+    <div class="dl-bar">
+      <a class="btn dl-main" href="${a.link}" target="_blank" rel="noopener">⬇ Download Karo</a>
+      <button class="dl-icon${fav?' on':''}" id="mFav" aria-label="Favorite">${fav?'❤️':'🤍'}</button>
+      <button class="dl-icon" id="mShare" aria-label="Share karo">🔗</button>
+    </div>
+    <p class="m-desc">${esc(a.desc)}</p>
+    <div class="meta-grid">
+      <div><small>Category</small><b>${esc(a.cat)}</b></div>
+      <div><small>Price</small><b>FREE ✓</b></div>
+      <div><small>Download Source</small><b>${esc(host)}</b></div>
+      <div><small>License</small><b>Open Source</b></div>
+      <div><small>Platform</small><b>Android</b></div>
+      <div><small>Website Par Aaya</small><b>${esc(a.date)}</b></div>
+    </div>
     <h3 style="margin-top:22px">📸 Screenshot-wise Guide — step by step</h3>
     <div class="steps">${a.guide.map((g,i)=>`<div class="step">
       <div class="phone-frame"><div class="n">${i+1}</div><div class="e">${STEP_ICONS[i]}</div><b>${STEP_TITLES[i]}</b></div>
@@ -267,8 +326,6 @@ function openGuide(slug){
     <div class="limit"><b>Sach wali limit:</b> ${esc(a.limit)}</div>
     <div class="m-actions">
       <a class="btn" href="${a.link}" target="_blank" rel="noopener">⬇ Official Link Se Download Karo</a>
-      <button class="btn ghost" id="mFav">${fav?'❤️ Favorite Hai':'🤍 Favorite Karo'}</button>
-      <button class="btn ghost" id="mShare">🔗 Share Karo</button>
       <a class="btn ghost" href="https://t.me/techkadak" target="_blank" rel="noopener">⚠️ Problem Batao</a>
     </div>
     <p style="color:var(--faint);font-size:13px;margin-top:14px">Guide by Tech Kadak (Rohit Saini). Screenshot steps samjhane ke liye hain; asli app screen version ke hisaab se thodi alag ho sakti hai.</p>
@@ -283,54 +340,67 @@ function openGuide(slug){
     else{try{await navigator.clipboard.writeText(url);toast('🔗 Link copy ho gaya');}
       catch(e){toast('Link: '+url);}}
   };
-  $('#modal').classList.add('open'); document.body.style.overflow='hidden';
-  history.replaceState(null,'','#app-'+slug);
-  $('#sheet').scrollTop=0;
+  showModal('#app-'+slug);
 }
 function openArticle(i){
   const n=news[i]; if(!n)return;
   $('#sheet').innerHTML=`
-    <button class="close" onclick="closeGuide()">✕ Band Karo</button>
+    <div class="grab" aria-hidden="true"></div>
+    <button class="close" onclick="closeGuide()" style="margin-bottom:12px">✕ Band Karo</button>
     <div class="a-cat" style="color:var(--lime);font-weight:900">${esc(n.cat)} · ${esc(n.date)}</div>
     <h2 style="margin-top:8px">${esc(n.title)}</h2>
     <p class="article-body">${esc(n.body)}</p>
     <p style="color:var(--faint);margin-top:18px">— Tech Kadak · Rohit Saini</p>
     <div class="m-actions" style="margin-top:18px">
-      <a class="btn" href="#apps" onclick="closeGuide()">📱 Apps Dekho</a>
+      <button class="btn" onclick="closeGuide();setTimeout(()=>document.querySelector('#apps').scrollIntoView({behavior:'smooth'}),80)">📱 Apps Dekho</button>
       <a class="btn ghost" href="https://t.me/techkadak" target="_blank" rel="noopener">Telegram Join Karo</a>
     </div>`;
-  $('#modal').classList.add('open'); document.body.style.overflow='hidden'; $('#sheet').scrollTop=0;
+  showModal();
 }
+/* Band karo: agar humne history entry push ki thi to back jao,
+   taaki phone ka back button bhi pop-up hi band kare, website nahi. */
 window.closeGuide=function(){
-  $('#modal').classList.remove('open'); document.body.style.overflow='';
-  history.replaceState(null,'',location.pathname);
+  if(!modalOpen)return;
+  hideModal();
+  if(modalPushed){modalPushed=false;suppressPop=true;history.back();}
 };
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeGuide();});
 
 /* bell: daily updates panel */
 $('#bellBtn').onclick=()=>{
   $('#sheet').innerHTML=`
-    <button class="close" onclick="closeGuide()">✕ Band Karo</button>
+    <div class="grab" aria-hidden="true"></div>
+    <button class="close" onclick="closeGuide()" style="margin-bottom:12px">✕ Band Karo</button>
     <h2>🔔 Daily Updates</h2>
     <p class="m-sub">Aaj ke 5 apps aur latest news — roz yahi milega</p>
     <div class="side-daily">${daily.map(a=>
-      `<button data-open="${a.slug}"><span class="s-ic">${a.emoji}</span><span><b>${esc(a.name)}</b><small>${esc(a.tag)}</small></span></button>`).join('')}</div>
+      `<button data-open="${a.slug}">${iconHTML(a,'s-ic')}<span><b>${esc(a.name)}</b><small>${esc(a.tag)}</small></span></button>`).join('')}</div>
     <h3 style="margin:22px 0 10px">📰 Latest News</h3>
     ${news.slice(0,3).map((n,i)=>`<p style="margin-bottom:10px"><b>${esc(n.title)}</b><br>
       <small style="color:var(--faint)">${esc(n.cat)} · ${esc(n.date)}</small></p>`).join('')}
     <div class="m-actions"><a class="btn" href="https://t.me/techkadak" target="_blank" rel="noopener">🔔 Telegram Par Roz Paao</a></div>`;
   bindCards($('#sheet'));
-  $('#modal').classList.add('open'); document.body.style.overflow='hidden';
+  showModal();
 };
 
 /* drawer */
 const drawer=$('#drawer'), scrim=$('#scrim');
-function openDrawer(){drawer.classList.add('open');scrim.classList.add('on');drawer.setAttribute('aria-hidden','false');}
-function closeDrawer(){drawer.classList.remove('open');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true');}
+let drawerOpen=false, drawerPushed=false;
+function openDrawer(){drawer.classList.add('open');scrim.classList.add('on');drawer.setAttribute('aria-hidden','false');
+  if(!drawerOpen){history.pushState({tkDrawer:true},'',location.href);drawerPushed=true;} drawerOpen=true;}
+function hideDrawer(){drawerOpen=false;drawer.classList.remove('open');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true');}
+function closeDrawer(){if(!drawerOpen)return;hideDrawer();
+  if(drawerPushed){drawerPushed=false;suppressPop=true;history.back();}}
 $('#menuBtn').onclick=openDrawer;
 $('#drawerClose').onclick=closeDrawer;
 scrim.onclick=closeDrawer;
-$$('#drawer a[href^="#"]').forEach(a=>a.onclick=closeDrawer);
+$$('#drawer a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{hideDrawer();drawerPushed=false;}));
+/* Phone ka back button: pehle pop-up, phir drawer band ho — website peeche na jaye */
+window.addEventListener('popstate',()=>{
+  if(suppressPop){suppressPop=false;return;}
+  if(modalOpen){modalPushed=false;hideModal();}
+  else if(drawerOpen){drawerPushed=false;hideDrawer();}
+});
 
 /* counters (asli numbers) */
 function animateCount(el,target){
@@ -432,7 +502,8 @@ function renderAll(){renderCats();renderChips();renderApps();renderFavs();
 renderAll();
 
 /* deep link: #app-slug */
-if(location.hash.startsWith('#app-')) openGuide(location.hash.slice(5));
+if(location.hash.startsWith('#app-')){const deepSlug=location.hash.slice(5);
+  history.replaceState(null,'',location.pathname); openGuide(deepSlug);}
 if(location.hash.startsWith('#cat-')) selectCat(decodeURIComponent(location.hash.slice(5)),true);
 
 /* PWA service worker (https par hi chalega) */
