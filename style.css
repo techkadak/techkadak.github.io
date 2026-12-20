@@ -87,7 +87,8 @@ body.light .hero-stats b{color:var(--lime-dark)}
 .b1{top:6%;left:-4%}.b2{bottom:16%;right:-6%;animation-delay:.8s}.b3{bottom:2%;left:8%;animation-delay:1.6s}
 .phone{display:none}
 .hero-cards{display:none}
-.ad{margin:22px auto;max-width:calc(100% - 24px);border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--faint);font-weight:800;letter-spacing:1px;background:var(--panel)}
+/* AdSense approval tak placeholder slots hidden rahenge; asli ad unit lagte waqt display hatana hai. */
+.ad{display:none;margin:22px auto;max-width:calc(100% - 24px);border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--faint);font-weight:800;letter-spacing:1px;background:var(--panel)}
 .ad small{display:block;font-weight:600;letter-spacing:0;margin-top:4px;font-size:12.5px}
 .sidebar .ad{margin:0}
 #categories{padding-top:14px}
