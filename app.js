@@ -9,6 +9,8 @@ const store={
 let favs=new Set(store.get('favs',[]));
 let recent=store.get('recent',[]);
 let activeCat='All Apps', query='', sortMode='trending', shown=12;
+let filters={trending:false,new:false,favs:false};
+const latestDate=apps.reduce((m,a)=>a.date>m?a.date:m,'');
 
 /* logo + favicon (Rohit ka diya hua logo) */
 if(window.TK_LOGO) $$('[data-logo]').forEach(img=>img.src=window.TK_LOGO);
@@ -76,12 +78,20 @@ function renderChips(){
 function card(a){
   const fav=favs.has(a.slug);
   return `<article class="card" data-open="${a.slug}" tabindex="0" role="button" aria-label="${esc(a.name)} guide kholo">
-    <span class="free-badge">FREE ✓</span>
+    <span class="free-badge">FREE ✓</span>${a.date===latestDate?'<span class="new-badge">🆕 NEW</span>':''}
     <button class="fav-btn${fav?' on':''}" data-fav="${a.slug}" aria-label="Favorite">${fav?'❤️':'🤍'}</button>
     <div class="ic">${a.emoji}</div>
     <h3>${esc(a.name)}</h3>
     <div class="tag">${esc(a.tag)}</div>
     <p>${esc(a.desc)}</p>
+    <div class="meta-grid">
+      <div><small>Category</small><b>${esc(a.cat)}</b></div>
+      <div><small>Price</small><b>FREE ✓</b></div>
+      <div><small>Website Par Aaya</small><b>${esc(a.date)}</b></div>
+      <div><small>Download Source</small><b>${esc((()=>{try{return new URL(a.link).hostname}catch(e){return 'official page'}})())}</b></div>
+      <div><small>License</small><b>Open Source</b></div>
+      <div><small>Platform</small><b>Android</b></div>
+    </div>
     <div class="tags"><span>Open Source</span><span>${esc(a.cat)}</span></div>
     <div class="card-foot"><small>📅 ${esc(a.date)} · Guide ready</small>
       <a class="dl-btn" href="${a.link}" target="_blank" rel="noopener" data-dl="${esc(a.name)}" aria-label="${esc(a.name)} download">⬇</a>
@@ -137,9 +147,11 @@ function filtered(){
       ? (activeCat==='All Apps'||a.cat===activeCat)
       : catMatch(activeCat)(a);
     const qOk=!query||(a.name+' '+a.tag+' '+a.desc+' '+a.cat).toLowerCase().includes(query);
-    return catOk&&qOk;
+    const fOk=(!filters.trending||a.trending)&&(!filters.new||a.date===latestDate)&&(!filters.favs||favs.has(a.slug));
+    return catOk&&qOk&&fOk;
   });
   if(sortMode==='az') list.sort((x,y)=>x.name.localeCompare(y.name));
+  else if(sortMode==='za') list.sort((x,y)=>y.name.localeCompare(x.name));
   else if(sortMode==='new') list.sort((x,y)=>y.date.localeCompare(x.date));
   else list.sort((x,y)=>(y.trending?1:0)-(x.trending?1:0)||y.date.localeCompare(x.date));
   return list;
@@ -161,16 +173,23 @@ const qInput=$('#q'), suggest=$('#suggest');
 qInput.addEventListener('input',()=>{
   query=qInput.value.toLowerCase().trim(); shown=12; renderApps();
   if(!query){suggest.classList.remove('on');return;}
+  $('#searchClear').hidden=!query;
   const hits=apps.filter(a=>(a.name+' '+a.tag+' '+a.cat).toLowerCase().includes(query)).slice(0,6);
-  suggest.innerHTML=hits.length?hits.map(a=>
-    `<button data-open="${a.slug}"><span class="s-ic">${a.emoji}</span><span><b>${esc(a.name)}</b><small>${esc(a.tag)} · ${esc(a.cat)}</small></span></button>`).join('')
+  const artHits=news.map((n,i)=>({n,i})).filter(x=>(x.n.title+' '+x.n.cat).toLowerCase().includes(query)).slice(0,3);
+  suggest.innerHTML=(hits.length||artHits.length)
+    ? (hits.length?'<div class="suggest-head">📱 Apps</div>'+hits.map(a=>
+      `<button data-open="${a.slug}"><span class="s-ic">${a.emoji}</span><span><b>${esc(a.name)}</b><small>${esc(a.tag)} · ${esc(a.cat)}</small></span></button>`).join(''):'')
+      +(artHits.length?'<div class="suggest-head">📰 Articles</div>'+artHits.map(x=>
+      `<button data-article="${x.i}"><span class="s-ic">📰</span><span><b>${esc(x.n.title)}</b><small>${esc(x.n.cat)} · ${esc(x.n.date)}</small></span></button>`).join(''):'')
     :'<button disabled>😅 Kuch nahi mila — doosra naam try karo</button>';
+  $$('#suggest [data-article]').forEach(b=>b.onclick=()=>{suggest.classList.remove('on');openArticle(+b.dataset.article);});
   suggest.classList.add('on'); bindCards(suggest);
 });
 qInput.addEventListener('keydown',e=>{
-  if(e.key==='Enter'){suggest.classList.remove('on');$('#apps').scrollIntoView({behavior:'smooth'});}
+  if(e.key==='Enter'){saveRecentQ(query);suggest.classList.remove('on');$('#apps').scrollIntoView({behavior:'smooth'});}
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.searchbox'))suggest.classList.remove('on');});
+$('#searchClear').onclick=()=>{qInput.value='';query='';shown=12;$('#searchClear').hidden=true;renderApps();qInput.focus();showRecentQ();};
 $('#searchBtn').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>qInput.focus(),450);};
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&document.activeElement!==qInput&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
@@ -250,6 +269,7 @@ function openGuide(slug){
       <a class="btn" href="${a.link}" target="_blank" rel="noopener">⬇ Official Link Se Download Karo</a>
       <button class="btn ghost" id="mFav">${fav?'❤️ Favorite Hai':'🤍 Favorite Karo'}</button>
       <button class="btn ghost" id="mShare">🔗 Share Karo</button>
+      <a class="btn ghost" href="https://t.me/techkadak" target="_blank" rel="noopener">⚠️ Problem Batao</a>
     </div>
     <p style="color:var(--faint);font-size:13px;margin-top:14px">Guide by Tech Kadak (Rohit Saini). Screenshot steps samjhane ke liye hain; asli app screen version ke hisaab se thodi alag ho sakti hai.</p>
     ${related.length?`<div class="related"><h3>🔥 Isi Type Ke Aur Apps</h3>
@@ -339,16 +359,87 @@ $('#toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
 $('#year').textContent=new Date().getFullYear();
 
+
+/* popular categories: asli count ke saath */
+const POPCATS=[
+  {name:'Tools',icon:'🔧',sub:'Roz kaam aane wale tools'},
+  {name:'Games',icon:'🎮',sub:'Emulator aur games'},
+  {name:'Media',icon:'▶️',sub:'Video, music, gallery'},
+  {name:'Security',icon:'🔒',sub:'Privacy aur safety'},
+  {name:'Productivity',icon:'✅',sub:'Kaam tez karo'},
+  {name:'Customization',icon:'🎨',sub:'Phone ko apna banao'},
+];
+$('#popCatGrid').innerHTML=POPCATS.map(c=>
+  `<button class="popcat" data-popcat="${esc(c.name)}"><span class="pc-ic">${c.icon}</span>
+   <b>${esc(c.name)}</b><small>${esc(c.sub)}</small><span class="pc-count">${catCount(c.name)} apps</span></button>`).join('');
+$$('#popCatGrid .popcat').forEach(b=>b.onclick=()=>selectCat(b.dataset.popcat,true));
+
+/* filters */
+function syncFilters(){
+  $$('.fchip[data-filter]').forEach(b=>{
+    const on=filters[b.dataset.filter];
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+  });
+  const n=Object.values(filters).filter(Boolean).length;
+  $('#filterCount').textContent=n?n+' filter lage hain':'';
+}
+$$('.fchip[data-filter]').forEach(b=>b.onclick=()=>{
+  filters[b.dataset.filter]=!filters[b.dataset.filter]; shown=12; syncFilters(); renderApps();
+});
+$('#filterReset').onclick=()=>{
+  filters={trending:false,new:false,favs:false}; activeCat='All Apps'; query=''; qInput.value='';
+  shown=12; syncFilters(); renderCats(); renderChips(); renderApps(); toast('↺ Saare filter hat gaye');
+};
+
+/* recent searches */
+let recentQ=store.get('recentQ',[]);
+function saveRecentQ(q){
+  if(!q||q.length<2)return;
+  recentQ=[q,...recentQ.filter(x=>x!==q)].slice(0,6); store.set('recentQ',recentQ);
+}
+function showRecentQ(){
+  if(qInput.value.trim()||!recentQ.length){suggest.classList.remove('on');return;}
+  suggest.innerHTML='<div class="suggest-head">🕘 Recent Searches <button id="clearRecentQ">Saaf karo</button></div>'
+    +recentQ.map(q=>`<button data-recentq="${esc(q)}"><span class="s-ic">🔍</span><span><b>${esc(q)}</b></span></button>`).join('');
+  suggest.classList.add('on');
+  $$('#suggest [data-recentq]').forEach(b=>b.onclick=()=>{
+    qInput.value=b.dataset.recentq; qInput.dispatchEvent(new Event('input'));
+  });
+  const c=$('#clearRecentQ'); if(c)c.onclick=()=>{recentQ=[];store.set('recentQ',[]);suggest.classList.remove('on');};
+}
+qInput.addEventListener('focus',showRecentQ);
+
+/* newsletter: validation + local save, fake send nahi */
+const newsForm=$('#newsForm');
+if(newsForm){
+  const savedEmail=store.get('newsletter','');
+  if(savedEmail){$('#newsEmail').value=savedEmail;
+    $('#newsMsg').textContent='✅ Tumhara email save hai: '+savedEmail+' — list chalu hote hi khabar milegi.';}
+  newsForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=$('#newsEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+      $('#newsMsg').textContent='😅 Sahi email likho, jaise naam@gmail.com'; $('#newsEmail').focus(); return;
+    }
+    store.set('newsletter',v);
+    $('#newsMsg').textContent='✅ Save ho gaya! Email list chalu hote hi roz ke apps yahi milenge. Tab tak Telegram join kar lo.';
+    toast('📬 Email save ho gaya');
+  });
+}
+
 function renderAll(){renderCats();renderChips();renderApps();renderFavs();
   $('#dailyGrid').innerHTML=daily.map(card).join('');bindCards($('#dailyGrid'));}
 renderAll();
 
 /* deep link: #app-slug */
 if(location.hash.startsWith('#app-')) openGuide(location.hash.slice(5));
+if(location.hash.startsWith('#cat-')) selectCat(decodeURIComponent(location.hash.slice(5)),true);
 
 /* PWA service worker (https par hi chalega) */
 if('serviceWorker' in navigator&&location.protocol==='https:'){
-  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    reg.addEventListener('updatefound',()=>toast('🔄 Naya version aa gaya — page refresh karo'));
+  }).catch(()=>{});
 }
 
 /* internet jaye to offline game page */

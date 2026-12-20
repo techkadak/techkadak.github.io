@@ -11,8 +11,12 @@
 <meta property="og:description" content="Roz naye free/open-source apps, official download links aur poora guide. Founder: Rohit Saini.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://techkadak.github.io/">
 <meta name="theme-color" content="#0a0f05">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TECH KADAK — Kadak Store">
+<meta name="twitter:description" content="Roz naye free/open-source apps, official download links aur Hinglish guides. Founder: Rohit Saini.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <!-- Google AdSense: approval ke baad yahan apna script lagao (ca-pub-XXXX). Abhi placeholder hai, asli ad nahi chal raha. -->
 <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
 <script type="application/ld+json">
@@ -24,6 +28,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#apps">Seedha apps par jao</a>
 <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
 
 <header id="topbar">
@@ -50,7 +55,7 @@
   <img class="drawer-logo" data-logo alt="Tech Kadak logo">
   <a href="#top">🏠 Home</a><a href="#daily">🔥 Today's 5 Apps</a><a href="#apps">📱 Saare Apps</a>
   <a href="#categories">🗂️ Categories</a><a href="#collections">📚 Collections</a>
-  <a href="#articles">📰 Articles</a><a href="#favorites">❤️ Mere Favorites</a><a href="#about">👑 About Rohit Saini</a>
+  <a href="#articles">📰 Articles</a><a href="#favorites">❤️ Mere Favorites</a><a href="#apps" data-catlink="Tools">🔧 Developer Tools</a><a href="#about">👑 About Rohit Saini</a><a href="privacy.html">🔒 Privacy Policy</a><a href="terms.html">📜 Terms</a>
   <div class="drawer-social">
     <a href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://t.me/techkadak" target="_blank" rel="noopener">Telegram</a>
@@ -74,7 +79,7 @@
     <div class="searchbox">
       <span>🔍</span>
       <input id="q" type="search" placeholder="App dhundho… jaise Mihon, wallpaper, emulator" aria-label="App search" autocomplete="off">
-      <kbd>/</kbd>
+      <button class="search-clear" id="searchClear" aria-label="Search saaf karo" hidden>✕</button><kbd>/</kbd>
       <div class="suggest" id="suggest"></div>
     </div>
     <div class="hero-stats">
@@ -141,6 +146,19 @@
 <!-- AdSense slot 2: feed ke beech -->
 <div class="ad" data-adsense-slot="in-feed">AdSense Slot<small>In-feed ad ki jagah taiyaar hai</small></div>
 
+<!-- ============ POPULAR CATEGORIES ============ -->
+<section id="popcats" class="panel reveal">
+  <div class="sec-head"><div><h2>🗂️ Popular Categories</h2><p>Jo category chahiye, seedha wahi kholo</p></div>
+  <a class="viewall" href="#categories">Saari Categories →</a></div>
+  <div class="popcat-grid" id="popCatGrid"></div>
+</section>
+
+<!-- ============ COLLECTIONS ============ -->
+<section id="collections" class="panel reveal">
+  <div class="sec-head"><div><h2>📚 Trending Collections</h2><p>Curated app packs for different needs</p></div></div>
+  <div class="collections" id="collectionGrid"></div>
+</section>
+
 <!-- ============ ALL APPS ============ -->
 <section id="apps" class="panel reveal">
   <div class="sec-head"><div><h2>📱 Saare Apps</h2><p id="countLine"></p></div>
@@ -149,17 +167,19 @@
       <option value="trending">Trending pehle</option>
       <option value="new">Naye pehle</option>
       <option value="az">Naam A–Z</option>
+      <option value="za">Naam Z–A</option>
     </select></label></div>
   <div class="chips" id="chips"></div>
+  <div class="filter-bar" role="group" aria-label="App filters">
+    <button class="chip fchip" data-filter="trending" aria-pressed="false">🔥 Trending</button>
+    <button class="chip fchip" data-filter="new" aria-pressed="false">🆕 Naye Apps</button>
+    <button class="chip fchip" data-filter="favs" aria-pressed="false">❤️ Mere Favorites</button>
+    <button class="chip fchip reset" id="filterReset">↺ Reset</button>
+    <span class="filter-count" id="filterCount" aria-live="polite"></span>
+  </div>
   <div class="cards-grid" id="appGrid"></div>
   <p class="empty" id="empty" style="display:none">Ye app nahi mila 😅 Naam dobara check karo, ya <a href="https://t.me/techkadak" target="_blank" rel="noopener">Telegram</a> par maango — wahan roz naye apps aate hain.</p>
   <button class="btn ghost more-btn" id="moreBtn">Aur Apps Dikhao ↓</button>
-</section>
-
-<!-- ============ COLLECTIONS ============ -->
-<section id="collections" class="panel reveal">
-  <div class="sec-head"><div><h2>📚 Trending Collections</h2><p>Curated app packs for different needs</p></div></div>
-  <div class="collections" id="collectionGrid"></div>
 </section>
 
 <!-- ============ FAVORITES / RECENT ============ -->
@@ -216,6 +236,21 @@
 </aside>
 </div><!-- /layout -->
 
+<!-- ============ NEWSLETTER ============ -->
+<section class="wrap" id="newsletter">
+  <div class="panel newsletter reveal">
+    <h2>📬 Roz Ke Apps Email Par?</h2>
+    <p>Apna email likh do. Sach ye hai ki email list abhi chalu nahi hui hai — email yahi browser mein save hoga, aur roz ke apps ke liye <b>Telegram</b> sabse tez hai. List chalu hote hi yahi email kaam aayega.</p>
+    <form id="newsForm" novalidate>
+      <label class="sr-only" for="newsEmail">Email address</label>
+      <input id="newsEmail" type="email" placeholder="tumhara@email.com" autocomplete="email" required>
+      <button class="btn" type="submit">Subscribe Karo</button>
+    </form>
+    <p class="news-msg" id="newsMsg" role="status"></p>
+    <a class="btn ghost" href="https://t.me/techkadak" target="_blank" rel="noopener">✈️ Telegram Par Roz Paao</a>
+  </div>
+</section>
+
 <!-- ============ ABOUT ============ -->
 <section class="wrap" id="about">
   <div class="panel founder reveal">
@@ -252,6 +287,8 @@
       <a href="https://t.me/techkadak" target="_blank" rel="noopener">Telegram @techkadak</a>
       <a href="https://github.com/techkadak" target="_blank" rel="noopener">GitHub @techkadak</a>
       <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="https://t.me/techkadak" target="_blank" rel="noopener">Contact (Telegram)</a>
       <a href="offline.html">🎮 Offline Dino Game</a></div>
   </div>
   <div class="wrap foot-base">

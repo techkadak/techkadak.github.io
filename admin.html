@@ -4,7 +4,8 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin — Tech Kadak</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 .admin-wrap{max-width:880px;margin:0 auto;padding:34px 16px 80px}
 .admin-card{background:var(--panel);border:1.5px solid var(--line-soft);border-radius:26px;padding:30px 24px;margin-bottom:20px}
@@ -31,6 +32,16 @@
 .stat-row small{color:var(--faint);font-weight:800;text-transform:uppercase;font-size:11.5px;letter-spacing:.6px}
 code{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13px;word-break:break-all}
 ol.steps-list{margin:10px 0 0 20px;color:var(--muted);display:grid;gap:8px;font-weight:550}
+.field textarea,.field select{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;color:var(--text);padding:14px 16px;font-size:16px;outline:none;font-family:inherit}
+.field textarea:focus,.field select:focus{border-color:var(--lime);box-shadow:var(--glow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:620px){.form-grid{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:center;font-weight:800;margin:6px 0 14px}
+.check input{width:22px;height:22px;accent-color:var(--lime)}
+.out-box{width:100%;min-height:130px;background:var(--bg2);border:1.5px dashed var(--lime-dark);border-radius:14px;color:var(--text);padding:14px;font-family:ui-monospace,monospace;font-size:12.5px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn-row .btn{flex:1;min-width:160px;justify-content:center}
+.ok-msg{color:var(--lime);font-weight:800;text-align:center;margin-top:10px;min-height:22px}
 </style>
 </head>
 <body>
@@ -63,6 +74,8 @@ ol.steps-list{margin:10px 0 0 20px;color:var(--muted);display:grid;gap:8px;font-
     <div class="stat-row">
       <div><b id="statApps">0</b><small>Website Par Apps</small></div>
       <div><b id="statNews">0</b><small>Articles</small></div>
+      <div><b id="statCats">0</b><small>Categories</small></div>
+      <div><b id="statTrend">0</b><small>Trending Apps</small></div>
       <div><b id="statFavs">0</b><small>Is Browser Ke Favorites</small></div>
       <div><b id="statVisits">0</b><small>Is Browser Se Visits</small></div>
     </div>
@@ -96,6 +109,48 @@ ol.steps-list{margin:10px 0 0 20px;color:var(--muted);display:grid;gap:8px;font-
       <li>Phir <a href="https://search.google.com/search-console" target="_blank" rel="noopener" style="color:var(--lime);font-weight:800">Search Console</a> mein website add karke sitemap <code>sitemap.xml</code> submit karo — isse Google par "Rohit Saini Tech Kadak" jaldi aayega.</li>
       <li>Traffic badhne par <a href="https://adsense.google.com/" target="_blank" rel="noopener" style="color:var(--lime);font-weight:800">AdSense</a> ke liye apply karo; website mein ad ki 4 jagah pehle se taiyaar hain.</li>
     </ol>
+  </div>
+
+
+  <div class="admin-card">
+    <h2 style="margin-bottom:6px">➕ Naya App Jodo</h2>
+    <p class="sub" style="text-align:left;margin-bottom:18px">Form bharo, neeche taiyaar data milega — use copy karke Meeku ko bhej do, woh website par live kar degi. (Static site hai, isliye app seedha yahan se publish nahi hota.)</p>
+    <form id="appForm">
+      <div class="form-grid">
+        <div class="field"><label for="aName">App ka naam *</label><input id="aName" required placeholder="jaise LocalSend"></div>
+        <div class="field"><label for="aEmoji">Icon emoji</label><input id="aEmoji" placeholder="📱" maxlength="4"></div>
+        <div class="field"><label for="aCat">Category *</label><input id="aCat" required list="catList" placeholder="Tools"><datalist id="catList"></datalist></div>
+        <div class="field"><label for="aTag">Ek line mein fayda *</label><input id="aTag" required placeholder="Bina internet file share"></div>
+      </div>
+      <div class="field"><label for="aDesc">Description *</label><textarea id="aDesc" rows="2" required placeholder="App kya karta hai, 1-2 line Hinglish mein"></textarea></div>
+      <div class="field"><label for="aLink">Official download link *</label><input id="aLink" type="url" required placeholder="https://github.com/..."></div>
+      <div class="field"><label for="aLimit">Sach wali limit *</label><input id="aLimit" required placeholder="jaise: dono phone par app chahiye"></div>
+      <div class="field"><label for="aGuide">Guide ke 4 steps (har line ek step)</label><textarea id="aGuide" rows="4" placeholder="Download karo&#10;Install karo&#10;Pehli baar kholo&#10;Set karo"></textarea></div>
+      <label class="check"><input type="checkbox" id="aTrend"> 🔥 Trending mein dikhao</label>
+      <button class="btn big" type="submit">Data Taiyaar Karo →</button>
+      <p class="err" id="appErr"></p>
+    </form>
+    <textarea class="out-box" id="appOut" readonly placeholder="Taiyaar data yahan aayega…" aria-label="Taiyaar app data"></textarea>
+    <div class="btn-row">
+      <button class="btn ghost" id="copyApp" type="button">📋 Copy Karo</button>
+      <button class="btn ghost" id="dlApp" type="button">⬇ File Download</button>
+    </div>
+    <p class="ok-msg" id="appOk"></p>
+  </div>
+
+  <div class="admin-card">
+    <h2 style="margin-bottom:6px">📰 Naya Article Likho</h2>
+    <p class="sub" style="text-align:left;margin-bottom:18px">Article likho, taiyaar data copy karke Meeku ko bhej do — live ho jayega.</p>
+    <form id="artForm">
+      <div class="field"><label for="nTitle">Title *</label><input id="nTitle" required placeholder="Article ka title"></div>
+      <div class="field"><label for="nCat">Category</label><input id="nCat" placeholder="App News"></div>
+      <div class="field"><label for="nBody">Article *</label><textarea id="nBody" rows="5" required placeholder="Poora article Hinglish mein…"></textarea></div>
+      <button class="btn big" type="submit">Article Data Taiyaar Karo →</button>
+      <p class="err" id="artErr"></p>
+    </form>
+    <textarea class="out-box" id="artOut" readonly placeholder="Taiyaar article data yahan aayega…" aria-label="Taiyaar article data"></textarea>
+    <div class="btn-row"><button class="btn ghost" id="copyArt" type="button">📋 Copy Karo</button></div>
+    <p class="ok-msg" id="artOk"></p>
   </div>
 
   <div class="admin-card">
@@ -161,5 +216,49 @@ $('#resetBtn').onclick=()=>{
     localStorage.removeItem('tk-admin');sessionStorage.removeItem('tk-admin-in');location.reload();
   }
 };
+
+/* stats extra */
+const _apps=window.TK_APPS||[];
+$('#statCats') && ($('#statCats').textContent=new Set(_apps.map(a=>a.cat)).size);
+$('#statTrend') && ($('#statTrend').textContent=_apps.filter(a=>a.trending).length);
+const _dl=$('#catList');
+if(_dl) _dl.innerHTML=[...new Set(_apps.map(a=>a.cat))].map(c=>`<option value="${c}">`).join('');
+const slugify=s=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const today=()=>new Date().toISOString().slice(0,10);
+async function copyText(t,msgEl){
+  if(!t.trim()){msgEl.textContent='Pehle form bhar ke data taiyaar karo.';return;}
+  try{await navigator.clipboard.writeText(t);msgEl.textContent='✅ Copy ho gaya — Meeku ko bhej do, live kar degi.';}
+  catch(e){msgEl.textContent='Copy nahi hua — upar wale box se khud select karke copy karo.';}
+}
+$('#appForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#aName').value.trim(), link=$('#aLink').value.trim(), err=$('#appErr');
+  err.textContent='';
+  if(!/^https:\/\//.test(link)){err.textContent='Link https:// se shuru hona chahiye — sirf official link do.';return;}
+  if(_apps.some(a=>a.slug===slugify(name))){err.textContent='Ye app website par pehle se hai!';return;}
+  let guide=$('#aGuide').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  while(guide.length<4) guide.push(['Official link se download karo.','Install karo, sirf official link ke liye permission do.','App kholo aur zaroori permission do.','Settings apne hisaab se set karo.'][guide.length]);
+  const entry={name,slug:slugify(name),cat:$('#aCat').value.trim(),tag:$('#aTag').value.trim(),
+    desc:$('#aDesc').value.trim(),link,limit:$('#aLimit').value.trim(),
+    emoji:$('#aEmoji').value.trim()||'📱',date:today(),trending:$('#aTrend').checked,guide:guide.slice(0,4)};
+  $('#appOut').value=JSON.stringify(entry,null,1);
+  $('#appOk').textContent='✅ Data taiyaar hai — copy karke Meeku ko bhej do.';
+});
+$('#copyApp').onclick=()=>copyText($('#appOut').value,$('#appOk'));
+$('#dlApp').onclick=()=>{
+  const t=$('#appOut').value;
+  if(!t.trim()){$('#appOk').textContent='Pehle form bhar ke data taiyaar karo.';return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));
+  a.download='naya-app.json'; a.click(); URL.revokeObjectURL(a.href);
+};
+$('#artForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const entry={title:$('#nTitle').value.trim(),date:today(),
+    cat:$('#nCat').value.trim()||'App News',body:$('#nBody').value.trim()};
+  $('#artOut').value=JSON.stringify(entry,null,1);
+  $('#artOk').textContent='✅ Article data taiyaar hai — copy karke Meeku ko bhej do.';
+});
+$('#copyArt').onclick=()=>copyText($('#artOut').value,$('#artOk'));
 </script>
 </body></html>

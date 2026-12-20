@@ -25,3 +25,13 @@ commented script mein apna `ca-pub-XXXX` lagao aur slots mein ad code daalo.
   Google Analytics + Search Console + AdSense jodna hoga (admin panel mein steps diye hain).
 - App cards par version/size nahi likha hai kyunki wo badalta rehta hai — fake number nahi dikhaya gaya.
 - Guide ke screenshot steps samjhane wale phone frames hain, asli app screenshots nahi.
+
+## Master prompt upgrade (2026-12-20)
+Homepage order: hero → quick categories → Today's New Apps → Trending → Popular Categories →
+Featured Collections → app library (filters/sort/search suggestions/recent searches) → articles →
+favorites → newsletter → about → footer. App guide mein meta info (category/price/source/license)
+aur problem-report link. Admin panel mein Naya App / Naya Article form hai jo taiyaar data
+export karta hai (copy/download karke Meeku ko bhejo, live ho jayega). Terms page, PWA icon,
+accessibility (skip link, focus, touch targets) aur mobile safe-area hardening bhi hai.
+Static limits wahi hain: asli backend/database/server login, email sending aur traffic ke liye
+Google Analytics/AdSense jodna padega.

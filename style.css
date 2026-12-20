@@ -336,3 +336,62 @@ p,h1,h2,h3,small,b{overflow-wrap:break-word}
   .brand-txt{min-width:0}
   .brand-txt b,.brand-txt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+
+/* ===== Master prompt upgrade (2026-12-20): mobile-first + naye sections ===== */
+:root{--faint:#93ab7c}
+body.light{--faint:#5c7444}
+.skip-link{position:fixed;top:-60px;left:12px;z-index:200;background:var(--lime);color:#0a1400;font-weight:900;padding:12px 18px;border-radius:999px;transition:.2s}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:8px}
+header{padding-top:calc(10px + env(safe-area-inset-top))}
+.search-clear{background:var(--panel2);border:1.5px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:14px;flex-shrink:0}
+.suggest-head{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 4px;font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--faint)}
+.suggest-head button{background:none;border:none;color:var(--lime);font-weight:900;cursor:pointer;font-family:inherit;font-size:12.5px;padding:4px}
+body.light .suggest-head button{color:var(--lime-dark)}
+.new-badge{position:absolute;top:48px;right:12px;background:#ff3b6b;color:#fff;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:999px;letter-spacing:.4px}
+.filter-bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.fchip{min-height:44px}
+.fchip.reset{border-style:dashed}
+.filter-count{color:var(--faint);font-weight:800;font-size:13px}
+.chip{min-height:44px}
+.popcat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px}
+.popcat{background:var(--card);border:1.5px solid var(--line-soft);border-radius:20px;padding:18px;text-align:left;color:var(--text);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:3px;transition:.2s;min-height:118px}
+.popcat:hover{border-color:var(--lime);transform:translateY(-4px);box-shadow:var(--glow)}
+.popcat .pc-ic{font-size:30px}
+.popcat b{font-size:17px}
+.popcat small{color:var(--faint);font-weight:600}
+.popcat .pc-count{margin-top:auto;color:var(--lime);font-weight:900;font-size:13px}
+body.light .popcat .pc-count{color:var(--lime-dark)}
+.newsletter{text-align:center;margin-top:20px}
+.newsletter h2{font-size:clamp(23px,4vw,32px);font-weight:900}
+.newsletter p{color:var(--muted);max-width:620px;margin:10px auto 18px;font-weight:550}
+.newsletter form{display:flex;gap:10px;max-width:560px;margin:0 auto;flex-wrap:wrap}
+.newsletter input{flex:1;min-width:min(260px,100%);background:var(--bg2);border:1.5px solid var(--line);border-radius:999px;color:var(--text);padding:14px 20px;font-size:16px;outline:none;font-family:inherit}
+.newsletter input:focus{border-color:var(--lime);box-shadow:var(--glow)}
+.newsletter form .btn{justify-content:center}
+.news-msg{color:var(--lime);font-weight:800;min-height:24px;margin:12px auto 6px}
+body.light .news-msg{color:var(--lime-dark)}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px;margin:18px 0 4px}
+.meta-grid div{background:var(--bg2);border:1.5px solid var(--line-soft);border-radius:15px;padding:12px 14px}
+.meta-grid small{display:block;color:var(--faint);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+.meta-grid b{font-size:15px;overflow-wrap:anywhere}
+@media(max-width:759px){
+  .hero{padding-top:18px}
+  .hero-char{width:min(220px,60vw)}
+  .hero-stats{gap:16px}
+  .hero-stats b{font-size:21px}
+  .cat{min-height:66px}
+  .cat span:last-child,.cat{overflow-wrap:anywhere}
+  .popcat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .newsletter form{flex-direction:column}
+  .newsletter form .btn{width:100%}
+  main{padding-bottom:8px}
+}
+@media(max-width:380px){
+  #bellBtn{display:none}
+  .cat{font-size:10.5px;padding:12px 1px 10px}
+  .popcat-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-cta .btn{font-size:14px}
+}
