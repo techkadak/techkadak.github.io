@@ -47,7 +47,7 @@ if(window.TK_LOGO) $$('[data-logo]').forEach(img=>img.src=window.TK_LOGO);
 if(window.TK_FAVICON){const l=document.createElement('link');l.rel='icon';l.href=window.TK_FAVICON;document.head.appendChild(l);}
 
 /* theme */
-if(store.get('theme','light')==='light') document.body.classList.add('light');
+document.body.classList.toggle('light',store.get('theme','light')==='light');
 const syncThemeBtn=()=>{$('#themeBtn').textContent=document.body.classList.contains('light')?'☀️':'🌙'};
 syncThemeBtn();
 $('#themeBtn').onclick=()=>{document.body.classList.toggle('light');

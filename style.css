@@ -719,3 +719,31 @@ footer{background:linear-gradient(180deg,transparent,rgba(4,40,34,.45))}
   .panel{border-radius:30px}
 }
 @media (prefers-reduced-motion:reduce){.bottombar .nav-glass{transition:none}}
+
+/* ===== Flicker fix (2026-12-20): white/black glitch khatm =====
+   Wajah: background-attachment:fixed + bade panels par heavy backdrop-blur
+   Android Chrome par har scroll frame mein poora background repaint karta
+   tha, tiles white/black flash hoti thi. Ab gradient ek fixed composited
+   layer (body::before) par hai, bade panels ka blur band (glass look
+   translucent gradient se bacha hai), sirf chhote header/bottom-nav par
+   halka blur hai. html par solid rang taaki load/overscroll par white
+   flash na aaye. */
+html{background:#0d6e63;color-scheme:dark}
+body,body.light{background:transparent;transition:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  transform:translateZ(0);
+  background:
+    radial-gradient(420px 420px at 108% -40px,rgba(140,220,255,.55),rgba(140,220,255,0) 62%),
+    radial-gradient(360px 360px at -90px 240px,rgba(120,255,150,.45),rgba(120,255,150,0) 62%),
+    radial-gradient(300px 300px at 112% 900px,rgba(90,190,255,.40),rgba(90,190,255,0) 62%),
+    radial-gradient(340px 340px at -100px 1700px,rgba(110,255,170,.32),rgba(110,255,170,0) 62%),
+    radial-gradient(320px 320px at 108% 2600px,rgba(120,210,255,.34),rgba(120,210,255,0) 62%),
+    linear-gradient(155deg,#57b81e 0%,#1d8a4c 26%,#0d6e63 52%,#0a5d86 78%,#0b4d8f 100%)}
+.panel,.latest-sec,.newsletter,.hero,.modal,.dl-bar,#toTop{
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.panel,.latest-sec,.newsletter,.hero{
+  background:linear-gradient(150deg,rgba(255,255,255,.24),rgba(255,255,255,.09) 55%,rgba(160,230,255,.15))!important}
+header,.bottombar{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transform:translateZ(0);backface-visibility:hidden}
+.reveal{transform:none;transition:opacity .45s ease}
+.reveal.in{transform:none}
