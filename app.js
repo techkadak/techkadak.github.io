@@ -350,3 +350,6 @@ if(location.hash.startsWith('#app-')) openGuide(location.hash.slice(5));
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
+/* internet jaye to offline game page */
+window.addEventListener('offline',()=>{location.href='offline.html';});
