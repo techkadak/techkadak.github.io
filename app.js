@@ -104,28 +104,34 @@ function renderChips(){
   $$('#chips .chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.chip;shown=12;renderCats();renderChips();renderApps();});
 }
 
-/* card */
+/* card — reference jaisa: bada gol icon left, badge+naam+2 line desc,
+   dil right, bada lime Download pill + GitHub gol button. Fake rating/size nahi. */
+const GH_SVG='<svg viewBox="0 0 16 16" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>';
+const HEART_SVG='<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>';
 function card(a){
   const fav=favs.has(a.slug);
-  return `<article class="card" data-open="${a.slug}" tabindex="0" role="button" aria-label="${esc(a.name)} guide kholo">
-    <span class="free-badge">FREE ✓</span>${a.date===latestDate?'<span class="new-badge">🆕 NEW</span>':''}
-    <button class="fav-btn${fav?' on':''}" data-fav="${a.slug}" aria-label="Favorite">${fav?'❤️':'🤍'}</button>
+  const isNew=a.date===latestDate;
+  const host=(()=>{try{return new URL(a.link).hostname}catch(e){return ''}})();
+  const isGH=host==='github.com';
+  const badges=(isNew?'<span class="cb cb-new">NEW</span>':'')
+    +(a.trending?'<span class="cb cb-pop">🔥 POPULAR</span>':'');
+  return `<article class="card app-card" data-open="${a.slug}" tabindex="0" role="button" aria-label="${esc(a.name)} guide kholo">
     ${iconHTML(a,'ic')}
-    <h3>${esc(a.name)}</h3>
-    <div class="tag">${esc(a.tag)}</div>
-    <p>${esc(a.desc)}</p>
-    <div class="meta-grid">
-      <div><small>Category</small><b>${esc(a.cat)}</b></div>
-      <div><small>Price</small><b>FREE ✓</b></div>
-      <div><small>Website Par Aaya</small><b>${esc(a.date)}</b></div>
-      <div><small>Download Source</small><b>${esc((()=>{try{return new URL(a.link).hostname}catch(e){return 'official page'}})())}</b></div>
-      <div><small>License</small><b>Open Source</b></div>
-      <div><small>Platform</small><b>Android</b></div>
+    <div class="card-main">
+      ${badges?`<div class="card-badges">${badges}</div>`:''}
+      <h3>${esc(a.name)}</h3>
+      <p>${esc(a.desc)}</p>
+      <div class="card-bottom">
+        <span class="card-meta"><b>✓ FREE</b>${host?`<span>⬇ ${esc(host)}</span>`:''}</span>
+        <span class="card-actions">${a.link?`
+          <a class="dl-btn" href="${a.link}" target="_blank" rel="noopener" data-dl="${esc(a.name)}" aria-label="${esc(a.name)} download">Download <span aria-hidden="true">↓</span></a>
+          <a class="gh-btn" href="${a.link}" target="_blank" rel="noopener" data-dl="${esc(a.name)}" aria-label="${esc(a.name)} ${isGH?'GitHub source':'official source'}">${isGH?GH_SVG:'↗'}</a>`
+          :'<span class="dl-btn dl-off">⏳ Jald Aayega</span>'}
+        </span>
+      </div>
     </div>
-    <div class="tags"><span>Open Source</span><span>${esc(a.cat)}</span></div>
-    <div class="card-foot"><small>📅 ${esc(a.date)} · Guide ready</small>
-      <a class="dl-btn" href="${a.link}" target="_blank" rel="noopener" data-dl="${esc(a.name)}" aria-label="${esc(a.name)} download">Download ⬇</a>
-    </div></article>`;
+    <button class="fav-btn${fav?' on':''}" data-fav="${a.slug}" aria-label="Favorite">${HEART_SVG}</button>
+  </article>`;
 }
 function bindCards(root){
   root.querySelectorAll('[data-open]').forEach(el=>{

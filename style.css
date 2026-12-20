@@ -1049,3 +1049,53 @@ footer{background:linear-gradient(180deg,transparent,rgba(10,18,6,.85));border-t
   .cat-grid{gap:8px}
   .cat{border-radius:20px}
 }
+
+/* ===== App cards same-to-same reference (2026-12-20) =====
+   Bada gol icon left, NEW/POPULAR badge upar, naam + 2 line desc,
+   dil right, bada lime Download pill + GitHub gol button.
+   Fake rating/size nahi — meta mein asal FREE + download source. */
+.cards-grid{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
+.cards-row{grid-auto-columns:min(88vw,430px)}
+.app-card{display:flex;flex-direction:row;align-items:stretch;gap:14px;
+  padding:16px 16px 14px;border-radius:26px;min-height:134px}
+.app-card:hover{transform:translateY(-3px)}
+.app-card .ic{width:84px;height:84px;border-radius:24px;font-size:42px;align-self:center;flex-shrink:0}
+.card-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.card-badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+.cb{font-size:11px;font-weight:900;letter-spacing:.5px;padding:4px 11px;border-radius:999px;line-height:1.25}
+.cb-new{background:linear-gradient(160deg,#ff7aa8,#ff2e7e);color:#fff;box-shadow:0 6px 16px rgba(255,46,126,.45)}
+.cb-pop{background:linear-gradient(160deg,#ffe259,#ffb300);color:#2a1c00;box-shadow:0 6px 16px rgba(255,179,0,.4)}
+.app-card h3{font-size:21px;font-weight:900;line-height:1.15;padding-right:36px;overflow-wrap:anywhere}
+.app-card p{font-size:14px;line-height:1.38;margin-top:3px;padding-right:8px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-bottom{margin-top:auto;padding-top:10px;display:flex;align-items:center;
+  justify-content:space-between;gap:10px}
+.card-meta{display:flex;gap:13px;align-items:center;font-size:13px;font-weight:700;
+  color:#dfeccf;white-space:nowrap;min-width:0}
+.card-meta b{color:#fff;font-weight:900}
+.card-meta span{color:#a9bf92;overflow:hidden;text-overflow:ellipsis}
+.card-actions{display:flex;gap:9px;align-items:center;margin-left:auto;flex-shrink:0}
+.app-card .dl-btn{min-height:46px;padding:11px 20px;font-size:15.5px}
+.gh-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.03) 60%),#0a1007;
+  border:1.5px solid rgba(198,255,77,.55);color:#fff;font-size:19px;font-weight:900;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 0 16px rgba(120,210,0,.3),0 10px 22px rgba(0,0,0,.55);
+  transition:.2s}
+.gh-btn:hover{transform:translateY(-2px);border-color:rgba(198,255,77,.9)}
+.app-card .fav-btn{top:13px;right:13px;width:34px;height:34px;background:transparent;
+  border:none;box-shadow:none;color:#fff}
+.app-card .fav-btn.on{color:#ff5d8f}
+.app-card .fav-btn.on svg{fill:#ff5d8f}
+@media(max-width:400px){
+  .app-card{gap:11px;padding:13px 13px 12px;border-radius:23px;min-height:122px}
+  .app-card .ic{width:72px;height:72px;border-radius:20px;font-size:36px}
+  .app-card h3{font-size:19px}
+  .app-card p{font-size:13.5px}
+  .app-card .dl-btn{min-height:44px;padding:10px 15px;font-size:14.5px}
+  .gh-btn{width:42px;height:42px}
+  .card-meta span{display:none}
+}
+@media(max-width:340px){
+  .app-card .ic{width:62px;height:62px;border-radius:17px}
+  .app-card .dl-btn{padding:10px 12px;font-size:13.5px}
+}
