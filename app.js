@@ -547,3 +547,25 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 
 /* internet jaye to offline game page */
 window.addEventListener('offline',()=>{location.href='offline.html';});
+
+/* bottom nav: sliding liquid-glass indicator */
+(function(){
+  const bar=document.querySelector('.bottombar'); if(!bar) return;
+  const glass=document.createElement('div'); glass.className='nav-glass'; glass.setAttribute('aria-hidden','true');
+  bar.prepend(glass);
+  let raf=0;
+  function move(){
+    cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{
+      const on=bar.querySelector('a.on')||bar.querySelector('a');
+      if(!on) return;
+      glass.style.width=on.offsetWidth+'px';
+      glass.style.transform='translateX('+on.offsetLeft+'px)';
+    });
+  }
+  new MutationObserver(move).observe(bar,{attributes:true,subtree:true,attributeFilter:['class']});
+  window.addEventListener('resize',move);
+  window.addEventListener('orientationchange',()=>setTimeout(move,120));
+  bar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setTimeout(move,30)));
+  move(); setTimeout(move,350);
+})();
