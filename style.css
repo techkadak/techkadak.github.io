@@ -399,7 +399,7 @@ body.light .news-msg{color:var(--lime-dark)}
 
 /* ===== App icon + pop-up fix (2026-12-20): asli icon, download bar, back button ===== */
 .app-ic{display:grid;place-items:center;overflow:hidden;flex-shrink:0;background:linear-gradient(145deg,var(--panel2),var(--bg2));border:1.5px solid var(--line)}
-.app-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.app-ic img{width:100%;height:100%;object-fit:contain;display:block}
 .app-ic.noimg{color:var(--text)}
 .card .ic{border-radius:18px}
 .trend .t-ic{border-radius:15px}

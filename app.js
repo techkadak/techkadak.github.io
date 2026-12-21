@@ -12,8 +12,11 @@ let activeCat='All Apps', query='', sortMode='trending', shown=12;
 let filters={trending:false,new:false,favs:false};
 const latestDate=apps.reduce((m,a)=>a.date>m?a.date:m,'');
 
-/* asli app icon: F-Droid icon -> GitHub avatar/site icon -> emoji fallback.
-   Icon na mile to tile khaali nahi dikhta, emoji aa jata hai. */
+/* asli app icon (Rohit rule 2026-12-21): data.js ke "icon" field wala REAL icon hi lagega —
+   official GitHub repo / F-Droid / Google Play / official site se verify kiya hua.
+   GitHub owner ki profile photo ya guess icon kabhi nahi (wahi purani gadbad thi:
+   app ki jagah developer ki anime DP dikh rahi thi). Icon na ho to F-Droid icon,
+   woh bhi na mile to emoji fallback — tile khaali nahi dikhta. */
 const FDROID_PKG={gkd:'li.songe.gkd','lavender-photos':'com.kaii.photos','next-player':'dev.anilbeesetti.nextplayer',
   mihon:'app.mihon','droid-ify':'com.looker.droidify',obtainium:'dev.imranr.obtainium',
   'breezy-weather':'org.breezyweather',auxio:'org.oxycblt.auxio',heliboard:'helium314.keyboard',
@@ -23,12 +26,11 @@ const FDROID_PKG={gkd:'li.songe.gkd','lavender-photos':'com.kaii.photos','next-p
   newpipe:'org.schabi.newpipe','organic-maps':'app.organicmaps',joplin:'net.cozic.joplin',ppsspp:'org.ppsspp.ppsspp'};
 function iconURLs(a){
   if(a.slug==='kadakstore'&&window.TK_LOGO)return[window.TK_LOGO];
-  const urls=[]; let pkg=FDROID_PKG[a.slug];
-  const fm=a.link.match(/f-droid\.org\/packages\/([^/]+)/); if(fm)pkg=fm[1];
+  const urls=[];
+  if(a.icon)urls.push(a.icon);
+  let pkg=FDROID_PKG[a.slug];
+  const fm=(a.link||'').match(/f-droid\.org\/packages\/([^/]+)/); if(fm)pkg=fm[1];
   if(pkg)urls.push('https://f-droid.org/repo/'+pkg+'/en-US/icon.png');
-  const gm=a.link.match(/github\.com\/([^/]+)\//);
-  if(gm)urls.push('https://github.com/'+gm[1]+'.png?size=160');
-  else{try{urls.push('https://www.google.com/s2/favicons?domain='+new URL(a.link).hostname+'&sz=128');}catch(e){}}
   return urls;
 }
 window.tkIconErr=function(img){
