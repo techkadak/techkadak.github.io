@@ -67,7 +67,7 @@ $('#ticker').textContent='🔥 ROZ NAYE FREE APPS ⚡ '+tickNames+'🔥 ROZ NAYE
 const CATS=[
   {name:'All Apps',icon:'▦',match:()=>true},
   {name:'Android',icon:'🤖',match:()=>true},
-  {name:'Open Source',icon:'</>',match:()=>true},
+  {name:'Open Source',icon:'&lt;/&gt;',match:()=>true},
   {name:'Games',icon:'🎮',match:a=>a.cat==='Games'},
   {name:'Tools',icon:'🔧',match:a=>['Tools','Store','Sync','Sharing','Keyboard'].includes(a.cat)},
   {name:'Customization',icon:'🎨',match:a=>['Launcher','Keyboard','Gallery','Tech Kadak'].includes(a.cat)},
@@ -124,7 +124,7 @@ function card(a){
       <div class="card-bottom">
         <span class="card-meta"><b>✓ FREE</b>${host?`<span>⬇ ${esc(host)}</span>`:''}</span>
         <span class="card-actions">${a.link?`
-          <a class="dl-btn" href="${a.link}" target="_blank" rel="noopener" data-dl="${esc(a.name)}" aria-label="${esc(a.name)} download">Download <span aria-hidden="true">↓</span></a>
+          <a class="dl-btn" href="${a.link}" target="_blank" rel="noopener" data-dl="${esc(a.name)}" aria-label="${esc(a.name)} download">Install <span aria-hidden="true">↓</span></a>
           <a class="gh-btn" href="${a.link}" target="_blank" rel="noopener" data-dl="${esc(a.name)}" aria-label="${esc(a.name)} ${isGH?'GitHub source':'official source'}">${isGH?GH_SVG:'↗'}</a>`
           :'<span class="dl-btn dl-off">⏳ Jald Aayega</span>'}
         </span>
@@ -179,10 +179,21 @@ bindCards($('#sideDaily'));
 /* trending / popular: trending flag wale, bina fake count ke */
 const trending=apps.filter(a=>a.trending);
 const trendRow=(a,i)=>`<button class="trend" data-open="${a.slug}">
-  <span class="rank">${i+1}</span>${iconHTML(a,'t-ic')}
-  <span><b>${esc(a.name)}</b><small>${esc(a.tag)}</small></span>
-  <span class="t-tag">🔥 ${esc(a.cat)}</span></button>`;
-$('#trendList').innerHTML=trending.slice(0,5).map(trendRow).join(''); bindCards($('#trendList'));
+  <span class="rank">${i+1}.</span>${iconHTML(a,'t-ic')}
+  <span class="trend-main"><b>${esc(a.name)}</b><small>${esc(a.tag)}</small></span>
+  <span class="t-tag">🔥 ${esc(a.cat)}</span><span class="trend-install">Install</span></button>`;
+/* podium: top 3 trending, beech mein No.1 crown ke saath (reference style) */
+(function(){
+  const el=$('#podium'); if(!el)return;
+  const order=[1,0,2].filter(i=>trending[i]);
+  el.innerHTML=order.map(i=>{const a=trending[i];
+    return `<button class="pod pod-${i+1}" data-open="${a.slug}" aria-label="${esc(a.name)} guide kholo">
+      ${i===0?'<span class="pod-crown" aria-hidden="true">👑</span>':''}
+      ${iconHTML(a,'pod-ic')}<b>${esc(a.name)}</b><small>${esc(a.cat)} · FREE</small>
+      <span class="pod-base"><span>${i+1}</span></span></button>`;}).join('');
+  bindCards(el);
+})();
+$('#trendList').innerHTML=trending.slice(3,9).map((a,i)=>trendRow(a,i+3)).join(''); bindCards($('#trendList'));
 $('#popularList').innerHTML=trending.slice(0,3).map(trendRow).join(''); bindCards($('#popularList'));
 
 /* saare apps: search + filter + sort + load more */
@@ -246,7 +257,7 @@ document.addEventListener('keydown',e=>{
 const COLLECTIONS=[
   {icon:'🤖',name:'Best Android Apps',sub:'Roz kaam aane wale',cls:'col-1',cats:['Tools','Productivity','Sharing','Store']},
   {icon:'🎨',name:'Customization Pack',sub:'Phone ko apna banao',cls:'col-2',cats:['Launcher','Keyboard','Gallery','Tech Kadak']},
-  {icon:'</>',name:'Open Source Pack',sub:'Free, bina ads, bina tracking',cls:'col-3',cats:null},
+  {icon:'&lt;/&gt;',name:'Open Source Pack',sub:'Free, bina ads, bina tracking',cls:'col-3',cats:null},
   {icon:'✅',name:'Productivity Pack',sub:'Kaam tez, tension kam',cls:'col-4',cats:['Productivity','Notes','Email','Reading']},
 ];
 $('#collectionGrid').innerHTML=COLLECTIONS.map((c,i)=>{
@@ -357,7 +368,7 @@ function openGuide(slug){
         <div><span>${isGithub?'🐙':'🔓'}</span><b>Open Source</b><small>${isGithub?'GitHub':'License'}</small></div>
       </div>
       <div class="ad-dl-row">
-        ${a.link?`<a class="ad-download" href="${a.link}" target="_blank" rel="noopener">Download Now <span>⬇</span></a>`:`<span class="ad-download dl-off">⏳ Link Jald Aayega</span>`}
+        ${a.link?`<a class="ad-download" href="${a.link}" target="_blank" rel="noopener">Install Now</a>`:`<span class="ad-download dl-off">⏳ Link Jald Aayega</span>`}
         ${a.link?`<a class="ad-source" href="${a.link}" target="_blank" rel="noopener">${isGithub?'🐙 GitHub Source':'🌐 Official Source'}</a>`:''}
       </div>
       <div class="ad-accordions">
@@ -511,7 +522,7 @@ window.addEventListener('resize',revealCheck);
 setTimeout(revealCheck,600);
 
 /* bottom nav active + toTop */
-const sections=['top','apps','categories','collections','about'];
+const sections=['top','trending','apps','collections','about'];
 window.addEventListener('scroll',()=>{
   $('#toTop').classList.toggle('on',scrollY>700);
   let cur='top';

@@ -10,13 +10,13 @@
 <meta property="og:title" content="TECH KADAK — Kadak Store | Free Apps Hinglish Mein">
 <meta property="og:description" content="Roz naye free/open-source apps, official download links aur poora guide. Founder: Rohit Saini.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://techkadak.github.io/">
-<meta name="theme-color" content="#040704"><style>html{background:#040704}</style>
+<meta name="theme-color" content="#7b2ff7"><style>html{background:#7b2ff7}</style>
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="TECH KADAK — Kadak Store">
 <meta name="twitter:description" content="Roz naye free/open-source apps, official download links aur Hinglish guides. Founder: Rohit Saini.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=16">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=17">
 <meta name="google-adsense-account" content="ca-pub-2004047562046625">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2004047562046625" crossorigin="anonymous"></script>
 <script type="application/ld+json">
@@ -83,6 +83,9 @@
       <button class="search-clear" id="searchClear" aria-label="Search saaf karo" hidden>✕</button><kbd>/</kbd>
       <div class="suggest" id="suggest"></div>
     </div>
+    <nav class="hero-tabs" aria-label="App sections">
+      <a href="#apps" class="on">Downloads</a><a href="#latest">Latest</a><a href="#trending">Trending</a><a href="#categories">Categories</a>
+    </nav>
     <div class="hero-stats">
       <div><b data-count="apps">0</b><small>Free Apps</small></div>
       <div><b data-count="cats">0</b><small>Categories</small></div>
@@ -147,9 +150,10 @@
 
 <!-- ============ TRENDING ============ -->
 <section id="trending" class="panel reveal">
-  <div class="sec-head"><div><h2>📈 Trending This Week</h2><p>Jo apps abhi sabse zyada chal rahe hain</p></div>
+  <div class="sec-head"><div><h2>🏆 Trending — Top Downloads</h2><p>Jo apps abhi sabse zyada chal rahe hain</p></div>
   <a class="viewall" href="#apps">View All →</a></div>
-  <div class="trend-list" id="trendList"></div>
+  <div class="podium" id="podium" aria-label="Top 3 trending apps"></div>
+  <div class="trend-sheet"><div class="trend-list" id="trendList"></div></div>
 </section>
 
 <!-- AdSense slot 2: feed ke beech -->
@@ -164,7 +168,7 @@
 
 <!-- ============ COLLECTIONS ============ -->
 <section id="collections" class="panel reveal">
-  <div class="sec-head"><div><h2>📚 Trending Collections</h2><p>Curated app packs for different needs</p></div></div>
+  <div class="sec-head"><div><h2>⭐ Editors' Choice</h2><p>Curated app packs — jo category chahiye, seedha kholo</p></div></div>
   <div class="collections" id="collectionGrid"></div>
 </section>
 
@@ -307,10 +311,10 @@
 
 <nav class="bottombar" aria-label="Mobile">
   <a href="#top" class="on"><span>🏠</span>Home</a>
-  <a href="#apps"><span>▦</span>Apps</a>
-  <a href="#categories"><span>🗂️</span>Categories</a>
+  <a href="#trending"><span>📊</span>Charts</a>
+  <a href="#apps"><span>🔍</span>Find</a>
   <a href="#collections"><span>🔖</span>Collections</a>
-  <a href="#about"><span>👤</span>Account</a>
+  <a href="#about"><span>👤</span>Mine</a>
 </nav>
 
 <button id="toTop" aria-label="Upar jao">↑</button>
@@ -322,5 +326,5 @@
 
 <script src="assets.js"></script>
 <script src="data.js?v=16"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body></html>
