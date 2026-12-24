@@ -1,6 +1,6 @@
-/* Tech Kadak service worker v30 — stale-while-revalidate: repeat load instant,
+/* Tech Kadak service worker v31 — stale-while-revalidate: repeat load instant,
    background mein fresh copy. Navigation network-first (fresh HTML), offline fallback. */
-const CACHE = 'techkadak-v30';
+const CACHE = 'techkadak-v31';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'assets.js', 'privacy.html','terms.html','offline.html','manifest.json','glass.css','glass.js','icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
