@@ -23,3 +23,4 @@ document.body.appendChild(box);
 box.addEventListener("click",function(e){var b=e.target.closest("button[data-glass]");if(b)apply(b.dataset.glass)});
 apply(cur);
 })();
+document.addEventListener("visibilitychange",function(){document.querySelectorAll(".aurora i").forEach(function(i){i.style.animationPlayState=document.hidden?"paused":""})});

@@ -41,7 +41,7 @@ window.tkIconErr=function(img){
 function iconHTML(a,cls){
   const u=iconURLs(a);
   if(!u.length)return `<span class="${cls} app-ic noimg">${a.emoji}</span>`;
-  return `<span class="${cls} app-ic"><img src="${u[0]}" ${u[1]?`data-fb="${u[1]}"`:''} data-emoji="${a.emoji}" alt="${esc(a.name)} icon" loading="lazy" onerror="tkIconErr(this)"></span>`;
+  return `<span class="${cls} app-ic"><img src="${u[0]}" ${u[1]?`data-fb="${u[1]}"`:''} data-emoji="${a.emoji}" alt="${esc(a.name)} icon" loading="lazy" decoding="async" fetchpriority="low" onerror="tkIconErr(this)"></span>`;
 }
 
 /* logo + favicon (Rohit ka diya hua logo) */
@@ -526,12 +526,17 @@ setTimeout(revealCheck,600);
 
 /* bottom nav active + toTop */
 const sections=['top','trending','apps','collections','about'];
+const secEls=sections.map(id=>document.getElementById(id));
+const navLinks=$$('.bottombar a');let navTick=false,lastCur='';
 window.addEventListener('scroll',()=>{
-  $('#toTop').classList.toggle('on',scrollY>700);
-  let cur='top';
-  sections.forEach(id=>{const el=document.getElementById(id);
-    if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id;});
-  $$('.bottombar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  if(navTick)return;navTick=true;
+  requestAnimationFrame(()=>{navTick=false;
+    $('#toTop').classList.toggle('on',scrollY>700);
+    let cur='top';
+    secEls.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=sections[i];});
+    if(cur!==lastCur){lastCur=cur;
+      navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));}
+  });
 },{passive:true});
 $('#toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
