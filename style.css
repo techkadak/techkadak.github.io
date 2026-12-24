@@ -1451,3 +1451,7 @@ footer{background:linear-gradient(180deg,transparent,#e9e2ff);border-top:none}
   .topnav a{padding:9px 12px;white-space:nowrap}
 }
 @media(min-width:1080px) and (max-width:1420px){.phone{display:none}}
+
+/* audit-fix 2026-12-24: 44px touch targets */
+.fav-btn,.drawer-close,.search-clear{width:44px;height:44px}
+@media (max-width:640px){.icon-btn{width:44px;height:44px}.fav-btn{width:44px;height:44px;top:8px;right:8px}}
