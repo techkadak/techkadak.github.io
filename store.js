@@ -14,7 +14,7 @@ function card(a){
  return `<article class="card">${isNew?'<span class="newbadge">👑 NEW</span>':''}
  <div class="top">${iconHTML(a)}<div style="min-width:0"><h3>${esc(a.name)}</h3><div class="cat">${catIcon(a.cat)} ${esc(a.cat)}</div></div></div>
  <p class="tag">${esc(a.tag||a.desc||'')}</p>
- <div class="meta"><span class="free">✓ FREE</span><span>${esc(host(a)||'Official')}</span>${a.date?`<span>${esc(a.date)}</span>`:''}</div>
+ <div class="meta"><span class="free">✓ FREE</span><span>${esc((host(a)||'Official').replace(/\.com$/,''))}</span>${a.date?`<span>${esc(a.date.slice(8,10)+'/'+a.date.slice(5,7))}</span>`:''}</div>
  <div class="foot">${a.link?`<a class="install" href="${esc(a.link)}" target="_blank" rel="noopener">⬇ Install</a>`:'<span class="install off">Link jald</span>'}
  <button class="fav ${favs.has(a.slug)?'on':''}" data-fav="${esc(a.slug)}" aria-label="Favorite">${favs.has(a.slug)?'♥':'♡'}</button>
  <button class="fav" data-open="${esc(a.slug)}" aria-label="Details">›</button></div></article>`;
