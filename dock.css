@@ -6,3 +6,5 @@
 .bottombar{display:none!important}
 @media(max-width:560px){.tk-dock{gap:7px;padding:8px 10px;max-width:96vw}.tk-dock a{width:44px;height:44px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.tk-dock a{transition:none}}
+
+body{padding-bottom:110px}
