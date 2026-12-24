@@ -1065,7 +1065,7 @@ footer{background:linear-gradient(180deg,transparent,rgba(10,18,6,.85));border-t
 .cb{font-size:11px;font-weight:900;letter-spacing:.5px;padding:4px 11px;border-radius:999px;line-height:1.25}
 .cb-new{background:linear-gradient(160deg,#ff7aa8,#ff2e7e);color:#fff;box-shadow:0 6px 16px rgba(255,46,126,.45)}
 .cb-pop{background:linear-gradient(160deg,#ffe259,#ffb300);color:#2a1c00;box-shadow:0 6px 16px rgba(255,179,0,.4)}
-.app-card h3{font-size:21px;font-weight:900;line-height:1.15;padding-right:36px;overflow-wrap:anywhere}
+.app-card h3{font-size:21px;font-weight:900;line-height:1.15;padding-right:36px;overflow-wrap:normal;word-break:normal}
 .app-card p{font-size:14px;line-height:1.38;margin-top:3px;padding-right:8px;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card-bottom{margin-top:auto;padding-top:10px;display:flex;align-items:center;

@@ -49,11 +49,11 @@ if(window.TK_LOGO) $$('[data-logo]').forEach(img=>img.src=window.TK_LOGO);
 if(window.TK_FAVICON){const l=document.createElement('link');l.rel='icon';l.href=window.TK_FAVICON;document.head.appendChild(l);}
 
 /* theme */
-document.body.classList.toggle('light',store.get('theme','light')==='light');
+document.body.classList.toggle('light',store.get('theme','dark')==='light');document.documentElement.dataset.theme=document.body.classList.contains('light')?'light':'dark';
 const syncThemeBtn=()=>{$('#themeBtn').textContent=document.body.classList.contains('light')?'☀️':'🌙'};
 syncThemeBtn();
 $('#themeBtn').onclick=()=>{document.body.classList.toggle('light');
-  store.set('theme',document.body.classList.contains('light')?'light':'dark');syncThemeBtn();
+  store.set('theme',document.body.classList.contains('light')?'light':'dark');document.documentElement.dataset.theme=document.body.classList.contains('light')?'light':'dark';syncThemeBtn();
   toast(document.body.classList.contains('light')?'☀️ Light mode on':'🌙 Dark mode on');};
 
 /* toast */
