@@ -488,6 +488,7 @@ window.addEventListener('popstate',()=>{
 
 /* counters (asli numbers) */
 function animateCount(el,target){
+  if(!el)return;
   let n=0;const step=Math.max(1,Math.round(target/28));
   const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t);}el.textContent=n;},34);
 }
