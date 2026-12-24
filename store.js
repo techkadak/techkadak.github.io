@@ -11,15 +11,24 @@ const CAT_ICON={'All Apps':'📱',Tools:'🔧',AI:'🤖','AI Tools':'🤖',Gamin
 const catIcon=c=>CAT_ICON[c]||'📦';
 function iconHTML(a){const ic=safeUrl(a.icon,1);return ic?`<img class="app-ic" src="${esc(ic)}" alt="${esc(a.name)} icon" loading="lazy" decoding="async" data-e="${esc(a.emoji||'📱')}" onerror="var s=document.createElement('span');s.className='app-ic emoji';s.textContent=this.dataset.e;this.replaceWith(s)">`:`<span class="app-ic emoji">${esc(a.emoji||'📱')}</span>`}
 function host(a){try{return new URL(a.link).hostname.replace('www.','')}catch(e){return ''}}
+function srcName(a){try{const u=new URL(a.link);const p=u.pathname.split('/').filter(Boolean);return u.hostname.includes('github')&&p[0]?p[0]:u.hostname.replace('www.','')}catch(e){return 'Official'}}
 function card(a){
  const isNew=a.date===latestDate;
- return `<article class="card">${isNew?'<span class="newbadge">👑 NEW</span>':''}
- <div class="top">${iconHTML(a)}<div style="min-width:0"><h3><a href="#/app/${esc(a.slug)}">${esc(a.name)}</a></h3><div class="cat">${catIcon(a.cat)} ${esc(a.cat)}</div></div></div>
- <p class="tag">${esc(a.tag||a.desc||'')}</p>
- <div class="meta"><span class="free">✓ FREE</span><span>${esc((host(a)||'Official').replace(/\.com$/,''))}</span>${a.date?`<span>${esc(a.date.slice(8,10)+'/'+a.date.slice(5,7))}</span>`:''}</div>
- <div class="foot">${safeUrl(a.link)?`<a class="install" href="#/download/${esc(a.slug)}">⬇ Install</a>`:'<span class="install off">Link jald</span>'}
- <button class="fav ${favs.has(a.slug)?'on':''}" data-fav="${esc(a.slug)}" aria-label="Favorite">${favs.has(a.slug)?'♥':'♡'}</button>
- <a class="fav" href="#/app/${esc(a.slug)}" aria-label="Details">›</a></div></article>`;
+ return `<article class="card list-card">
+ <a class="card-main" href="#/app/${esc(a.slug)}">${iconHTML(a)}<span class="card-text">
+ <span class="name-row"><b>${esc(a.name)}</b>${isNew?'<em class="pill-new">NEW</em>':''}</span>
+ <span class="tag">${esc(a.tag||a.desc||'')}</span>
+ <span class="meta-line">✓ FREE · ${esc(a.cat)} · ${esc(srcName(a))}${a.date?' · '+esc(a.date):''}</span>
+ </span></a>
+ <span class="card-side"><button class="fav ${favs.has(a.slug)?'on':''}" data-fav="${esc(a.slug)}" aria-label="Wishlist">${favs.has(a.slug)?'♥':'♡'}</button>
+ ${safeUrl(a.link)?`<a class="dl-circle" href="#/download/${esc(a.slug)}" aria-label="${esc(a.name)} download">⬇</a>`:'<span class="dl-circle off">…</span>'}</span></article>`;
+}
+function pickCard(a){
+ const isNew=a.date===latestDate;
+ return `<article class="card pick-card">${isNew?'<span class="newbadge">👑 NEW</span>':''}
+ <a class="pick-main" href="#/app/${esc(a.slug)}">${iconHTML(a)}<b>${esc(a.name)}</b><small>${esc(a.cat)} · ✓ FREE</small></a>
+ <div class="foot">${safeUrl(a.link)?`<a class="install" href="#/download/${esc(a.slug)}">⬇ Download</a>`:'<span class="install off">Link jald</span>'}
+ <button class="fav ${favs.has(a.slug)?'on':''}" data-fav="${esc(a.slug)}" aria-label="Wishlist">${favs.has(a.slug)?'♥':'♡'}</button></div></article>`;
 }
 function bind(root){root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openApp(b.dataset.open));
  root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash='#/app/'+encodeURIComponent(b.dataset.go)});
@@ -47,11 +56,11 @@ function renderApps(){
 }
 function renderRows(){
  const latest=(LATEST.apps||[]).map(s=>apps.find(a=>a.slug===s)).filter(Boolean);
- $('#latestGrid').innerHTML=latest.map(card).join('');bind($('#latestGrid'));
+ $('#latestGrid').innerHTML=latest.map(pickCard).join('');bind($('#latestGrid'));
  if(LATEST.title)$('#latestMeta').textContent=`"${LATEST.title}" · ${LATEST.date||''} · Reel ke saare apps seedha yahin se download karo ↓`;
  if(safeUrl(LATEST.url))$('#latestPostLink').href=LATEST.url;
  const today=[...apps].filter(a=>a.cat!=='Tech Kadak').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,10);
- $('#todayGrid').innerHTML=today.map(card).join('');bind($('#todayGrid'));
+ $('#todayGrid').innerHTML=today.map(pickCard).join('');bind($('#todayGrid'));
  const own=apps.filter(a=>a.cat==='Tech Kadak');
  $('#ownGrid').innerHTML=own.map(card).join('');bind($('#ownGrid'));
  const favList=apps.filter(a=>favs.has(a.slug));
@@ -130,28 +139,39 @@ function detailPage(a){
  const rel=apps.filter(x=>x.cat===a.cat&&x.slug!==a.slug).slice(0,8);
  const src=host(a)||'Official source';
  document.title=`${a.name} — Free Download | Tech Kadak`;
- return `${crumbs([['Home','#/'],['Apps','#/apps'],[a.cat,'#/category/'+catSlug(a.cat)],[a.name]])}
+ return `<div class="d-topbar"><button class="icon-btn" onclick="history.back()" aria-label="Back">←</button>
+ <span class="d-top-actions"><button class="icon-btn" id="dShare" aria-label="Share">↗</button>
+ <button class="icon-btn fav ${favs.has(a.slug)?'on':''}" data-fav="${esc(a.slug)}" aria-label="Wishlist">${favs.has(a.slug)?'♥':'♡'}</button></span></div>
+ ${crumbs([['Home','#/'],['Apps','#/apps'],[a.cat,'#/category/'+catSlug(a.cat)],[a.name]])}
  <section class="detail"><div class="d-head">${iconHTML(a)}<div style="min-width:0"><h1>${esc(a.name)}</h1>
- <div class="cat">${catIcon(a.cat)} <a href="#/category/${catSlug(a.cat)}">${esc(a.cat)}</a> · ✓ FREE ${a.date===latestDate?'· 👑 NEW':''}</div>
- <p class="d-tag">${esc(a.tag||'')}</p></div></div>
- <div class="d-actions">${safeUrl(a.link)?`<a class="btn" href="#/download/${esc(a.slug)}">⬇ DOWNLOAD LATEST VERSION</a>`:'<span class="btn ghost">Download link jald aa raha hai</span>'}
- <button class="btn ghost" data-fav="${esc(a.slug)}">${favs.has(a.slug)?'♥ Wishlist mein hai':'♡ Wishlist'}</button>
- <button class="btn ghost" id="dShare">↗ Share</button>
- ${safeUrl(a.link)?`<a class="btn ghost" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener">🌐 Official Source (${esc(src)})</a>`:''}</div>
- <h3>📖 About ${esc(a.name)}</h3><p>${esc(a.desc||a.tag||'')}</p>
+ <div class="cat">${esc(srcName(a))} · official source</div>
+ <div class="d-chips"><a class="chip" href="#/category/${catSlug(a.cat)}">${catIcon(a.cat)} ${esc(a.cat)}</a>${a.date===latestDate?'<span class="chip pick">👑 Today\'s Pick</span>':''}<span class="chip">✓ FREE</span></div>
+ </div></div>
+ <div class="d-stats">
+ <div><b>₹0</b><small>Free App</small></div>
+ <div><b>${a.date?esc(a.date.slice(8,10)+'/'+a.date.slice(5,7)+'/'+a.date.slice(2,4)):'—'}</b><small>Added on Tech Kadak</small></div>
+ <div><b>${esc(src.replace(/\.com$/,''))}</b><small>Official Source</small></div>
+ <div><b>${clicks[a.slug]||0}</b><small>Downloads (is device)</small></div>
+ </div>
+ <div class="d-actions">${safeUrl(a.link)?`<a class="btn dl-big" href="#/download/${esc(a.slug)}">⬇ DOWNLOAD LATEST VERSION</a>`:'<span class="btn ghost">Download link jald aa raha hai</span>'}</div>
+ <p class="note" style="text-align:center">Latest version official source (${esc(src)}) par milega · koi fake button nahi</p>
+ <h3>About this app</h3><p><b>${esc(a.tag||'')}</b></p>
+ <details class="readmore"><summary>Read More</summary><p>${esc(a.desc||'')}</p>
  ${a.limit?`<div class="limit">⚠️ <b>Limit:</b> ${esc(a.limit)}</div>`:''}
- ${a.guide?.length?`<h3>📖 Kaise use karein</h3><ol>${a.guide.map(g=>`<li>${esc(g)}</li>`).join('')}</ol>`:''}
+ ${a.guide?.length?`<h3>📖 Kaise use karein</h3><ol>${a.guide.map(g=>`<li>${esc(g)}</li>`).join('')}</ol>`:''}</details>
  <h3>ℹ️ App Information</h3><table class="info">
  <tr><td>App Name</td><td>${esc(a.name)}</td></tr>
  <tr><td>Category</td><td>${esc(a.cat)}</td></tr>
  <tr><td>Price</td><td>₹0 — Free</td></tr>
  ${a.date?`<tr><td>Tech Kadak par added</td><td>${esc(a.date)}</td></tr>`:''}
  <tr><td>Download Source</td><td>${esc(src)} (official)</td></tr>
- <tr><td>Is device par download clicks</td><td>${clicks[a.slug]||0}</td></tr>
  </table>
- <p class="note">Version/size ki jaankari official source page par milegi — yahan fake data nahi dikhate. Rating/review bhi tabhi jab genuine data hoga.</p>
+ <p class="note">Version, size aur rating ki jaankari official source par hai — yahan fake stats nahi dikhate.</p>
+ <div class="d-actions"><button class="btn ghost" data-fav="${esc(a.slug)}">${favs.has(a.slug)?'♥ Wishlist mein hai':'♡ Wishlist'}</button>
+ <button class="btn ghost" id="dShare2">↗ Share</button>
+ ${safeUrl(a.link)?`<a class="btn ghost" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener">🌐 Official Website</a>`:''}</div>
  </section>
- ${rel.length?`<section><div class="sec-head"><div><h2>🔗 Similar Apps</h2><p>${esc(a.cat)} category se</p></div></div><div class="row-scroll">${rel.map(card).join('')}</div></section>`:''}`;
+ ${rel.length?`<section><div class="sec-head"><div><h2>🔗 Similar Apps</h2><p>${esc(a.cat)} category se</p></div></div><div class="grid">${rel.map(card).join('')}</div></section>`:''}`;
 }
 function downloadPage(a){
  const src=host(a)||'official source';
@@ -184,7 +204,7 @@ function blogCard(b){return `<article class="card blogcard"><h3><a href="#/blog/
 function route(){
  const h=location.hash||'#/';
  const seg=h.startsWith('#/')?h.slice(2).split(/[/?]/)[0]:h.slice(1);
- const navH='#/'+({app:'apps',download:'apps',category:'categories',search:'apps',games:'apps',top:'trending',latest:'',kadakstore:'apps',topdl:'trending',trending:'trending'}[seg]??seg);
+ const navH='#/'+({app:'apps',download:'apps',category:'categories',search:'apps',games:'games',profile:'profile',wishlist:'profile',top:'trending',latest:'',kadakstore:'apps',topdl:'trending',trending:'trending'}[seg]??seg);
  $$('.topnav a,.dock a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===navH||(navH==='#/'&&a.getAttribute('href')==='#/')));
  const rv=$('#routeView'),home=document.querySelector('main');
  const showHome=(anchor)=>{rv.style.display='none';home.style.display='';document.title='TECH KADAK — Kadak Store | Free Apps, Guides aur Tech News | Rohit Saini';
@@ -195,7 +215,12 @@ function route(){
  const page=(html,title)=>{home.style.display='none';rv.style.display='';rv.innerHTML=html;document.title=title||'TECH KADAK — Kadak Store | Free Apps, Guides aur Tech News | Rohit Saini';bind(rv);scrollTo({top:0})};
  if(!parts.length)return showHome('');
  const r=parts[0];let arg=parts[1];try{arg=decodeURIComponent(arg||'')}catch(e){}
- if(r==='apps')return showHome('apps');
+ if(r==='apps'){const c0=params.get('cat')||'All Apps';const list=apps.filter(a=>c0==='All Apps'||a.cat===c0).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+   return page(`<div class="d-topbar"><button class="icon-btn" onclick="history.back()" aria-label="Back">←</button><h1 class="page-title">Apps</h1><a class="icon-btn" href="#/search" aria-label="Search">🔍</a></div>
+   <div class="chips">${cats.slice(0,16).map(c=>`<a class="chip ${c===c0?'on':''}" href="#/apps${c==='All Apps'?'':'?cat='+encodeURIComponent(c)}">${esc(c)}</a>`).join('')}</div>
+   <div class="sec-head"><div><h2>All Apps (${list.length})</h2><p>${esc(c0)} · Sort: Latest</p></div></div>
+   <div class="grid">${list.slice(0,80).map(card).join('')}</div>
+   ${list.length>80?'<p class="note" style="text-align:center;margin-top:16px">Aur apps ke liye category ya search use karo 🔍</p>':''}`,'All Apps | Tech Kadak')}
  if(r==='categories')return showHome('categories');
  if(r==='today')return showHome('today');
  if(r==='about')return showHome('about');
@@ -214,6 +239,11 @@ function route(){
  if(r==='search'){page(searchPage(params));const f=$('#searchForm');f.onsubmit=e=>{e.preventDefault();const v=$('#sq').value.trim();
    if(v){searchHist=[v,...searchHist.filter(x=>x!==v)].slice(0,10);lsSet('tk-search-hist',searchHist)}
    location.hash='#/search?q='+encodeURIComponent(v)+'&cat='+encodeURIComponent($('#scat').value)+'&sort='+$('#ssort').value};return}
+ if(r==='profile'){const favList=apps.filter(a=>favs.has(a.slug));
+   return page(`${crumbs([['Home','#/'],['Profile']])}<section class="detail"><div class="d-head"><img class="app-ic" src="wolf.webp" alt="Rauba Bhai"><div><h1>Rohit Saini</h1><div class="cat">👑 Founder, Tech Kadak · @techkadak</div></div></div>
+   <div class="d-stats"><div><b>${favList.length}</b><small>Wishlist</small></div><div><b>${dlHist.length}</b><small>Downloads (device)</small></div><div><b>${recent.length}</b><small>Recently Viewed</small></div><div><b>${apps.length}</b><small>Free Apps</small></div></div>
+   <div class="d-actions"><a class="btn" href="#/wishlist">❤️ Meri Wishlist</a><a class="btn ghost" href="rohit-saini.html">👑 Founder Profile</a><a class="btn ghost" href="#/about">ℹ️ About</a><a class="btn ghost" href="#/contact">💬 Contact</a></div></section>
+   ${favList.length?`<section><div class="sec-head"><div><h2>❤️ Wishlist</h2></div></div><div class="grid">${favList.map(card).join('')}</div></section>`:''}`,'Profile | Tech Kadak')}
  if(r==='wishlist'){const favList=apps.filter(a=>favs.has(a.slug));
    return page(`${crumbs([['Home','#/'],['Wishlist']])}<div class="sec-head"><div><h2>❤️ Meri Wishlist</h2><p>${favList.length} saved apps · is device par save hote hain</p></div></div>
    <div class="grid">${favList.map(card).join('')||'<div class="empty">Wishlist khaali hai. Kisi app par ♡ dabao.</div>'}</div>
@@ -233,5 +263,5 @@ renderRows=function(){_renderRows();
 };
 renderAll();route();
 addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const sh=e.target.closest('#dShare');if(!sh)return;
+document.addEventListener('click',e=>{const sh=e.target.closest('#dShare,#dShare2');if(!sh)return;
  const url=location.href;try{navigator.share?navigator.share({title:document.title,url}):(navigator.clipboard.writeText(url),toast('🔗 Link copy ho gaya'))}catch(err){}});

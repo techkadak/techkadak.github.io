@@ -30,39 +30,40 @@
 ]}
 </script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-<link rel="stylesheet" href="store.css?v=20261225f">
+<link rel="stylesheet" href="store.css?v=20261225g">
 </head>
 <body>
 <header><div class="bar">
 <a class="brand" href="#/"><img src="icon.svg" alt="Tech Kadak logo"><span><b>TECH <span class="lime">KADAK</span></b><small>Apps • Tech • Tools • More</small></span><span class="verified">✓</span></a>
 <nav class="topnav"><a href="#/" class="on">🏠 Home</a><a href="#/apps">Apps</a><a href="#/new">New</a><a href="#/trending">Trending</a><a href="#/categories">Categories</a><a href="#/blog">Blog</a><a href="#/wishlist">❤️ Wishlist</a><a href="#/about">About</a></nav>
-<div class="actions"><button class="icon-btn" id="searchBtn" aria-label="Search">🔍</button><button class="icon-btn" id="themeBtn" aria-label="Theme badlo: Dark, Light, Premium Glass">🌙</button></div>
+<div class="actions"><a class="icon-btn" href="#/blog" aria-label="Notifications aur news">🔔</a><button class="icon-btn" id="searchBtn" aria-label="Search">🔍</button><button class="icon-btn" id="themeBtn" aria-label="Theme badlo: Dark, Light, Premium Glass">🌙</button><a class="avatar" href="#/profile" aria-label="Profile"><img src="wolf.webp" alt="Rauba Bhai"></a></div>
 </div></header>
 <main class="wrap" id="top">
+<div class="topsearch"><div class="searchbox"><span>🔍</span><input id="q" type="search" placeholder="Search apps, games, tools…" aria-label="App search" autocomplete="off"><div class="suggest" id="suggest"></div></div></div>
 <section class="hero"><div class="hero-grid"><div>
 <span class="badge">👑 Kadak Store</span>
-<h1>Daily Free<br><em>Android Apps</em></h1>
-<p>Handpicked • Safe • Useful • Updated Daily<br>Har app ka official download link aur poora guide yahi — kahin aur jaane ki zaroorat nahi.</p>
+<h1>Discover Amazing<br><em>Android Apps</em></h1>
+<p>Handpicked, useful and updated daily.<br>Har app ka official download link aur poora guide yahi — kahin aur jaane ki zaroorat nahi.</p>
 <p class="founder">👑 Founder: <a href="rohit-saini.html"><b>Rohit Saini</b></a> · Tech Kadak</p>
-<div class="cta"><a class="btn" href="#/apps">Explore Now →</a><a class="btn ghost" href="#/today">👑 Today's Picks</a></div>
-<div class="searchbox"><span>🔍</span><input id="q" type="search" placeholder="Search apps, games, tools…" aria-label="App search" autocomplete="off"><div class="suggest" id="suggest"></div></div>
+<div class="cta"><a class="btn" href="#/apps">Explore Apps →</a><a class="btn ghost" href="#/today">👑 Today's Picks</a></div>
 <div class="stats"><div><b id="statApps">298</b><small>FREE APPS</small></div><div><b id="statCats">71</b><small>CATEGORIES</small></div><div><b>₹0</b><small>HAR APP FREE</small></div><div><b>Roz</b><small>NAYE APPS</small></div></div>
 </div><div class="wolf"><img src="wolf.webp" alt="Tech Kadak wolf mascot" width="615" height="410"><span class="chip-float" style="top:14px;left:14px">▶️</span><span class="chip-float" style="bottom:16px;left:16px">🎮</span><span class="chip-float" style="top:14px;right:14px">🤖</span></div>
 </div></section>
-
+<nav class="quicknav" aria-label="Quick categories">
+<a href="#/apps"><span>🗂️</span>Apps</a><a href="#/games"><span>🎮</span>Games</a><a href="#/category/tools"><span>🔧</span>Tools</a><a href="#/categories"><span>🧩</span>Categories</a><a href="#/wishlist"><span>❤️</span>Wishlist</a></nav>
+<section id="today"><div class="sec-head"><div><h2>👑 Today's Picks</h2><p>Sabse naye added apps</p></div><a class="viewall" href="#/today">View All →</a></div><div class="row-scroll" id="todayGrid"></div></section>
+<section id="trending"><div class="sec-head"><div><h2>🔥 Trending Apps</h2><p>Editor picks + tumhare is device ke download clicks</p></div><a class="viewall" href="#/trending">View All →</a></div><div class="grid" id="trendGrid"></div></section>
 <section id="categories"><div class="sec-head"><div><h2>🗂️ Categories</h2><p>Apni pasand ki category chuno</p></div><a class="viewall" href="#/apps">View All →</a></div><div class="tiles" id="catTiles"></div></section>
 
 <section id="latest"><div class="sec-head"><div><h2>📸 Latest Instagram Post Ke Apps</h2><p id="latestMeta">Reel ke saare apps seedha yahin se download karo</p></div><a class="btn ghost" id="latestPostLink" href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener">📷 Post Dekho</a></div><div class="row-scroll" id="latestGrid"></div></section>
 
-<section id="today"><div class="sec-head"><div><h2>👑 Today's Apps</h2><p>Sabse naye added apps</p></div><a class="viewall" href="#/apps">View All →</a></div><div class="row-scroll" id="todayGrid"></div></section>
 
 <section id="apps"><div class="sec-head"><div><h2>📱 Saare Apps</h2><p id="countLine"></p></div><select class="sort" id="sortSel" aria-label="Sort"><option value="new">🆕 Newest</option><option value="az">A–Z</option></select></div>
 <div class="chips" id="chips"></div><div class="grid" id="appGrid"></div>
 <button class="btn ghost more" id="moreBtn">Aur Apps Dikhao ↓</button></section>
 
-<section id="trending"><div class="sec-head"><div><h2>🔥 Trending Picks</h2><p>Editor picks + tumhare is device ke download clicks</p></div><a class="viewall" href="#/trending">View All →</a></div><div class="row-scroll" id="trendGrid"></div></section>
-<section id="topdl"><div class="sec-head"><div><h2>⬇️ Top Downloads</h2><p id="topMeta">Is device par sabse zyada download-click hue apps</p></div><a class="viewall" href="#/top">View All →</a></div><div class="row-scroll" id="topGrid"></div></section>
-<section id="recentSec" style="display:none"><div class="sec-head"><div><h2>🕘 Recently Viewed</h2></div></div><div class="row-scroll" id="recentGrid"></div></section>
+<section id="topdl"><div class="sec-head"><div><h2>⬇️ Top Downloads</h2><p id="topMeta">Is device par sabse zyada download-click hue apps</p></div><a class="viewall" href="#/top">View All →</a></div><div class="grid" id="topGrid"></div></section>
+<section id="recentSec" style="display:none"><div class="sec-head"><div><h2>🕘 Recently Viewed</h2></div></div><div class="grid" id="recentGrid"></div></section>
 <section id="favSec" style="display:none"><div class="sec-head"><div><h2>❤️ Mere Favorites</h2></div></div><div class="grid" id="favGrid"></div></section>
 
 <section id="kadakstore"><div class="sec-head"><div><h2>👑 Kadak Store Apps</h2><p>Rohit Saini ke apne banaye apps</p></div></div><div class="grid" id="ownGrid"></div></section>
@@ -77,11 +78,11 @@
 <footer><div class="wrap"><span>© <span id="year"></span> Tech Kadak · Rohit Saini · techkadak.co.in</span><span><a href="#/blog">Blog</a> · <a href="#/contact">Contact</a> · <a href="#/wishlist">Wishlist</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="rohit-saini.html">Rohit Saini</a> · <a href="admin.html">Admin</a></span></div></footer>
 
 <nav class="dock" aria-label="Bottom navigation">
-<a href="#/" class="on" aria-label="Home">🏠</a><a href="#/apps" aria-label="Apps">📱</a><a href="#/categories" aria-label="Categories">🗂️</a><a href="#/today" aria-label="Today">👑</a><a href="#/wishlist" aria-label="Wishlist">❤️</a><a href="https://t.me/techkadak" target="_blank" rel="noopener" aria-label="Telegram">✈️</a><a href="https://www.youtube.com/@techkadak" target="_blank" rel="noopener" aria-label="YouTube">▶️</a><a href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+<a href="#/" class="on"><span>🏠</span><small>Home</small></a><a href="#/apps"><span>🗂️</span><small>Apps</small></a><a href="#/games"><span>🎮</span><small>Games</small></a><a href="#/categories"><span>🧩</span><small>Categories</small></a><a href="#/profile"><span>👤</span><small>Profile</small></a>
 </nav>
 <button id="toTop" aria-label="Upar jao">↑</button>
 <div class="modal" id="modal"><div class="scrim" id="modalScrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
 <script src="data.js?v=20261225e" defer></script>
-<script src="store.js?v=20261225f" defer></script>
+<script src="store.js?v=20261225g" defer></script>
 </body></html>
