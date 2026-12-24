@@ -1,7 +1,7 @@
 # TECH KADAK — Kadak Store Website
 
 Founder: **Rohit Saini** · Free/open-source apps, official download links, Hinglish guides aur tech news.
-Live: https://techkadak.github.io/ (GitHub Pages)
+Live: https://techkadak.co.in/ (GitHub Pages)
 
 ## Design
 Rohit ke reference UI jaisa: mobile par bottom nav + category grid, PC/landscape par top nav + hero cards + right sidebar.
