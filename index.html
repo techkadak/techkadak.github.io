@@ -13,13 +13,13 @@
 <meta property="og:site_name" content="Tech Kadak by Rohit Saini">
 <meta property="og:image" content="https://techkadak.co.in/icon.svg">
 <meta name="twitter:image" content="https://techkadak.co.in/icon.svg">
-<meta name="theme-color" content="#7b2ff7"><style>html{background:#7b2ff7}</style><script>try{document.documentElement.setAttribute("data-glass",localStorage.getItem("tk-glass")||"aurora")}catch(e){}</script>
+<meta name="theme-color" content="#050705"><style>html{background:#050705}</style><script>try{document.documentElement.setAttribute("data-glass",localStorage.getItem("tk-glass")||"aurora")}catch(e){}</script>
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Tech Kadak by Rohit Saini — Free Apps Hinglish Mein">
 <meta name="twitter:description" content="Tech Kadak by Rohit Saini — roz naye free/open-source apps, official download links aur Hinglish guides. Founder: Rohit Saini.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://raw.githubusercontent.com"><link rel="preconnect" href="https://f-droid.org"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20"><link rel="stylesheet" href="glass.css?v=3"><link rel="stylesheet" href="dock.css?v=2"><link rel="stylesheet" href="pro.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://raw.githubusercontent.com"><link rel="preconnect" href="https://f-droid.org"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20"><link rel="stylesheet" href="glass.css?v=3"><link rel="stylesheet" href="dock.css?v=2"><link rel="stylesheet" href="pro.css?v=1"><link rel="stylesheet" href="kadak.css?v=1">
 <meta name="google-adsense-account" content="ca-pub-2004047562046625">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2004047562046625" crossorigin="anonymous"></script>
 <script type="application/ld+json">
@@ -39,11 +39,11 @@
 <header id="topbar">
   <a class="brand" href="#top" aria-label="Tech Kadak home">
     <img class="brand-logo" src="icon.svg" data-logo alt="Tech Kadak logo">
-    <span class="brand-txt"><b>TECH KADAK</b><small>Apps • Open Source • Tools • More</small></span>
+    <span class="brand-txt"><b>TECH <span class="lime">KADAK</span></b><small>Apps • Tech • Tools • More</small></span>
   </a>
   <nav class="topnav" aria-label="Main">
-    <a href="#top" class="on">🏠 Home</a><a href="#apps">Apps</a><a href="#categories">Categories</a>
-    <a href="#collections">Collections</a><a href="#articles">Articles</a><a href="#apps" data-catlink="Tools">Tools</a>
+    <a href="#top" class="on">🏠 Home</a><a href="#apps">Apps</a><a href="#apps" data-catlink="Games">Games</a>
+    <a href="#apps" data-catlink="Tools">Tools</a><a href="#categories">Categories</a><a href="#articles">Blog</a>
     <a href="#about">More ▾</a>
   </nav>
   <div class="head-actions">
@@ -74,17 +74,18 @@
 <section class="hero">
   <div class="hero-glow"></div>
   <div class="hero-left reveal">
-    <h1>Discover Best<br><em>Android Apps</em></h1>
-    <p>Free • Open Source • Customization • AI Tools • And More…<br>
+    <span class="hero-badge">👑 Kadak Store</span>
+    <h1>Daily Free<br><em>Android Apps</em></h1>
+    <p>Handpicked • Safe • Useful • Updated Daily<br>
     <span class="hero-hi">Har app ka official download link aur poora guide yahi — kahin aur jaane ki zaroorat nahi.</span>
     <span class="hero-hi">👑 Founder: <a href="rohit-saini.html"><b>Rohit Saini</b></a> · Tech Kadak</span></p>
     <div class="hero-cta">
-      <a class="btn big" href="#apps">🚀 Explore Apps →</a>
-      <a class="btn big ghost" href="#daily">🔥 Today's 5 Apps</a>
+      <a class="btn big" href="#apps">Explore Now →</a>
+      <a class="btn big ghost" href="#daily">👑 Today's Picks</a>
     </div>
     <div class="searchbox">
       <span>🔍</span>
-      <input id="q" type="search" placeholder="App dhundho… jaise Mihon, wallpaper, emulator" aria-label="App search" autocomplete="off">
+      <input id="q" type="search" placeholder="Search apps, games, tools…" aria-label="App search" autocomplete="off">
       <button class="search-clear" id="searchClear" aria-label="Search saaf karo" hidden>✕</button><kbd>/</kbd>
       <div class="suggest" id="suggest"></div>
     </div>
@@ -98,25 +99,7 @@
       <div><b>Roz</b><small>Naye Apps</small></div>
     </div>
   </div>
-  <div class="hero-right reveal">
-    <div class="phone" aria-hidden="true">
-      <div class="phone-notch"></div>
-      <div class="phone-head"><img src="icon.svg" data-logo alt=""><div><b>TECH KADAK</b><small>Kadak Store</small></div></div>
-      <div class="phone-row">⌂ New Apps Today</div>
-      <div class="phone-row">&lt;/&gt; Open Source</div>
-      <div class="phone-row">🎨 Customization</div>
-      <div class="phone-row">✅ Productivity</div>
-      <div class="phone-row">🔧 Tools</div>
-      <div class="phone-pill">🔥 Aaj ke 5 apps taiyaar</div>
-    </div>
-    <div class="hero-char">
-      <div class="ring"></div>
-      <img src="icon.svg" data-logo alt="Tech Kadak character logo">
-      <span class="float-badge b1">FREE ✓</span>
-      <span class="float-badge b2">Open Source</span>
-      <span class="float-badge b3">₹0</span>
-    </div>
-  </div>
+  <div class="hero-right reveal"><div class="wolf-wrap"><img src="wolf.webp" alt="Tech Kadak wolf mascot" width="615" height="410"><span class="wolf-chip c1">▶️</span><span class="wolf-chip c2">🎮</span><span class="wolf-chip c3">🤖</span></div></div>
   <aside class="hero-cards reveal">
     <a href="#daily"><span class="hc-ic">🚀</span><div><b>Daily New Apps</b><small>Har din 5+ latest apps</small></div></a>
     <a href="#apps" data-catlink="Open Source"><span class="hc-ic">&lt;/&gt;</span><div><b>Open Source Hub</b><small>Best free &amp; open-source apps</small></div></a>
@@ -147,7 +130,7 @@
 
 <!-- ============ TODAY ============ -->
 <section id="daily" class="panel reveal">
-  <div class="sec-head"><div><h2>🔥 Today's New Apps</h2><p id="todayLine">Handpicked latest &amp; useful apps for you</p></div>
+  <div class="sec-head"><div><h2>👑 Today's Apps</h2><p id="todayLine">Handpicked latest &amp; useful apps for you</p></div>
   <a class="viewall" href="#apps">View All →</a></div>
   <div class="cards-row" id="dailyGrid"></div>
   <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -342,5 +325,5 @@
 
 <script defer src="assets.js"></script>
 <script defer src="data.js?v=17"></script>
-<script defer src="app.js?v=21"></script><script defer src="glass.js?v=3"></script><script defer src="dock.js?v=2"></script>
+<script defer src="app.js?v=22"></script><script defer src="glass.js?v=3"></script><script defer src="dock.js?v=2"></script>
 </body></html>

@@ -115,7 +115,7 @@ function card(a){
   const isNew=a.date===latestDate;
   const host=(()=>{try{return new URL(a.link).hostname}catch(e){return ''}})();
   const isGH=host==='github.com';
-  const badges=(isNew?'<span class="cb cb-new">NEW</span>':'')
+  const badges=(isNew?'<span class="cb cb-new">👑 NEW</span>':'')
     +(a.trending?'<span class="cb cb-pop">🔥 POPULAR</span>':'');
   return `<article class="card app-card" data-open="${a.slug}" tabindex="0" role="button" aria-label="${esc(a.name)} guide kholo">
     ${iconHTML(a,'ic')}

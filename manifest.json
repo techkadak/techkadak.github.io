@@ -1,1 +1,19 @@
-{"background_color":"#7b2ff7","description":"Roz naye free aur open-source apps, official download links aur Hinglish guides. Founder: Rohit Saini.","display":"standalone","lang":"hi","name":"Tech Kadak — Kadak Store","short_name":"Tech Kadak","start_url":".","scope":".","theme_color":"#7b2ff7","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+ "background_color": "#050705",
+ "description": "Roz naye free aur open-source apps, official download links aur Hinglish guides. Founder: Rohit Saini.",
+ "display": "standalone",
+ "lang": "hi",
+ "name": "Tech Kadak \u2014 Kadak Store",
+ "short_name": "Tech Kadak",
+ "start_url": ".",
+ "scope": ".",
+ "theme_color": "#050705",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
