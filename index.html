@@ -13,13 +13,13 @@
 <meta property="og:site_name" content="Tech Kadak by Rohit Saini">
 <meta property="og:image" content="https://techkadak.co.in/icon.svg">
 <meta name="twitter:image" content="https://techkadak.co.in/icon.svg">
-<meta name="theme-color" content="#050705"><style>html{background:#050705}html[data-theme="light"]{background:#f3f7ee}</style><script>try{var t=JSON.parse(localStorage.getItem("tk-theme")||'"dark"');document.documentElement.dataset.theme=t;if(t==="light")document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("light")})}catch(e){}</script><script>try{document.documentElement.setAttribute("data-glass",localStorage.getItem("tk-glass")||"aurora")}catch(e){}</script>
+<meta name="theme-color" content="#050705"><style>html{background:#050705}html[data-theme="light"]{background:#f3f7ee}</style><script>try{var t=JSON.parse(localStorage.getItem("tk-theme")||'"dark"');document.documentElement.dataset.theme=t;if(t==="light")document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("light")})}catch(e){}</script>
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Tech Kadak by Rohit Saini — Free Apps Hinglish Mein">
 <meta name="twitter:description" content="Tech Kadak by Rohit Saini — roz naye free/open-source apps, official download links aur Hinglish guides. Founder: Rohit Saini.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://raw.githubusercontent.com"><link rel="preconnect" href="https://f-droid.org"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261225b"><link rel="stylesheet" href="glass.css?v=20261225b"><link rel="stylesheet" href="dock.css?v=20261225b"><link rel="stylesheet" href="pro.css?v=20261225b"><link rel="stylesheet" href="kadak.css?v=20261225b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://raw.githubusercontent.com"><link rel="preconnect" href="https://f-droid.org"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <meta name="google-adsense-account" content="ca-pub-2004047562046625">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2004047562046625" crossorigin="anonymous"></script>
 <script type="application/ld+json">
@@ -30,300 +30,52 @@
 ]}
 </script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-<style id="tk-mobile-fix">.hero h1 em{background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#a8ff00!important;-webkit-text-fill-color:#a8ff00!important;filter:none!important}html,body{overflow-x:clip!important}.hero-stats small{word-break:normal!important;overflow-wrap:normal!important}</style></head>
-<body class="light">
-<script>try{if(JSON.parse(localStorage.getItem("tk-theme")||'"light"')!=="light")document.body.classList.remove("light")}catch(e){}</script>
-<a class="skip-link" href="#apps">Seedha apps par jao</a>
-<div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+<link rel="stylesheet" href="store.css?v=20261225c">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#top"><img src="icon.svg" alt="Tech Kadak logo"><span><b>TECH <span class="lime">KADAK</span></b><small>Apps • Tech • Tools • More</small></span><span class="verified">✓</span></a>
+<nav class="topnav"><a href="#top" class="on">🏠 Home</a><a href="#apps">Apps</a><a href="#categories">Categories</a><a href="#today">Today's Apps</a><a href="#kadakstore">Kadak Store</a><a href="#about">About</a></nav>
+<div class="actions"><button class="icon-btn" id="searchBtn" aria-label="Search">🔍</button><button class="icon-btn" id="themeBtn" aria-label="Light dark mode toggle">🌙</button></div>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero"><div class="hero-grid"><div>
+<span class="badge">👑 Kadak Store</span>
+<h1>Daily Free<br><em>Android Apps</em></h1>
+<p>Handpicked • Safe • Useful • Updated Daily<br>Har app ka official download link aur poora guide yahi — kahin aur jaane ki zaroorat nahi.</p>
+<p class="founder">👑 Founder: <a href="rohit-saini.html"><b>Rohit Saini</b></a> · Tech Kadak</p>
+<div class="cta"><a class="btn" href="#apps">Explore Now →</a><a class="btn ghost" href="#today">👑 Today's Picks</a></div>
+<div class="searchbox"><span>🔍</span><input id="q" type="search" placeholder="Search apps, games, tools…" aria-label="App search" autocomplete="off"><div class="suggest" id="suggest"></div></div>
+<div class="stats"><div><b id="statApps">298</b><small>FREE APPS</small></div><div><b id="statCats">71</b><small>CATEGORIES</small></div><div><b>₹0</b><small>HAR APP FREE</small></div><div><b>Roz</b><small>NAYE APPS</small></div></div>
+</div><div class="wolf"><img src="wolf.webp" alt="Tech Kadak wolf mascot" width="615" height="410"><span class="chip-float" style="top:14px;left:14px">▶️</span><span class="chip-float" style="bottom:16px;left:16px">🎮</span><span class="chip-float" style="top:14px;right:14px">🤖</span></div>
+</div></section>
 
-<header id="topbar">
-  <a class="brand" href="#top" aria-label="Tech Kadak home">
-    <img class="brand-logo" src="icon.svg" data-logo alt="Tech Kadak logo">
-    <span class="brand-txt"><b>TECH <span class="lime">KADAK</span></b><small>Apps • Tech • Tools • More</small></span>
-  </a>
-  <nav class="topnav" aria-label="Main">
-    <a href="#top" class="on">🏠 Home</a><a href="#apps">Apps</a><a href="#apps" data-catlink="Games">Games</a>
-    <a href="#apps" data-catlink="Tools">Tools</a><a href="#categories">Categories</a><a href="#articles">Blog</a>
-    <a href="#about">More ▾</a>
-  </nav>
-  <div class="head-actions">
-    <button class="icon-btn" id="searchBtn" aria-label="Search">🔍</button>
-    <button class="icon-btn" id="themeBtn" aria-label="Light/dark mode">🌙</button>
-    <button class="icon-btn bell" id="bellBtn" aria-label="Daily updates">🔔<i></i></button>
-    <a class="store-btn" href="#kadakstore">⬇ Kadak Store</a>
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-  </div>
-</header>
+<section id="categories"><div class="sec-head"><div><h2>🗂️ Categories</h2><p>Apni pasand ki category chuno</p></div><a class="viewall" href="#apps">View All →</a></div><div class="tiles" id="catTiles"></div></section>
 
-<div class="drawer" id="drawer" aria-hidden="true">
-  <button class="drawer-close" id="drawerClose" aria-label="Band karo">✕</button>
-  <img class="drawer-logo" src="icon.svg" data-logo alt="Tech Kadak logo">
-  <a href="#top">🏠 Home</a><a href="#daily">🔥 Today's 5 Apps</a><a href="#apps">📱 Saare Apps</a>
-  <a href="#categories">🗂️ Categories</a><a href="#collections">📚 Collections</a>
-  <a href="#articles">📰 Articles</a><a href="#favorites">❤️ Mere Favorites</a><a href="#apps" data-catlink="Tools">🔧 Developer Tools</a><a href="#about">👑 About Rohit Saini</a><a href="privacy.html">🔒 Privacy Policy</a><a href="terms.html">📜 Terms</a>
-  <div class="drawer-social">
-    <a href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://t.me/techkadak" target="_blank" rel="noopener">Telegram</a>
-    <a href="https://github.com/techkadak" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</div>
-<div class="scrim" id="scrim"></div>
+<section id="latest"><div class="sec-head"><div><h2>📸 Latest Instagram Post Ke Apps</h2><p id="latestMeta">Reel ke saare apps seedha yahin se download karo</p></div><a class="btn ghost" id="latestPostLink" href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener">📷 Post Dekho</a></div><div class="row-scroll" id="latestGrid"></div></section>
 
-<main id="top">
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-left reveal">
-    <span class="hero-badge">👑 Kadak Store</span>
-    <h1>Daily Free<br><em>Android Apps</em></h1>
-    <p>Handpicked • Safe • Useful • Updated Daily<br>
-    <span class="hero-hi">Har app ka official download link aur poora guide yahi — kahin aur jaane ki zaroorat nahi.</span>
-    <span class="hero-hi">👑 Founder: <a href="rohit-saini.html"><b>Rohit Saini</b></a> · Tech Kadak</span></p>
-    <div class="hero-cta">
-      <a class="btn big" href="#apps">Explore Now →</a>
-      <a class="btn big ghost" href="#daily">👑 Today's Picks</a>
-    </div>
-    <div class="searchbox">
-      <span>🔍</span>
-      <input id="q" type="search" placeholder="Search apps, games, tools…" aria-label="App search" autocomplete="off">
-      <button class="search-clear" id="searchClear" aria-label="Search saaf karo" hidden>✕</button><kbd>/</kbd>
-      <div class="suggest" id="suggest"></div>
-    </div>
-    <nav class="hero-tabs" aria-label="App sections">
-      <a href="#apps" class="on">Downloads</a><a href="#latest">Latest</a><a href="#trending">Trending</a><a href="#categories">Categories</a>
-    </nav>
-    <div class="hero-stats">
-      <div><b data-count="apps">0</b><small>Free Apps</small></div>
-      <div><b data-count="cats">0</b><small>Categories</small></div>
-      <div><b>₹0</b><small>Har App Free</small></div>
-      <div><b>Roz</b><small>Naye Apps</small></div>
-    </div>
-  </div>
-  <div class="hero-right reveal"><div class="wolf-wrap"><img src="wolf.webp" alt="Tech Kadak wolf mascot" width="615" height="410"><span class="wolf-chip c1">▶️</span><span class="wolf-chip c2">🎮</span><span class="wolf-chip c3">🤖</span></div></div>
-  <aside class="hero-cards reveal">
-    <a href="#daily"><span class="hc-ic">🚀</span><div><b>Daily New Apps</b><small>Har din 5+ latest apps</small></div></a>
-    <a href="#apps" data-catlink="Open Source"><span class="hc-ic">&lt;/&gt;</span><div><b>Open Source Hub</b><small>Best free &amp; open-source apps</small></div></a>
-    <a href="#categories"><span class="hc-ic">🗂️</span><div><b>Categories</b><small>Apps, Tools, Games &amp; More</small></div></a>
-    <a href="#articles"><span class="hc-ic">🔔</span><div><b>Instant Updates</b><small>New releases &amp; app news</small></div></a>
-  </aside>
-</section>
+<section id="today"><div class="sec-head"><div><h2>👑 Today's Apps</h2><p>Sabse naye added apps</p></div><a class="viewall" href="#apps">View All →</a></div><div class="row-scroll" id="todayGrid"></div></section>
 
+<section id="apps"><div class="sec-head"><div><h2>📱 Saare Apps</h2><p id="countLine"></p></div><select class="sort" id="sortSel" aria-label="Sort"><option value="new">🆕 Newest</option><option value="az">A–Z</option></select></div>
+<div class="chips" id="chips"></div><div class="grid" id="appGrid"></div>
+<button class="btn ghost more" id="moreBtn">Aur Apps Dikhao ↓</button></section>
 
-<!-- Latest Instagram post: data.js ke TK_LATEST se banta hai -->
-<section class="section wrap latest-sec reveal" id="latest">
-  <div class="sec-head"><div><h2>📸 Latest Instagram Post Ke Apps</h2><p id="latestMeta">Instagram par jo sabse naya post aaya, uske apps yahan seedha download karo</p></div>
-  <a class="btn ghost" id="latestPostLink" href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener">📷 Post Dekho</a></div>
-  <div class="cards-grid" id="latestGrid"></div>
-</section>
+<section id="favSec" style="display:none"><div class="sec-head"><div><h2>❤️ Mere Favorites</h2></div></div><div class="grid" id="favGrid"></div></section>
 
-<!-- AdSense slot 1: header/hero ke neeche -->
-<div class="ad wrap" data-adsense-slot="header">AdSense Slot<small>Google AdSense approval ke baad yahan ad aayega</small></div>
+<section id="kadakstore"><div class="sec-head"><div><h2>👑 Kadak Store Apps</h2><p>Rohit Saini ke apne banaye apps</p></div></div><div class="grid" id="ownGrid"></div></section>
 
-<!-- ============ CATEGORIES ============ -->
-<section class="wrap" id="categories">
-  <div class="cat-grid" id="catGrid"></div>
-  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-</section>
-
-<div class="layout wrap">
-<div class="layout-main">
-
-<!-- ============ TODAY ============ -->
-<section id="daily" class="panel reveal">
-  <div class="sec-head"><div><h2>👑 Today's Apps</h2><p id="todayLine">Handpicked latest &amp; useful apps for you</p></div>
-  <a class="viewall" href="#apps">View All →</a></div>
-  <div class="cards-row" id="dailyGrid"></div>
-  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-</section>
-
-<!-- ============ TRENDING ============ -->
-<section id="trending" class="panel reveal">
-  <div class="sec-head"><div><h2>🏆 Trending — Top Downloads</h2><p>Jo apps abhi sabse zyada chal rahe hain</p></div>
-  <a class="viewall" href="#apps">View All →</a></div>
-  <div class="podium" id="podium" aria-label="Top 3 trending apps"></div>
-  <div class="trend-sheet"><div class="trend-list" id="trendList"></div></div>
-</section>
-
-<!-- AdSense slot 2: feed ke beech -->
-<div class="ad" data-adsense-slot="in-feed">AdSense Slot<small>In-feed ad ki jagah taiyaar hai</small></div>
-
-<!-- ============ POPULAR CATEGORIES ============ -->
-<section id="popcats" class="panel reveal">
-  <div class="sec-head"><div><h2>🗂️ Popular Categories</h2><p>Jo category chahiye, seedha wahi kholo</p></div>
-  <a class="viewall" href="#categories">Saari Categories →</a></div>
-  <div class="popcat-grid" id="popCatGrid"></div>
-</section>
-
-<!-- ============ COLLECTIONS ============ -->
-<section id="collections" class="panel reveal">
-  <div class="sec-head"><div><h2>⭐ Editors' Choice</h2><p>Curated app packs — jo category chahiye, seedha kholo</p></div></div>
-  <div class="collections" id="collectionGrid"></div>
-</section>
-
-<!-- ============ ALL APPS ============ -->
-<section id="apps" class="panel reveal">
-  <div class="sec-head"><div><h2>📱 Saare Apps</h2><p id="countLine"></p></div>
-  <label class="sort">Sort
-    <select id="sortSel" aria-label="Sort apps">
-      <option value="trending">Trending pehle</option>
-      <option value="new">Naye pehle</option>
-      <option value="az">Naam A–Z</option>
-      <option value="za">Naam Z–A</option>
-    </select></label></div>
-  <div class="chips" id="chips"></div>
-  <div class="filter-bar" role="group" aria-label="App filters">
-    <button class="chip fchip" data-filter="trending" aria-pressed="false">🔥 Trending</button>
-    <button class="chip fchip" data-filter="new" aria-pressed="false">🆕 Naye Apps</button>
-    <button class="chip fchip" data-filter="favs" aria-pressed="false">❤️ Mere Favorites</button>
-    <button class="chip fchip reset" id="filterReset">↺ Reset</button>
-    <span class="filter-count" id="filterCount" aria-live="polite"></span>
-  </div>
-  <div class="cards-grid" id="appGrid"></div>
-  <p class="empty" id="empty" style="display:none">Ye app nahi mila 😅 Naam dobara check karo, ya <a href="https://t.me/techkadak" target="_blank" rel="noopener">Telegram</a> par maango — wahan roz naye apps aate hain.</p>
-  <button class="btn ghost more-btn" id="moreBtn">Aur Apps Dikhao ↓</button>
-</section>
-
-<!-- ============ FAVORITES / RECENT ============ -->
-<section id="favorites" class="panel reveal">
-  <div class="sec-head"><div><h2>❤️ Mere Favorites</h2><p>Jo apps tumne dil se save kiye — isi phone/browser mein rehte hain</p></div></div>
-  <div class="cards-grid" id="favGrid"></div>
-  <p class="empty" id="favEmpty">Abhi koi favorite nahi hai. Kisi app card par ❤️ dabao, yahan aa jayega.</p>
-  <div id="recentWrap" style="display:none">
-    <h3 class="mini-head">🕘 Recently Viewed</h3>
-    <div class="recent-row" id="recentRow"></div>
-  </div>
-</section>
-
-<!-- ============ ARTICLES ============ -->
-<section id="articles" class="panel reveal">
-  <div class="sec-head"><div><h2>📰 Tech News &amp; Articles</h2><p>App updates aur kaam ki baatein, Hinglish mein</p></div></div>
-  <div class="cards-grid" id="newsGrid"></div>
-</section>
-
-<!-- ============ KADAKSTORE ============ -->
-<section id="kadakstore" class="panel own-apps reveal">
-  <div class="sec-head"><div><h2>👑 Tech Kadak Ke Apne Apps</h2><p>Rohit Saini ke banaye hue — seedha yahi se download karo</p></div></div>
-  <div class="cards-grid" id="ownGrid"></div>
-</section>
-
-</div><!-- /layout-main -->
-
-<!-- ============ SIDEBAR (PC) ============ -->
-<aside class="sidebar">
-  <section class="panel reveal">
-    <div class="sec-head"><div><h2>🚀 Daily Updates</h2></div>
-    <a class="follow-btn" href="https://t.me/techkadak" target="_blank" rel="noopener">🔔 Follow</a></div>
-    <ul class="check-list">
-      <li>✅ Daily 5+ New Apps</li>
-      <li>✅ Open Source &amp; Free Tools</li>
-      <li>✅ App Updates &amp; New Releases</li>
-      <li>✅ Handpicked &amp; Tested Apps</li>
-    </ul>
-    <div id="sideDaily"></div>
-  </section>
-  <section class="panel reveal">
-    <div class="sec-head"><div><h2>🏆 Popular This Week</h2></div></div>
-    <div class="trend-list compact" id="popularList"></div>
-  </section>
-  <section class="panel reveal join">
-    <img src="icon.svg" data-logo alt="Tech Kadak logo">
-    <h3>Roz naye apps chahiye?</h3>
-    <p>Instagram aur Telegram par roz free apps, simple Hinglish mein.</p>
-    <a class="btn" href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener">Instagram @techkadak</a>
-    <a class="btn ghost" href="https://t.me/techkadak" target="_blank" rel="noopener">Telegram Join Karo</a>
-  </section>
-  <!-- AdSense slot 3: sidebar -->
-  <div class="ad" data-adsense-slot="sidebar">AdSense Slot<small>Sidebar ad ki jagah taiyaar hai</small></div>
-</aside>
-</div><!-- /layout -->
-
-<!-- ============ NEWSLETTER ============ -->
-<section class="wrap" id="newsletter">
-  <div class="panel newsletter reveal">
-    <h2>📬 Roz Ke Apps Email Par?</h2>
-    <p>Apna email likh do. Sach ye hai ki email list abhi chalu nahi hui hai — email yahi browser mein save hoga, aur roz ke apps ke liye <b>Telegram</b> sabse tez hai. List chalu hote hi yahi email kaam aayega.</p>
-    <form id="newsForm" novalidate>
-      <label class="sr-only" for="newsEmail">Email address</label>
-      <input id="newsEmail" type="email" placeholder="tumhara@email.com" autocomplete="email" required>
-      <button class="btn" type="submit">Subscribe Karo</button>
-    </form>
-    <p class="news-msg" id="newsMsg" role="status"></p>
-    <a class="btn ghost" href="https://t.me/techkadak" target="_blank" rel="noopener">✈️ Telegram Par Roz Paao</a>
-  </div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section class="wrap" id="about">
-  <div class="panel founder reveal">
-    <img class="founder-img" src="icon.svg" data-logo alt="Rohit Saini — Tech Kadak logo">
-    <div>
-      <span class="badge">👑 FOUNDER</span>
-      <h2>Rohit Saini — Founder, Tech Kadak</h2>
-      <p><b>Rohit Saini</b> Tech Kadak ke founder hain. Woh roz free aur open-source Android apps simple Hinglish mein batate hain — Instagram, YouTube aur Telegram <b>@techkadak</b> par. Unhone <b>KadakStore</b> (open-source app store) bhi banaya hai, aur woh Instagram par <b>@truthsnare</b> bhi chalate hain.</p>
-      <p>Unka simple sa rule hai: har app ka <b>official download link</b>, aur sach wali limit saaf-saaf — koi fake vaada nahi.</p>
-      <div class="founder-btns">
-        <a class="btn" href="https://www.instagram.com/techkadak/" target="_blank" rel="me noopener">Instagram @techkadak</a>
-        <a class="btn ghost" href="https://www.instagram.com/truthsnare/" target="_blank" rel="me noopener">Instagram @truthsnare</a>
-        <a class="btn ghost" href="https://www.youtube.com/@techkadak" target="_blank" rel="me noopener">YouTube @techkadak</a>
-        <a class="btn ghost" href="https://t.me/techkadak" target="_blank" rel="me noopener">Telegram</a>
-        <a class="btn ghost" href="https://github.com/techkadak" target="_blank" rel="me noopener">GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- AdSense slot 4: footer se pehle -->
-<div class="ad wrap" data-adsense-slot="footer">AdSense Slot<small>Footer ad ki jagah taiyaar hai</small></div>
+<section id="about"><div class="banner"><div><h2>👑 Rohit Saini — Founder, Tech Kadak</h2><p>Roz free aur open-source Android apps simple Hinglish mein. Official download links, poora guide, koi mod/cracked app nahi — sab safe aur free.</p>
+<div class="socials"><a href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener">📸 Instagram</a><a href="https://t.me/techkadak" target="_blank" rel="noopener">✈️ Telegram</a><a href="https://www.youtube.com/@techkadak" target="_blank" rel="noopener">▶️ YouTube</a><a href="https://github.com/techkadak" target="_blank" rel="noopener">🐙 GitHub</a><a href="rohit-saini.html">👑 Profile</a></div></div>
+<a class="btn" href="#apps">Apps Dekho →</a></div></section>
 </main>
+<footer><div class="wrap"><span>© <span id="year"></span> Tech Kadak · Rohit Saini · techkadak.co.in</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="rohit-saini.html">Rohit Saini</a></span></div></footer>
 
-<footer>
-  <div class="wrap foot-grid">
-    <div>
-      <a class="brand" href="#top"><img class="brand-logo" src="icon.svg" data-logo alt="Tech Kadak logo">
-      <span class="brand-txt"><b>TECH KADAK</b><small>Tech dekho nahi, tech ko KADAK banao! 🔥</small></span></a>
-      <p class="foot-note">Founder: <b>Rohit Saini</b> · Roz free apps, official links aur Hinglish guides.</p>
-    </div>
-    <div><h4>Explore</h4><a href="#daily">Today's Apps</a><a href="#apps">Saare Apps</a><a href="#collections">Collections</a><a href="#articles">Articles</a></div>
-    <div><h4>Categories</h4><a href="#apps" data-catlink="Tools">Tools</a><a href="#apps" data-catlink="Games">Games</a><a href="#apps" data-catlink="Media">Media</a><a href="#apps" data-catlink="Security">Security</a></div>
-    <div><h4>Follow Karo</h4>
-      <a href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener">Instagram @techkadak</a>
-      <a href="https://t.me/techkadak" target="_blank" rel="noopener">Telegram @techkadak</a>
-      <a href="https://github.com/techkadak" target="_blank" rel="noopener">GitHub @techkadak</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms &amp; Conditions</a>
-      <a href="https://t.me/techkadak" target="_blank" rel="noopener">Contact (Telegram)</a>
-      <a href="offline.html">🎮 Offline Dino Game</a></div>
-  </div>
-  <div class="wrap foot-base">
-    <p>© <span id="year"></span> Tech Kadak · Rohit Saini. Saare download links official hain. App ke naam aur logo unke apne owners ke hain; Tech Kadak unse juda hua nahi hai.</p>
-  </div>
-</footer>
-
-<nav class="bottombar" aria-label="Mobile">
-  <a href="#top" class="on"><span>🏠</span>Home</a>
-  <a href="#trending"><span>📊</span>Charts</a>
-  <a href="#apps"><span>🔍</span>Find</a>
-  <a href="#collections"><span>🔖</span>Collections</a>
-  <a href="#about"><span>👤</span>Mine</a>
-</nav>
-
-<nav class="tk-dock" aria-label="Dock">
-<a href="#top" aria-label="Home">🏠<span class="tip">Home</span></a>
-<a href="#apps" aria-label="Search Apps">🔍<span class="tip">Search</span></a>
-<a href="#apps" aria-label="Apps">📱<span class="tip">Apps</span></a>
-<a href="#collections" aria-label="Categories">🗂️<span class="tip">Categories</span></a>
-<a href="https://t.me/techkadak" target="_blank" rel="noopener" aria-label="Telegram">✈️<span class="tip">Telegram</span></a>
-<a href="https://www.youtube.com/@techkadak" target="_blank" rel="noopener" aria-label="YouTube">▶️<span class="tip">YouTube</span></a>
-<a href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener" aria-label="Instagram">📸<span class="tip">Instagram</span></a>
+<nav class="dock" aria-label="Bottom navigation">
+<a href="#top" class="on" aria-label="Home">🏠</a><a href="#apps" aria-label="Apps">📱</a><a href="#categories" aria-label="Categories">🗂️</a><a href="#today" aria-label="Today">👑</a><a href="https://t.me/techkadak" target="_blank" rel="noopener" aria-label="Telegram">✈️</a><a href="https://www.youtube.com/@techkadak" target="_blank" rel="noopener" aria-label="YouTube">▶️</a><a href="https://www.instagram.com/techkadak/" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
 </nav>
 <button id="toTop" aria-label="Upar jao">↑</button>
-<div class="toast" id="toast" role="status"></div>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="App guide">
-  <div class="sheet" id="sheet"></div>
-</div>
-
-<script defer src="assets.js?v=20261225b"></script>
-<script defer src="data.js?v=20261225b"></script>
-<script defer src="app.js?v=20261225b"></script><script defer src="glass.js?v=20261225b"></script><script defer src="dock.js?v=20261225b"></script>
+<div class="modal" id="modal"><div class="scrim" id="modalScrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script src="data.js?v=20261225c" defer></script>
+<script src="store.js?v=20261225c" defer></script>
 </body></html>
