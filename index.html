@@ -13,13 +13,13 @@
 <meta property="og:site_name" content="Tech Kadak by Rohit Saini">
 <meta property="og:image" content="https://techkadak.github.io/icon.svg">
 <meta name="twitter:image" content="https://techkadak.github.io/icon.svg">
-<meta name="theme-color" content="#000000"><style>html,body{background:#000000!important}</style>
+<meta name="theme-color" content="#e9e6e1"><style>html,body{background:#e9e6e1!important}</style>
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Tech Kadak by Rohit Saini — Free Apps Hinglish Mein">
 <meta name="twitter:description" content="Tech Kadak by Rohit Saini — roz naye free/open-source apps, official download links aur Hinglish guides. Founder: Rohit Saini.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=19">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=19"><link rel="stylesheet" href="novu.css?v=1">
 <meta name="google-adsense-account" content="ca-pub-2004047562046625">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2004047562046625" crossorigin="anonymous"></script>
 <script type="application/ld+json">
@@ -34,6 +34,27 @@
 <body class="light">
 <script>try{if(JSON.parse(localStorage.getItem("tk-theme")||'"light"')!=="light")document.body.classList.remove("light")}catch(e){}</script>
 <a class="skip-link" href="#apps">Seedha apps par jao</a>
+<div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<nav class="nnav" aria-label="Main">
+ <a class="npill npill-l" href="#apps">Saare Apps <span class="circ">▶</span></a>
+ <div class="ncenter">Free Apps · Hinglish Mein</div>
+ <a class="npill npill-r" href="#partners">Kadak Picks <span class="circ">❚❚</span></a>
+ <a class="nlogo" href="#top">Tech<b>Kadak</b><sup>®</sup></a>
+ <button class="nmenu-btn" id="nMenuBtn" aria-label="Open menu" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+</nav>
+<div class="nmenu" id="nMenu">
+ <a href="#top"><span>01</span>The Drop</a>
+ <a href="#walk"><span>02</span>The Walk</a>
+ <a href="#partners"><span>03</span>Kadak Picks</a>
+ <a href="#apps"><span>04</span>Saare Apps</a>
+</div>
+<div class="nbottom">
+ <a class="npill nb-l" href="#walk">Our Story <span class="circ">◎</span></a>
+ <a class="nb-icon" href="#daily" aria-label="Aaj ke apps">🔥</a>
+ <div class="nb-switch"><small>PRESS</small><button class="kadakbar" id="kadakbar">KADAKBAR</button><small>TO SWITCH</small></div>
+ <a class="nb-index" href="#partners">KADAK INDEX ↗</a>
+ <div class="nb-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
 <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
 
 <header id="topbar">
@@ -70,32 +91,36 @@
 
 <main id="top">
 <!-- ============ HERO ============ -->
-<section class="hero vesper">
-  <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4"></video>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="hero-copy">
-    <a class="v-badge appear appear--pop" style="--d:.22s" href="#about"><svg class="badge-star" width="18" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/></svg>👑 Founder: Rohit Saini · Tech Kadak</a>
-    <h1><span class="headline-line"><span class="appear appear--mask" style="--d:.42s">Roz naye <em>free apps</em></span></span><span class="headline-line"><span class="appear appear--mask" style="--d:.62s">Hinglish mein.</span></span></h1>
-    <p class="lede appear appear--soft" style="--d:.82s">Har app ka official download link aur poora guide yahi — kahin aur jaane ki zaroorat nahi. Tech dekho nahi, tech ko KADAK banao!</p>
-    <div class="hero-actions">
-      <a class="v-btn v-solid appear appear--btn" style="--d:.96s" href="#apps">Explore Apps</a>
-      <a class="v-btn v-ghost appear appear--side" style="--d:1.10s" href="#daily">Today's Apps</a>
-    </div>
-    <div class="searchbox v-search appear appear--soft" style="--d:1.18s">
-      <span>🔍</span>
-      <input id="q" type="search" placeholder="App dhundho… jaise Mihon, wallpaper, emulator" aria-label="App search" autocomplete="off">
-      <button class="search-clear" id="searchClear" aria-label="Search saaf karo" hidden>✕</button><kbd>/</kbd>
-      <div class="suggest" id="suggest"></div>
-    </div>
-  </div>
-  <footer class="v-stats">
-    <div class="v-stat appear appear--stat" style="--d:1.12s"><b data-count="apps">0</b><span>free apps, official links</span></div>
-    <div class="v-stat appear appear--stat" style="--d:1.28s"><b>₹0</b><span>har app bilkul free</span></div>
-    <div class="v-stat appear appear--stat" style="--d:1.44s"><b>Roz</b><span>naye apps, daily updates</span></div>
-  </footer>
-</section>
-
-
+<div class="stage" id="stage">
+<div class="scene" aria-hidden="true"><canvas id="sceneCanvas"></canvas>
+<img class="still hero-still" alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005547_8a9e6889-76aa-4688-81b5-4452d9afa4ad.png&w=2048&q=85">
+<img class="still story-still" alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005547_a3e2027b-0bcb-455d-bef4-6c0c6d722cb1.png&w=2048&q=85"></div>
+<section class="nhero" id="heroSec"><div class="nframe">
+<h1 class="wordmark" aria-label="Tech Kadak"><span class="w">Tech</span><span class="reg">®</span> <span class="w">Kadak</span></h1>
+<div class="copy copy1"><span><i><b>Roz naye free apps,</b> ready</i></span><span><i>official download links</i></span><span><i>Hinglish guide ke saath</i></span></div>
+<div class="copy copy2"><span><i>Meet karo</i></span><span><i><b class="hl"><span data-count="apps">0</span> free apps</b></i></span><span><i>Founder: Rohit Saini</i></span></div>
+<div class="ntag">TK® — ROHIT SAINI →</div>
+<div class="nhero-bottom">
+<a class="ncta" href="#apps">Explore Apps</a>
+<a class="ncta ghost" href="#daily">Today's Apps</a>
+<div class="searchbox"><span>🔍</span><input id="q" type="search" placeholder="App dhundho… jaise Mihon, wallpaper, emulator" aria-label="App search" autocomplete="off"><button class="search-clear" id="searchClear" aria-label="Search saaf karo" hidden>✕</button><kbd>/</kbd><div class="suggest" id="suggest"></div></div>
+</div>
+<div class="nstats"><span><b>₹0</b> har app free</span><span><b>Roz</b> naye apps</span><span><b>Official</b> links only</span></div>
+</div></section>
+<section class="story" id="walk"><div class="stick">
+<article class="panel01"><div class="lab">01 /</div><h2>Apps, but<br>made yours</h2><p>Har app ka <span class="hl">official download link</span> aur sach wali limit saaf-saaf — koi fake vaada nahi. Jo app chahiye, seedha yahi se lo.</p></article>
+<article class="panel02"><div class="lab">02 /</div><h2>Run the<br>Kadakwalk</h2><p><span class="hl">Rohit Saini</span> roz free aur open-source apps simple Hinglish mein batate hain — Instagram, YouTube aur Telegram <span class="hl">@techkadak</span> par.</p></article>
+<div class="dashes" aria-hidden="true"><i><b></b></i><i><b></b></i></div>
+</div></section>
+</div>
+<section class="partners" id="partners"><h2>Kadak Picks</h2><p class="sub">Category chuno — seedha apps kholo</p><div class="pcar">
+<a class="pcard" href="#apps" data-catlink="Tools"><div class="ph" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005542_4250aa05-1091-4015-b242-d58db718f6b7.png&w=2000&q=85');background-position:0% 0%"></div><div class="pb"><b>Tools</b><span>01 ↗</span></div></a>
+<a class="pcard" href="#apps" data-catlink="Media"><div class="ph" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005542_4250aa05-1091-4015-b242-d58db718f6b7.png&w=2000&q=85');background-position:50% 0%"></div><div class="pb"><b>Media</b><span>02 ↗</span></div></a>
+<a class="pcard" href="#apps" data-catlink="Games"><div class="ph" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005542_4250aa05-1091-4015-b242-d58db718f6b7.png&w=2000&q=85');background-position:100% 0%"></div><div class="pb"><b>Games</b><span>03 ↗</span></div></a>
+<a class="pcard" href="#apps" data-catlink="Security"><div class="ph" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005542_4250aa05-1091-4015-b242-d58db718f6b7.png&w=2000&q=85');background-position:0% 100%"></div><div class="pb"><b>Security</b><span>04 ↗</span></div></a>
+<a class="pcard" href="#apps" data-catlink="Internet"><div class="ph" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005542_4250aa05-1091-4015-b242-d58db718f6b7.png&w=2000&q=85');background-position:50% 100%"></div><div class="pb"><b>Internet</b><span>05 ↗</span></div></a>
+<a class="pcard" href="#apps" data-catlink="Customization"><div class="ph" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005542_4250aa05-1091-4015-b242-d58db718f6b7.png&w=2000&q=85');background-position:100% 100%"></div><div class="pb"><b>Customization</b><span>06 ↗</span></div></a>
+</div></section>
 <!-- Latest Instagram post: data.js ke TK_LATEST se banta hai -->
 <section class="section wrap latest-sec reveal" id="latest">
   <div class="sec-head"><div><h2>📸 Latest Instagram Post Ke Apps</h2><p id="latestMeta">Instagram par jo sabse naya post aaya, uske apps yahan seedha download karo</p></div>
@@ -303,6 +328,6 @@
 
 <script src="assets.js"></script>
 <script src="data.js?v=17"></script>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=20"></script><script src="novu.js?v=1"></script>
 <script>(function(){var els=document.querySelectorAll('.appear');els.forEach(function(el){el.addEventListener('animationend',function(){el.classList.add('is-in')},{once:true})});requestAnimationFrame(function(){requestAnimationFrame(function(){els.forEach(function(el){var a=el.getAnimations?el.getAnimations():[];if(!a.some(function(x){return x.playState==='running'||x.playState==='finished'}))el.classList.add('is-in')})})});})();</script>
 </body></html>
