@@ -57,7 +57,7 @@ function renderApps(){
 function renderRows(){
  const latest=(LATEST.apps||[]).map(s=>apps.find(a=>a.slug===s)).filter(Boolean);
  $('#latestGrid').innerHTML=latest.map(pickCard).join('');bind($('#latestGrid'));
- if(LATEST.title)$('#latestMeta').textContent=`"${LATEST.title}" · ${LATEST.date||''} · Reel ke saare apps seedha yahin se download karo ↓`;
+ if(LATEST.title)$('#latestMeta').textContent=`"${LATEST.title}" · ${LATEST.date||''} · Reel ke apps seedha yahin se download karo ↓`;
  if(safeUrl(LATEST.url))$('#latestPostLink').href=LATEST.url;
  const today=[...apps].filter(a=>a.cat!=='Tech Kadak').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,10);
  $('#todayGrid').innerHTML=today.map(pickCard).join('');bind($('#todayGrid'));
@@ -125,6 +125,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let clicks=lsGet('tk-clicks',{}),recent=lsGet('tk-recent',[]),dlHist=lsGet('tk-dl-history',[]),searchHist=lsGet('tk-search-hist',[]);
 const BLOG=[...(window.TK_NEWS||[]).map((n,i)=>({slug:'news-'+i,title:'📰 '+n.title,date:n.date,body:n.body})),
  {slug:'techkadak-co-in-live',title:'🎉 techkadak.co.in Live Ho Gaya!',date:'2026-12-24',body:'Tech Kadak ki apni website ab techkadak.co.in par HTTPS ke saath live hai. Saare 298 free apps, official download links aur Hinglish guides ek hi jagah — bookmark kar lo!'},
+ {slug:'10-open-source-apps-25-dec',title:'📸 10 Open-Source Android Apps Reel — 25 December',date:'2026-12-25',body:'Aaj ki reel ke apps mein se DroidDeck (phone par Steam Gaming Mode), ALH Pro Mobile, AARE, TelemetryCleaner, v2rayNG aur altvOS website ke Latest Instagram section mein official links ke saath milenge.'},
  {slug:'10-open-source-apps',title:'📸 10 Open-Source Android Apps Reel',date:'2026-12-24',body:'Latest reel ke 10 apps — Homedroid, Maglev, OpenPhoneUse, DD-Remote, Jiumi, Emufii, MineApp, Tiviate, LiteCast aur OmniShizuku — sab website ke Latest Instagram section mein official links ke saath milenge.'},
  {slug:'kadakstore-app',title:'👑 Kadak Store App — Rohit Saini Ka Apna App Store',date:'2026-12-24',body:'KadakStore OSS Rohit Saini ka banaya open-source Android app store hai. Updates app ke andar hi aate hain, same authorised signing ke saath. Website par Kadak Store section mein download milega.'},
  {slug:'safe-download-guide',title:'🛡️ Safe App Download Guide',date:'2026-12-24',body:'Tech Kadak par sirf official sources (GitHub, F-Droid, official site) ke links hain — koi mod/cracked app nahi. Install time par unknown-apps permission sirf official link ke liye allow karo, aur app ki limit/warning hamesha padho.'}];

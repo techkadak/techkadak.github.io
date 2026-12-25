@@ -17,8 +17,8 @@ const posts=[
  desc:'December 2026 mein trending free open-source Android apps — DroidDeck, altvOS, ALH Pro Mobile, AARE aur bhi. Official download links aur Hinglish guide ke saath.',
  h1:'December 2026 ke Best Free Open-Source Android Apps',
  body:`<p>Har roz hazaron apps aate hain, lekin kaam ke free apps dhoondhna mushkil hai — aadhe ads se bhare, aadhe mod/cracked jo phone aur account dono ke liye risky hain. Tech Kadak par hum sirf free aur open-source apps official download link ke saath laate hain. Ye December 2026 ke woh trending apps hain jo sach mein kaam ke hain.</p>
-<h2>1. DroidDeck — purane phone ko PC ka Stream Deck banao</h2>
-<p>Ghar mein pada purana Android phone ab bekaar nahi. <a href="/apps/droiddeck.html">DroidDeck</a> use Windows PC ka button deck bana deta hai — hotkeys, macros, per-app volume mixer, trackpad, OBS/Spotify/Discord control, sab local network par. Streamer ya PC par kaam karne walon ke liye ye paid Stream Deck ka free jawab hai. Limit ye hai ki PC par companion app bhi chalana padega aur dono ek hi Wi-Fi par hone chahiye.</p>
+<h2>1. DroidDeck — phone par Steam Gaming Mode aur PC games</h2>
+<p><a href="/apps/droiddeck.html">DroidDeck</a> Android phone/handheld par SteamOS jaisa experience laata hai — Steam Gaming Mode, full Linux desktop aur GOG, Epic, Xbox jaise stores ek hi app mein. Apne khareede hue Steam games phone par chalao; app 100% open-source hai, no ads, no subscription. Limit ye hai ki ye heavy hai: 64-bit Android 8.0+, Adreno 650/725 ya usse upar ka GPU, ~3 GB runtime space aur Steam account chahiye — har phone aur har game par smooth chalega, iski guarantee nahi.</p>
 <h2>2. altvOS — Android TV ko Apple TV jaisa saaf home screen</h2>
 <p>Android TV ki stock home screen ads aur faltu rows se bhari hoti hai. <a href="/apps/altvos.html">altvOS</a> use Apple TV jaisi saaf-suthri home screen de deta hai. Ye sirf Android TV 8.0+ ke liye hai, phone par nahi chalega — pehle ye check kar lena.</p>
 <h2>3. ALH Pro Mobile — AI photo/video upscale, bina upload kiye</h2>
@@ -30,19 +30,19 @@ const posts=[
 <h2>Download kahan se karein?</h2>
 <p>Har app ke page par official source ka download button hai — <a href="/apps.html">saare free apps</a> yahan dekho, ya <a href="/categories.html">category ke hisaab se</a> chuno. Mod ya cracked APK kabhi mat lagao: usme malware aur account ban ka risk hota hai, aur developer ko bhi nuksaan hota hai.</p>
 <p class="note">Ye guide <a href="/rohit-saini.html">Rohit Saini</a> ke Tech Kadak par hai. Roz ke naye apps ke liye <a href="/blog/">blog</a> aur Instagram @techkadak follow karo.</p>`},
-{slug:'purane-phone-ko-pc-stream-deck-droiddeck-guide',
- title:'Purane Phone ko PC ka Stream Deck Kaise Banayein — DroidDeck Guide',
- desc:'DroidDeck se purane Android phone ko Windows PC ka Stream Deck banao — hotkeys, macros, volume mixer, OBS control. Step-by-step Hinglish guide, bilkul free.',
- h1:'Purane Phone ko PC ka Stream Deck Kaise Banayein (DroidDeck Guide)',
- body:`<p>Stream Deck khareedna mehenga padta hai, lekin ghar mein pada purana Android phone wahi kaam free mein kar sakta hai. <a href="/apps/droiddeck.html">DroidDeck</a> ek free open-source app hai jo phone ko Windows PC ka button deck bana deta hai.</p>
+{slug:'phone-par-steam-games-droiddeck-guide',
+ title:'Phone Par Steam Games Kaise Chalayein — DroidDeck Guide',
+ desc:'DroidDeck se Android phone par Steam Gaming Mode, Linux desktop aur apne Steam games chalao. Requirements, setup aur limits ke saath step-by-step Hinglish guide, bilkul free.',
+ h1:'Phone Par Steam Games Kaise Chalayein (DroidDeck Guide)',
+ body:`<p>PC games sirf PC par hi kyun? <a href="/apps/droiddeck.html">DroidDeck</a> ek free, 100% open-source app hai jo Android phone/handheld par SteamOS jaisa experience laata hai — Steam Gaming Mode, full Linux desktop aur GOG, Epic, Xbox jaise stores ek hi jagah. No ads, no subscription, no telemetry.</p>
 <h2>DroidDeck se kya-kya hota hai?</h2>
-<ul><li>Ek tap mein hotkeys aur macros chalao</li><li>Per-app volume mixer — game, Discord, Spotify ka volume alag-alag</li><li>Phone screen ko trackpad ki tarah use karo</li><li>OBS, Spotify aur Discord control karo</li><li>Sab kuch local network par — internet par data nahi jata</li></ul>
+<ul><li>Steam Gaming Mode phone par — apni library ke khareede hue games chalao</li><li>GOG, Epic, Xbox aur dusre stores bhi ek hi library mein</li><li>Full Linux desktop mode bhi milta hai</li><li>Controller support ke saath handheld jaisa feel</li></ul>
 <h2>Setup step-by-step</h2>
-<ol><li><a href="/apps/droiddeck.html">DroidDeck page</a> se official GitHub Releases link kholo aur latest APK download karo.</li><li>PC par DroidDeck ka Windows companion app install karke chalao.</li><li>Phone aur PC ko ek hi Wi-Fi/local network par rakho.</li><li>Phone app se QR pair karo.</li><li>Apne buttons banao — pehle volume aur mute jaise roz ke kaam rakho, phir macros add karo.</li></ol>
+<ol><li>Pehle check karo: 64-bit Android 8.0+ aur Adreno 650/725 ya usse upar / 8xx GPU hai ya nahi. Phone mein kam se kam 10 GB free space rakho.</li><li><a href="/apps/droiddeck.html">DroidDeck page</a> se official GitHub Releases link kholo aur latest APK download karo — sirf yahi official source hai.</li><li>Wi-Fi se connect karke app kholo; pehli baar runtime (~3 GB) download hoga, phir Steam khulega.</li><li>Apne Steam account se sign in karo. Android 14+ par Developer options mein 'Disable child process restrictions' on karna padega.</li><li>Pehle ek halka game try karo, phir heavy games ki taraf badho.</li></ol>
 <h2>Limit pehle jaan lo</h2>
-<p class="note">⚠️ PC companion app zaroori hai aur dono device ek hi network par hone chahiye. Ye Steam games chalane wala app nahi hai — ye PC control deck hai.</p>
-<h2>Aur kaam ke free tools</h2>
-<p>PC-phone jodi ke aur apps <a href="/categories/tools.html">Tools category</a> mein milenge, jaise <a href="/apps/homedroid.html">Homedroid</a> (purane phone ko home server) aur <a href="/apps/dd-remote.html">DD-Remote</a>. December ke saare trending apps <a href="/blog/best-free-open-source-android-apps-december-2026.html">is list</a> mein hain.</p>`},
+<p class="note">⚠️ Ye heavy app hai — kamzor phone par nahi chalega, dusre GPU (Mali, Xclipse waghera) abhi experimental hain. Steam account aur apne khareede games chahiye; ye free games nahi deta aur har PC game smooth chalega iski guarantee nahi. Lambi gaming mein phone garam hoga aur battery tez giregi — charger lagakar khelo.</p>
+<h2>Gaming ke aur free apps</h2>
+<p>Gaming ke aur apps <a href="/categories/gaming.html">Gaming category</a> mein milenge. December ke saare trending apps <a href="/blog/best-free-open-source-android-apps-december-2026.html">is list</a> mein hain.</p>`},
 {slug:'android-tv-apple-tv-home-screen-altvos-guide',
  title:'Android TV ko Apple TV Jaisa Home Screen Kaise Dein — altvOS Guide',
  desc:'altvOS se Android TV ki ads wali home screen hatao aur Apple TV jaisi saaf home screen pao. Free open-source launcher ki Hinglish guide.',

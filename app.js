@@ -175,7 +175,7 @@ bindCards($('#sideDaily'));
   $('#latestGrid').innerHTML=list.map(card).join(''); bindCards($('#latestGrid'));
   const link=$('#latestPostLink'); if(link&&L.url)link.href=L.url;
   const meta=$('#latestMeta');
-  if(meta)meta.textContent='“'+(L.title||'Latest post')+'” · '+(L.date||'')+' · Instagram '+(L.type==='reel'?'reel':'post')+' ke saare apps, seedha yahin se download karo ⬇';
+  if(meta)meta.textContent='“'+(L.title||'Latest post')+'” · '+(L.date||'')+' · Instagram '+(L.type==='reel'?'reel':'post')+' ke apps, seedha yahin se download karo ⬇';
 })();
 
 /* trending / popular: trending flag wale, bina fake count ke */
