@@ -2,6 +2,8 @@
 
 Founder: **Rohit Saini** · Free/open-source apps, official download links, Hinglish guides aur tech news.
 Live: https://techkadak.co.in/ (GitHub Pages)
+Blog & guides: https://techkadak.co.in/blog/ · Saare free apps: https://techkadak.co.in/apps.html
+Founder: https://techkadak.co.in/rohit-saini.html
 
 ## Design
 Rohit ke reference UI jaisa: mobile par bottom nav + category grid, PC/landscape par top nav + hero cards + right sidebar.
