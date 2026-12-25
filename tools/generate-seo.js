@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+/* Tech Kadak SEO prerender: data.js se static app/category pages + real-URL sitemap.
+   Naya app data.js mein jodne ke baad chalao: node tools/generate-seo.js
+   Hash routes (#/app/...) Google alag page ki tarah index nahi karta, isliye ye pages. */
+const fs=require('fs'),path=require('path'),vm=require('vm');
+const ROOT=path.join(__dirname,'..'),BASE='https://techkadak.co.in';
+const ctx={window:{}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(ROOT,'data.js'),'utf8'),ctx);
+const apps=ctx.window.TK_APPS,latest=ctx.window.TK_LATEST||{apps:[]};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const catSlug=c=>c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const trunc=(s,n)=>s.length<=n?s:s.slice(0,n-1).replace(/\s+\S*$/,'')+'…';
+const cats=[...new Set(apps.map(a=>a.cat))].sort();
+const byDate=[...apps].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+const ADS=`<meta name="google-adsense-account" content="ca-pub-2004047562046625">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2004047562046625" crossorigin="anonymous"></script>`;
+function head({title,desc,url,img,type='website',ld}){
+ return `<!DOCTYPE html>\n<html lang="hi">\n<head>\n<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">\n<meta name="robots" content="index,follow,max-image-preview:large">\n<meta name="author" content="Rohit Saini">\n<link rel="canonical" href="${url}">\n<meta property="og:title" content="${esc(title)}">\n<meta property="og:description" content="${esc(desc)}">\n<meta property="og:type" content="${type}"><meta property="og:url" content="${url}">\n<meta property="og:site_name" content="Tech Kadak by Rohit Saini">\n<meta property="og:image" content="${esc(img||BASE+'/wolf.webp')}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${esc(title)}">\n<meta name="twitter:description" content="${esc(desc)}">\n<meta name="twitter:image" content="${esc(img||BASE+'/wolf.webp')}">\n<meta name="theme-color" content="#050705">\n<link rel="icon" href="/icon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="/seo.css?v=1">\n${ADS}\n${ld?`<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`:''}</head>\n<body>\n<header class="bar"><a class="brand" href="/">TECH <span>KADAK</span></a><nav><a href="/">Home</a><a href="/apps.html">Saare Apps</a><a href="/categories.html">Categories</a><a href="/rohit-saini.html">Rohit Saini</a></nav></header>\n<main class="wrap">\n`;
+}
+const foot=`</main>\n<footer class="wrap foot"><p>© Tech Kadak · <a href="/rohit-saini.html">Rohit Saini, Founder</a> · Roz free aur open-source Android apps, official download links aur Hinglish guides.</p><p><a href="/apps.html">Saare Free Apps</a> · <a href="/categories.html">Categories</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a> · <a href="https://www.instagram.com/techkadak/" rel="noopener">Instagram @techkadak</a> · <a href="https://t.me/techkadak" rel="noopener">Telegram</a> · <a href="https://www.youtube.com/@techkadak" rel="noopener">YouTube</a></p></footer>\n</body></html>\n`;
+const card=a=>`<a class="card" href="/apps/${a.slug}.html">${a.icon?`<img src="${esc(a.icon)}" alt="${esc(a.name)} icon" width="48" height="48" loading="lazy">`:`<span class="emo">${esc(a.emoji||'📱')}</span>`}<span><b>${esc(a.name)}</b><small>${esc(a.tag||a.cat)} · ✓ FREE</small></span></a>`;
+const crumbs=items=>`<nav class="crumbs" aria-label="Breadcrumb">${items.map((c,i)=>c[1]?`<a href="${c[1]}">${esc(c[0])}</a>`:`<span aria-current="page">${esc(c[0])}</span>`).join(' › ')}</nav>`;
+const bcLd=items=>({"@type":"BreadcrumbList","itemListElement":items.map((c,i)=>({"@type":"ListItem","position":i+1,"name":c[0],...(c[1]?{"item":BASE+c[1]}:{})}))});
+
+/* ---- app pages ---- */
+for(const a of apps){
+ const url=`${BASE}/apps/${a.slug}.html`;
+ const title=trunc(`${a.name} Download Free — ${a.tag||a.cat} | Tech Kadak`,70);
+ const desc=trunc(`${a.name}: ${a.desc} Official download link aur Hinglish guide Tech Kadak par, bilkul free.`,160);
+ const similar=apps.filter(x=>x.cat===a.cat&&x.slug!==a.slug).slice(0,6);
+ const fresh=byDate.filter(x=>x.slug!==a.slug).slice(0,6);
+ const ld={"@context":"https://schema.org","@graph":[
+  {"@type":"SoftwareApplication","name":a.name,"description":a.desc,"applicationCategory":a.cat,"operatingSystem":"Android","url":url,
+   ...(a.icon?{"image":a.icon}:{}),...(a.link?{"downloadUrl":a.link}:{}),
+   "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
+   "author":{"@type":"Person","name":"Rohit Saini","url":BASE+"/rohit-saini.html"},
+   "publisher":{"@type":"Organization","name":"Tech Kadak","url":BASE+"/"}},
+  bcLd([['Home','/'],['Apps','/apps.html'],[a.cat,`/categories/${catSlug(a.cat)}.html`],[a.name]])]};
+ const faq=[
+  [`Kya ${a.name} free hai?`,`Haan, ${a.name} Tech Kadak par free listed hai. Download hamesha official source se hi karo — upar diya gaya button seedha official page par le jata hai.`],
+  [`${a.name} kya karta hai?`,a.desc],
+  ...(a.limit?[[`${a.name} ki limit kya hai?`,a.limit]]:[])];
+ let h=head({title,desc,url,img:a.icon,ld});
+ h+=crumbs([['Home','/'],['Apps','/apps.html'],[a.cat,`/categories/${catSlug(a.cat)}.html`],[a.name]]);
+ h+=`<article class="detail"><div class="dhead">${a.icon?`<img class="bigicon" src="${esc(a.icon)}" alt="${esc(a.name)} app icon" width="96" height="96">`:`<span class="bigemo">${esc(a.emoji||'📱')}</span>`}<div><h1>${esc(a.name)} Download Free</h1><p class="tag">${esc(a.tag||'')}</p><p class="meta"><a href="/categories/${catSlug(a.cat)}.html">${esc(a.cat)}</a> · ✓ FREE · Tech Kadak par ${esc(a.date||'')} ko add hua</p></div></div>`;
+ h+=a.link?`<p><a class="btn" href="${esc(a.link)}" target="_blank" rel="noopener nofollow">⬇ ${esc(a.name)} Official Source Se Download Karo</a></p>`:`<p class="note">Is app ka official download link jald add hoga. Tab tak <a href="/categories/${catSlug(a.cat)}.html">${esc(a.cat)} ke dusre free apps</a> dekho.</p>`;
+ h+=`<h2>${esc(a.name)} kya hai?</h2><p>${esc(a.desc)}</p>`;
+ if(a.limit)h+=`<h2>Limit — pehle ye jaan lo</h2><p class="note">⚠️ ${esc(a.limit)}</p>`;
+ if(a.guide&&a.guide.length)h+=`<h2>${esc(a.name)} kaise download aur use karein</h2><ol>${a.guide.map(g=>`<li>${esc(g)}</li>`).join('')}</ol>`;
+ h+=`<h2>Aksar poochhe jaane wale sawaal</h2>${faq.map(f=>`<h3>${esc(f[0])}</h3><p>${esc(f[1])}</p>`).join('')}`;
+ h+=`<p class="note">Ye page <a href="/rohit-saini.html">Rohit Saini</a> ke Tech Kadak par hai — roz free aur open-source Android apps simple Hinglish mein. App ka interactive page: <a href="/#/app/${a.slug}">Tech Kadak store mein ${esc(a.name)} kholo</a>.</p></article>`;
+ if(similar.length)h+=`<section><h2>${esc(a.cat)} ke aur free apps</h2><div class="grid">${similar.map(card).join('')}</div></section>`;
+ h+=`<section><h2>Naye free Android apps</h2><div class="grid">${fresh.map(card).join('')}</div></section>`;
+ h+=foot;
+ fs.writeFileSync(path.join(ROOT,'apps',a.slug+'.html'),h);
+}
+
+/* ---- category pages ---- */
+for(const c of cats){
+ const list=apps.filter(a=>a.cat===c),url=`${BASE}/categories/${catSlug(c)}.html`;
+ const title=trunc(`Free ${c} Android Apps (${list.length}) — Download | Tech Kadak`,70);
+ const desc=trunc(`${list.length} free ${c} Android apps official download links aur Hinglish guides ke saath: ${list.slice(0,5).map(a=>a.name).join(', ')} aur bhi.`,160);
+ const ld={"@context":"https://schema.org","@graph":[
+  {"@type":"CollectionPage","name":title,"description":desc,"url":url,
+   "mainEntity":{"@type":"ItemList","numberOfItems":list.length,"itemListElement":list.map((a,i)=>({"@type":"ListItem","position":i+1,"name":a.name,"url":`${BASE}/apps/${a.slug}.html`}))}},
+  bcLd([['Home','/'],['Categories','/categories.html'],[c]])]};
+ let h=head({title,desc,url,ld});
+ h+=crumbs([['Home','/'],['Categories','/categories.html'],[c]]);
+ h+=`<h1>Free ${esc(c)} Android Apps</h1><p>Tech Kadak par ${list.length} ${esc(c)} apps hain — sab free, sabke official download links aur Hinglish guides ke saath. Koi mod ya cracked app nahi.</p><div class="grid">${list.map(card).join('')}</div>`;
+ h+=`<section><h2>Dusri categories</h2><p class="links">${cats.filter(x=>x!==c).slice(0,20).map(x=>`<a href="/categories/${catSlug(x)}.html">${esc(x)}</a>`).join(' · ')}</p></section>`;
+ h+=foot;
+ fs.writeFileSync(path.join(ROOT,'categories',catSlug(c)+'.html'),h);
+}
+
+/* ---- apps.html + categories.html ---- */
+{
+ const url=BASE+'/apps.html';
+ const title=`Saare ${apps.length} Free Android Apps — Official Download Links | Tech Kadak`;
+ const desc=trunc(`${apps.length} free aur open-source Android apps ek jagah — official download links, Hinglish guides, ${cats.length} categories. Roz naye apps Tech Kadak par.`,160);
+ const ld={"@context":"https://schema.org","@graph":[
+  {"@type":"CollectionPage","name":title,"description":desc,"url":url,
+   "mainEntity":{"@type":"ItemList","numberOfItems":apps.length,"itemListElement":byDate.map((a,i)=>({"@type":"ListItem","position":i+1,"name":a.name,"url":`${BASE}/apps/${a.slug}.html`}))}},
+  bcLd([['Home','/'],['Saare Apps']])]};
+ let h=head({title,desc,url,ld});
+ h+=crumbs([['Home','/'],['Saare Apps']]);
+ h+=`<h1>Saare ${apps.length} Free Android Apps</h1><p>Har app ka official download link aur Hinglish guide. Category se chuno: <a href="/categories.html">${cats.length} categories</a>.</p><input id="q" type="search" placeholder="App search karo…" aria-label="App search" style="width:100%;padding:14px;border-radius:14px;border:1px solid #2a3a2a;background:#0b120b;color:#fff;font-size:16px;margin:12px 0"><div class="grid" id="all">${byDate.map(card).join('')}</div>`;
+ h+=`<script>var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('#all .card'));function f(v){v=v.toLowerCase();cards.forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(v)>-1?'':'none'})}q.addEventListener('input',function(){f(q.value)});var p=new URLSearchParams(location.search).get('q');if(p){q.value=p;f(p)}</script>`;
+ h+=foot;
+ fs.writeFileSync(path.join(ROOT,'apps.html'),h);
+}
+{
+ const url=BASE+'/categories.html';
+ const title=`${cats.length} App Categories — Free Android Apps | Tech Kadak`;
+ const desc=trunc(`Tools, AI, Music, Video, Gaming aur ${cats.length} categories mein ${apps.length} free Android apps official download links ke saath.`,160);
+ let h=head({title,desc,url,ld:{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":url},bcLd([['Home','/'],['Categories']])]}});
+ h+=crumbs([['Home','/'],['Categories']]);
+ h+=`<h1>App Categories</h1><p>${cats.length} categories, ${apps.length} free apps. Apni pasand chuno:</p><div class="grid">${cats.map(c=>`<a class="card" href="/categories/${catSlug(c)}.html"><span class="emo">🗂️</span><span><b>${esc(c)}</b><small>${apps.filter(a=>a.cat===c).length} free apps</small></span></a>`).join('')}</div>`;
+ h+=foot;
+ fs.writeFileSync(path.join(ROOT,'categories.html'),h);
+}
+
+/* ---- sitemap: sirf real URLs, hash routes nahi ---- */
+const today=new Date().toISOString().slice(0,10);
+const urls=[
+ [`${BASE}/`,today,'1.0'],[`${BASE}/apps.html`,today,'0.9'],[`${BASE}/categories.html`,today,'0.8'],
+ [`${BASE}/rohit-saini.html`,today,'0.8'],[`${BASE}/privacy.html`,today,'0.3'],
+ [`${BASE}/terms.html`,today,'0.3'],[`${BASE}/contact.html`,today,'0.4'],
+ ...cats.map(c=>[`${BASE}/categories/${catSlug(c)}.html`,today,'0.7']),
+ ...apps.map(a=>[`${BASE}/apps/${a.slug}.html`,a.date||today,'0.8'])];
+fs.writeFileSync(path.join(ROOT,'sitemap.xml'),
+ `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`+
+ urls.map(u=>`<url><loc>${u[0]}</loc><lastmod>${u[1]}</lastmod><priority>${u[2]}</priority></url>`).join('\n')+
+ `\n</urlset>\n`);
+console.log(`apps=${apps.length} cats=${cats.length} sitemap=${urls.length} latest=${(latest.apps||[]).length}`);

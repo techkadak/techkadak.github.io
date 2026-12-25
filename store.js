@@ -169,6 +169,7 @@ function detailPage(a){
  <p class="note">Version, size aur rating ki jaankari official source par hai — yahan fake stats nahi dikhate.</p>
  <div class="d-actions"><button class="btn ghost" data-fav="${esc(a.slug)}">${favs.has(a.slug)?'♥ Wishlist mein hai':'♡ Wishlist'}</button>
  <button class="btn ghost" id="dShare2">↗ Share</button>
+ <a class="btn ghost" href="apps/${esc(a.slug)}.html">🔗 App Page</a>
  ${safeUrl(a.link)?`<a class="btn ghost" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener">🌐 Official Website</a>`:''}</div>
  </section>
  ${rel.length?`<section><div class="sec-head"><div><h2>🔗 Similar Apps</h2><p>${esc(a.cat)} category se</p></div></div><div class="grid">${rel.map(card).join('')}</div></section>`:''}`;
