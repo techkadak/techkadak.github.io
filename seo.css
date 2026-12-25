@@ -1,17 +1,67 @@
-*{box-sizing:border-box}body{margin:0;background:#050705;color:#eef5e9;font-family:Nunito,system-ui,sans-serif;line-height:1.6}
-a{color:#b6f34a}.wrap{max-width:980px;margin:0 auto;padding:16px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;position:sticky;top:0;background:rgba(5,7,5,.92);backdrop-filter:blur(8px);z-index:5}
-.brand{font-weight:900;font-size:20px;color:#fff;text-decoration:none}.brand span{color:#b6f34a}
-.bar nav{display:flex;gap:14px;flex-wrap:wrap}.bar nav a{color:#dfe9d8;text-decoration:none;font-weight:700;font-size:14px}
-h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:10px 0}h2{margin:28px 0 8px}h3{margin:18px 0 4px}
-.crumbs{font-size:14px;color:#9db393;margin:8px 0}.crumbs a{color:#b6f34a;text-decoration:none}
-.dhead{display:flex;gap:16px;align-items:center}.bigicon{border-radius:22px;background:#101a10}.bigemo{font-size:64px}
-.tag{font-size:18px;color:#cfe3c2;margin:4px 0}.meta{color:#9db393}
-.btn{display:inline-block;background:#b6f34a;color:#0a1405;font-weight:900;padding:14px 20px;border-radius:16px;text-decoration:none;margin:14px 0}
-.note{background:#101a10;border:1px solid #243524;border-radius:14px;padding:12px 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
-.card{display:flex;gap:12px;align-items:center;background:#0b120b;border:1px solid #1e2e1e;border-radius:16px;padding:12px;text-decoration:none;color:#eef5e9}
-.card img{border-radius:12px;object-fit:contain;background:#101a10}.card b{display:block}.card small{color:#9db393}
-.emo{font-size:32px;width:48px;text-align:center}.links a{white-space:nowrap}
-.foot{border-top:1px solid #1e2e1e;color:#9db393;font-size:14px;margin-top:36px}
-@media(max-width:560px){.dhead{align-items:flex-start}.bar nav{gap:10px}}
+/* Tech Kadak SEO pages (blog/apps/categories) — Liquid Glass premium, main store theme match */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--lime:#a8ff00;--lime2:#7ee000;--bg:#050705;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#f4fff0;--muted:#b9c4b2;--card:rgba(16,20,16,.66);--shadow:0 18px 44px rgba(0,0,0,.5);--glow1:rgba(168,255,0,.16);--glow2:rgba(168,255,0,.08)}
+html[data-theme="light"]{--bg:#f3f7ee;--panel:rgba(255,255,255,.72);--panel2:#fff;--line:rgba(20,60,0,.14);--text:#12200a;--muted:#4c5b45;--card:rgba(255,255,255,.78);--shadow:0 14px 36px rgba(60,110,20,.14);--glow1:rgba(140,230,0,.22);--glow2:rgba(140,230,0,.12)}
+html[data-theme="premium"]{--bg:#120826;--panel:rgba(150,110,255,.12);--panel2:rgba(170,130,255,.18);--line:rgba(190,160,255,.28);--text:#f6f0ff;--muted:#c9bce8;--card:rgba(38,22,74,.66);--shadow:0 18px 48px rgba(60,0,140,.55);--glow1:rgba(150,80,255,.35);--glow2:rgba(0,140,255,.22)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;line-height:1.65;overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom));transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60vmax 40vmax at 85% -10%,var(--glow1),transparent 60%),radial-gradient(50vmax 36vmax at -10% 30%,var(--glow2),transparent 60%),radial-gradient(40vmax 30vmax at 50% 110%,rgba(168,255,0,.10),transparent 60%)}
+header,main,footer,.dock{position:relative;z-index:1}
+a{color:var(--lime);text-decoration:none}
+html[data-theme="light"] a{color:#4d9a00}
+.wrap{max-width:980px;width:calc(100% - 20px);margin:0 auto}
+/* liquid glass pill header — main site jaisa */
+header.bar{position:sticky;top:10px;z-index:50;max-width:1240px;width:calc(100% - 20px);margin:10px auto 0;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:19px;letter-spacing:.3px;color:var(--text);white-space:nowrap}
+.brand img{width:44px;height:44px;border-radius:50%;border:2px solid var(--lime);object-fit:cover;flex:none}
+.brand span{color:var(--lime)}
+html[data-theme="light"] .brand span{color:#4d9a00}
+.bar nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{padding:9px 13px;border-radius:999px;font-weight:800;font-size:14.5px;color:var(--muted);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover,.bar nav a.on{background:var(--lime);color:#0c1a00}
+/* main glass sheet */
+main.wrap{margin-top:18px;padding:26px 20px 30px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(135deg,rgba(168,255,0,.10),var(--panel) 45%);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow)}
+@media(min-width:860px){main.wrap{padding:40px}}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.12}
+h1{font-size:clamp(30px,7vw,46px);font-style:italic;margin:10px 0 12px}
+h2{font-size:clamp(21px,4.6vw,28px);margin:30px 0 8px}
+h3{font-size:18px;margin:20px 0 4px}
+p{margin:10px 0;font-weight:600;color:var(--text)}
+ul,ol{margin:10px 0 10px 22px;font-weight:600}
+li{margin:6px 0}
+.crumbs{font-size:13.5px;font-weight:800;color:var(--muted);margin:4px 0 8px}
+.crumbs a{color:var(--lime)}
+html[data-theme="light"] .crumbs a{color:#4d9a00}
+.dhead{display:flex;gap:16px;align-items:center}
+.bigicon{border-radius:24px;background:var(--panel2);border:1px solid var(--line);box-shadow:var(--shadow)}
+.bigemo{font-size:64px}
+.tag{font-size:18px;color:var(--muted);font-weight:700;margin:4px 0}
+.meta{color:var(--muted);font-weight:700;font-size:14.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(180deg,#c4ff4d,var(--lime2));color:#0c1a00!important;font-weight:900;padding:14px 22px;border-radius:999px;margin:14px 0;min-height:52px;box-shadow:0 10px 26px rgba(140,230,0,.35);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:18px;padding:14px 16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;margin:16px 0}
+.card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;text-decoration:none;color:var(--text);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:var(--shadow);transition:transform .18s,border-color .18s;min-height:76px}
+.card:hover{transform:translateY(-3px);border-color:rgba(168,255,0,.55)}
+.card:active{transform:scale(.98)}
+.card img{border-radius:14px;object-fit:contain;background:var(--panel2);flex:none}
+.card b{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-size:16.5px;line-height:1.25}
+.card small{color:var(--muted);font-weight:700}
+.emo{font-size:30px;width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}
+.links a{white-space:nowrap}
+.foot{color:var(--muted);font-size:14px;margin-top:26px;padding:20px;border:1px solid var(--line);border-radius:26px;background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.foot p{color:var(--muted)}
+/* bottom dock — main site jaisa */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:4px;padding:7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:var(--shadow);max-width:calc(100% - 20px)}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 14px;border-radius:999px;font-size:11px;font-weight:900;color:var(--muted);min-width:60px;min-height:48px;justify-content:center}
+.dock a i{font-style:normal;font-size:19px;line-height:1}
+.dock a.on{background:var(--lime);color:#0c1a00}
+@media(max-width:560px){
+ .bar nav a{padding:9px 10px;font-size:13.5px}
+ .brand{font-size:16px}.brand img{width:38px;height:38px}
+ .dhead{align-items:flex-start}
+ main.wrap{border-radius:24px;padding:22px 16px 26px}
+ .dock a{padding:7px 10px;min-width:54px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
