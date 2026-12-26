@@ -1,0 +1,59 @@
+name: Auto-add trending open-source apps
+
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-add-apps
+  cancel-in-progress: false
+
+jobs:
+  auto-add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Guard — AdSense/ads.txt/verification metas safe hain?
+        run: |
+          grep -q 'ca-pub-2004047562046625' index.html
+          grep -q 'google-site-verification' index.html
+          grep -q 'p:domain_verify' index.html
+          grep -q 'pub-2004047562046625' ads.txt
+          echo "Guard OK"
+
+      - name: Naye trending apps dhoondo aur checks ke saath add karo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/auto-add-apps.js --max=5
+
+      - name: SEO pages + sitemap regenerate (sirf jab data badla ho)
+        run: |
+          if git diff --quiet -- data.js; then
+            echo "Aaj koi naya app nahi juda — kuch commit nahi hoga."
+          else
+            node tools/generate-seo.js
+          fi
+
+      - name: Guard dobara + commit/push
+        run: |
+          grep -q 'ca-pub-2004047562046625' index.html
+          grep -q 'google-site-verification' index.html
+          grep -q 'p:domain_verify' index.html
+          grep -q 'pub-2004047562046625' ads.txt
+          if git diff --quiet; then
+            echo "Koi change nahi, commit skip."
+            exit 0
+          fi
+          git config user.name "techkadak-auto"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Auto-update: naye trending open-source apps ($(date -u +%F))"
+          git push
