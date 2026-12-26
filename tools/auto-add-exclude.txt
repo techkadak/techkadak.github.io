@@ -1,0 +1,5 @@
+# Auto-add kabhi mat karo (ek line = ek repo ya naam, # = comment)
+# Reserved / pehle cover hue / risky
+moonlight-stream/moonlight-android
+pppscn/SmsForwarder
+gokadzev/Musify
