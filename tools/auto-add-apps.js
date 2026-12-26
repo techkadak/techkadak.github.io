@@ -199,3 +199,29 @@ async function findIcon(repo) {
   guard(); // likhne ke baad bhi guard
   console.log(`\nADD HO GAYE: ${clean.map(a => a.name).join(', ')} | Catalog: ${existing.length} → ${existing.length + clean.length}`);
 })().catch(e => { console.error('ERROR:', e.message); process.exit(1); });
+
+/* ---- AI Tools auto-update: verified watchlist ke naye free AI tools roz check karke jodo ---- */
+(async () => {
+  try {
+    const watch = [
+      {name:"Qwen Chat",cat:"Chat AI",emoji:"💜",url:"https://chat.qwen.ai",tag:"Alibaba ka free AI — chat, coding aur image",limit:"Free hai, kuch features par limit ho sakti hai",steps:["chat.qwen.ai kholo, account banao ya guest try karo","Sawaal likho, coding/image ke liye option chuno","Jawaab copy karke use karo"],dhyan:"Personal jaankari mat daalo"},
+      {name:"Kimi",cat:"Chat AI",emoji:"🌙",url:"https://www.kimi.com",tag:"Lambi file/document padhne me tez free AI",limit:"Free me achha use, badi file par limit",steps:["kimi.com kholo, sign in karo","Sawaal likho ya document upload karo","Summary/jawaab padh kar verify karo"],dhyan:"Confidential document soch kar upload karo"},
+      {name:"Mistral Le Chat",cat:"Chat AI",emoji:"🐱",url:"https://chat.mistral.ai",tag:"Europe ka tez free AI chat",limit:"Free tier me limit hai",steps:["chat.mistral.ai par account banao","Sawaal likho","Jawaab check karke use karo"],dhyan:"Facts khud verify karo"},
+      {name:"Blackbox AI",cat:"Coding AI",emoji:"⬛",url:"https://www.blackbox.ai",tag:"Coding sawaal aur code banane wala free AI",limit:"Free me limited use, zyada paid",steps:["blackbox.ai kholo","Coding ka sawaal/error likho","Code ko test karke hi use karo"],dhyan:"API key/password mat likho"},
+    ];
+    global.window = {}; delete require.cache[require.resolve('../ai-tools-data.js')];
+    require('../ai-tools-data.js');
+    const have = new Set((window.TK_AI_TOOLS||[]).map(t=>t.name.toLowerCase()));
+    const fresh = [];
+    for (const t of watch) {
+      if (have.has(t.name.toLowerCase())) continue;
+      try { const r = await fetch(t.url, {method:'HEAD', redirect:'follow'}); if (r.ok || r.status===403) fresh.push(t); } catch(e) {}
+    }
+    if (!fresh.length) { console.log('AI Tools: koi naya verified tool nahi juda.'); return; }
+    let src = fs.readFileSync(path.join(ROOT,'ai-tools-data.js'),'utf8');
+    src = src.replace('window.TK_AI_TOOLS=[', 'window.TK_AI_TOOLS=[' + fresh.map(t=>JSON.stringify(t)).join(',') + ',');
+    fs.writeFileSync(path.join(ROOT,'ai-tools-data.js'), src);
+    require('child_process').execSync('node tools/generate-ai-tools.js', {cwd:ROOT, stdio:'inherit'});
+    console.log('AI Tools add hue:', fresh.map(t=>t.name).join(', '));
+  } catch(e) { console.log('AI Tools auto-update skip:', e.message); }
+})();

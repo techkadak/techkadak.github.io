@@ -221,3 +221,15 @@ html[data-theme="light"] .d-chips .chip.pick{color:#4d9a00}
 .readmore summary{cursor:pointer;color:var(--lime);font-weight:900;margin-top:10px}
 html[data-theme="light"] .readmore summary{color:#4d9a00}
 @media(max-width:380px){.list-card .app-ic{width:56px;height:56px}.detail .d-head .app-ic{width:76px;height:76px}.quicknav a{font-size:11px}}
+
+/* AI Tools tab */
+.ai-card{padding:14px}
+.ai-main{display:flex;gap:12px;align-items:center;min-height:56px}
+.ai-main .app-ic{width:56px;height:56px;font-size:28px;flex:none}
+.ai-how{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.ai-how summary{cursor:pointer;font-weight:900;color:var(--lime);min-height:44px;display:flex;align-items:center}
+html[data-theme="light"] .ai-how summary{color:#4d9a00}
+.ai-how ol{margin:6px 0 10px 20px;line-height:1.55;font-weight:700}
+.ai-limit,.ai-dhyan{font-weight:700;line-height:1.5;margin:8px 0}
+.ai-open{display:inline-flex;margin-top:8px;min-height:48px;align-items:center}
+@media(max-width:430px){.dock a small{font-size:9px}}

@@ -33,12 +33,12 @@
 ]}
 </script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-<link rel="stylesheet" href="store.css?v=20261225g">
+<link rel="stylesheet" href="store.css?v=20261226a">
 </head>
 <body>
 <header><div class="bar">
 <a class="brand" href="#/"><img src="icon.svg" alt="Tech Kadak logo"><span><b>TECH <span class="lime">KADAK</span></b><small>Apps • Tech • Tools • More</small></span><span class="verified">✓</span></a>
-<nav class="topnav"><a href="#/" class="on">🏠 Home</a><a href="#/apps">Apps</a><a href="#/new">New</a><a href="#/trending">Trending</a><a href="#/categories">Categories</a><a href="#/blog">Blog</a><a href="#/wishlist">❤️ Wishlist</a><a href="#/about">About</a></nav>
+<nav class="topnav"><a href="#/" class="on">🏠 Home</a><a href="#/apps">Apps</a><a href="#/new">New</a><a href="#/trending">Trending</a><a href="#/ai-tools">🤖 AI Tools</a><a href="#/categories">Categories</a><a href="#/blog">Blog</a><a href="#/wishlist">❤️ Wishlist</a><a href="#/about">About</a></nav>
 <div class="actions"><a class="icon-btn" href="#/blog" aria-label="Notifications aur news">🔔</a><button class="icon-btn" id="searchBtn" aria-label="Search">🔍</button><button class="icon-btn" id="themeBtn" aria-label="Theme badlo: Dark, Light, Premium Glass">🌙</button><a class="avatar" href="#/profile" aria-label="Profile"><img src="wolf.webp" alt="Rauba Bhai"></a></div>
 </div></header>
 <main class="wrap" id="top">
@@ -53,7 +53,7 @@
 </div><div class="wolf"><img src="wolf.webp" alt="Tech Kadak wolf mascot" width="615" height="410"><span class="chip-float" style="top:14px;left:14px">▶️</span><span class="chip-float" style="bottom:16px;left:16px">🎮</span><span class="chip-float" style="top:14px;right:14px">🤖</span></div>
 </div></section>
 <nav class="quicknav" aria-label="Quick categories">
-<a href="#/apps"><span>🗂️</span>Apps</a><a href="#/games"><span>🎮</span>Games</a><a href="#/category/tools"><span>🔧</span>Tools</a><a href="#/categories"><span>🧩</span>Categories</a><a href="#/wishlist"><span>❤️</span>Wishlist</a></nav>
+<a href="#/apps"><span>🗂️</span>Apps</a><a href="#/games"><span>🎮</span>Games</a><a href="#/ai-tools"><span>🤖</span>AI Tools</a><a href="#/categories"><span>🧩</span>Categories</a><a href="#/wishlist"><span>❤️</span>Wishlist</a></nav>
 <section id="today"><div class="sec-head"><div><h2>👑 Today's Picks</h2><p>Sabse naye added apps</p></div><a class="viewall" href="#/today">View All →</a></div><div class="row-scroll" id="todayGrid"></div></section>
 <section id="trending"><div class="sec-head"><div><h2>🔥 Trending Apps</h2><p>Editor picks + tumhare is device ke download clicks</p></div><a class="viewall" href="#/trending">View All →</a></div><div class="grid" id="trendGrid"></div></section>
 <section id="categories"><div class="sec-head"><div><h2>🗂️ Categories</h2><p>Apni pasand ki category chuno</p></div><a class="viewall" href="#/apps">View All →</a></div><div class="tiles" id="catTiles"></div></section>
@@ -79,14 +79,15 @@
 <section id="seo-latest"><div class="sec-head"><div><h2>🆕 Latest Free Android Apps</h2><p>Har app ka alag page — official download link aur Hinglish guide</p></div><a class="viewall" href="apps.html">Saare 309 Apps →</a></div><p><a href="apps/droiddeck.html">DroidDeck download free</a> · <a href="apps/alh-pro-mobile.html">ALH Pro Mobile download free</a> · <a href="apps/aare.html">AARE download free</a> · <a href="apps/telemetrycleaner.html">TelemetryCleaner download free</a> · <a href="apps/v2rayng.html">v2rayNG download free</a> · <a href="apps/altvos.html">altvOS download free</a> · <a href="blog/phone-par-steam-games-droiddeck-guide.html">DroidDeck Steam guide</a> · <a href="categories.html">Saari 71 categories</a> · <a href="blog/">Blog &amp; App Guides</a> · <a href="blog/best-free-open-source-android-apps-december-2026.html">December 2026 ke best free apps</a></p></section>
 </main>
 <div class="wrap" id="routeView" style="display:none"></div>
-<footer><div class="wrap"><span>© <span id="year"></span> Tech Kadak · Rohit Saini · techkadak.co.in</span><span><a href="apps.html">Saare Apps</a> · <a href="categories.html">Categories</a> · <a href="blog/">Blog</a> · <a href="contact.html">Contact</a> · <a href="#/wishlist">Wishlist</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="rohit-saini.html">Rohit Saini</a></span></div></footer>
+<footer><div class="wrap"><span>© <span id="year"></span> Tech Kadak · Rohit Saini · techkadak.co.in</span><span><a href="apps.html">Saare Apps</a> · <a href="ai-tools.html">AI Tools</a> · <a href="categories.html">Categories</a> · <a href="blog/">Blog</a> · <a href="contact.html">Contact</a> · <a href="#/wishlist">Wishlist</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="rohit-saini.html">Rohit Saini</a></span></div></footer>
 
 <nav class="dock" aria-label="Bottom navigation">
-<a href="#/" class="on"><span>🏠</span><small>Home</small></a><a href="#/apps"><span>🗂️</span><small>Apps</small></a><a href="#/games"><span>🎮</span><small>Games</small></a><a href="#/categories"><span>🧩</span><small>Categories</small></a><a href="#/profile"><span>👤</span><small>Profile</small></a>
+<a href="#/" class="on"><span>🏠</span><small>Home</small></a><a href="#/apps"><span>🗂️</span><small>Apps</small></a><a href="#/ai-tools"><span>🤖</span><small>AI Tools</small></a><a href="#/categories"><span>🧩</span><small>Categories</small></a><a href="#/profile"><span>👤</span><small>Profile</small></a>
 </nav>
 <button id="toTop" aria-label="Upar jao">↑</button>
 <div class="modal" id="modal"><div class="scrim" id="modalScrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
 <script src="data.js?v=20261226f" defer></script>
-<script src="store.js?v=20261225i" defer></script>
+<script src="ai-tools-data.js?v=20261226a" defer></script>
+<script src="store.js?v=20261226a" defer></script>
 </body></html>

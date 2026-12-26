@@ -203,10 +203,16 @@ function searchPage(params){
  <div class="grid">${list.slice(0,60).map(card).join('')||'<div class="empty">😕 Koi result nahi. Dusra naam ya category try karo — <a href="#/apps">saare apps dekho</a>.</div>'}</div>`;
 }
 function blogCard(b){return `<article class="card blogcard"><h3><a href="#/blog/${esc(b.slug)}">${esc(b.title)}</a></h3><div class="cat">📅 ${esc(b.date)} · Rohit Saini</div><p class="tag" style="-webkit-line-clamp:3">${esc(b.body)}</p><div class="foot"><a class="install" href="#/blog/${esc(b.slug)}">Padho →</a></div></article>`}
+
+function aiToolCard(t){return `<article class="card ai-card"><a class="ai-main" href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener"><span class="app-ic emoji">${esc(t.emoji)}</span><span class="card-text"><span class="name-row"><b>${esc(t.name)}</b><em class="pill-new">FREE</em></span><span class="tag">${esc(t.tag)}</span><span class="meta-line">🤖 ${esc(t.cat)} · ${esc(host({link:t.url}))} ↗</span></span></a><details class="ai-how"><summary>Kaise use karein? 👇</summary><ol>${(t.steps||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="ai-limit">⚠️ Free limit: ${esc(t.limit)}</p><p class="ai-dhyan">🛡️ Dhyan rakho: ${esc(t.dhyan)}</p><a class="btn ai-open" href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">🌐 Official Website Kholo ↗</a></details></article>`}
+function aiToolsPage(){const tools=window.TK_AI_TOOLS||[];const cats2=[...new Set(tools.map(t=>t.cat))];
+ return `${crumbs([['Home','#/'],['AI Tools']])}<div class="sec-head"><div><h2>🤖 Free AI Tools</h2><p>${tools.length} verified free AI websites — card dabao, seedha official website khulegi. Naye tools roz judte hain.</p></div></div>`+
+ cats2.map(c=>`<section><div class="sec-head"><div><h2>${esc(c)}</h2></div></div><div class="grid">${tools.filter(t=>t.cat===c).map(aiToolCard).join('')}</div></section>`).join('')+
+ `<p class="note" style="text-align:center;margin:18px 0">Sab tools ki official website par jaoge — koi fake link nahi. Free limit har tool ki apni hai, upar sach likha hai.</p>`}
 function route(){
  const h=location.hash||'#/';
  const seg=h.startsWith('#/')?h.slice(2).split(/[/?]/)[0]:h.slice(1);
- const navH='#/'+({app:'apps',download:'apps',category:'categories',search:'apps',games:'games',profile:'profile',wishlist:'profile',top:'trending',latest:'',kadakstore:'apps',topdl:'trending',trending:'trending'}[seg]??seg);
+ const navH='#/'+({app:'apps',download:'apps',category:'categories',search:'apps',games:'games','ai-tools':'ai-tools',profile:'profile',wishlist:'profile',top:'trending',latest:'',kadakstore:'apps',topdl:'trending',trending:'trending'}[seg]??seg);
  $$('.topnav a,.dock a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===navH||(navH==='#/'&&a.getAttribute('href')==='#/')));
  const rv=$('#routeView'),home=document.querySelector('main');
  const showHome=(anchor)=>{rv.style.display='none';home.style.display='';document.title='TECH KADAK — Kadak Store | Free Apps, Guides aur Tech News | Rohit Saini';
@@ -237,6 +243,7 @@ function route(){
  if(r==='new')return page(listPage('🆕 New Apps','Sabse naye added apps pehle',[...apps].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,60),[['Home','#/'],['New Apps']]));
  if(r==='trending')return page(listPage('🔥 Trending Apps','Download clicks (is device) + naye apps',trendingList(40),[['Home','#/'],['Trending']]));
  if(r==='top'){const t=trendingList(40).filter(a=>clicks[a.slug]);return page(listPage('⬇️ Top Downloads',t.length?'Is device par sabse zyada download-click hue':'Abhi is device par koi download click nahi — trending picks dikha rahe hain',t.length?t:trendingList(20),[['Home','#/'],['Top Downloads']]))}
+ if(r==='ai-tools')return page(aiToolsPage(),'Free AI Tools — ChatGPT Alternatives | Tech Kadak');
  if(r==='games')return page(listPage('🎮 Games','Gaming category ke apps',apps.filter(a=>['Gaming','Games'].includes(a.cat)),[['Home','#/'],['Games']]));
  if(r==='search'){page(searchPage(params));const f=$('#searchForm');f.onsubmit=e=>{e.preventDefault();const v=$('#sq').value.trim();
    if(v){searchHist=[v,...searchHist.filter(x=>x!==v)].slice(0,10);lsSet('tk-search-hist',searchHist)}
