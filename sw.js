@@ -1,5 +1,5 @@
-/* Tech Kadak SW v44 — network-first HTML/CSS/JS (no stale UI), cache fallback offline */
-const CACHE='techkadak-v47';
+/* Tech Kadak SW v48 — network-first HTML/CSS/JS (no stale UI), cache fallback offline */
+const CACHE='techkadak-v48';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','index.html','offline.html','manifest.json','icon.svg','store.css','store.js','data.js','wolf.webp'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
