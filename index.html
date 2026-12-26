@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Tech Kadak by Rohit Saini">
 <meta property="og:image" content="https://techkadak.co.in/wolf.webp">
 <meta name="twitter:image" content="https://techkadak.co.in/wolf.webp">
-<meta name="theme-color" content="#050705"><style>html{background:#050705}html[data-theme="light"]{background:#f3f7ee}html[data-theme="premium"]{background:#120826}</style><script>try{var t=JSON.parse(localStorage.getItem("tk-theme")||'"dark"');if(["dark","light","premium"].indexOf(t)<0)t="dark";document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#050705"><style>html{background:#050705}html[data-theme="light"]{background:#f3f7ee}html[data-theme="premium"]{background:#120826}html[data-theme="winter"]{background:#07182b}</style><script>try{if(!localStorage.getItem("tk-winter-v1")){localStorage.setItem("tk-winter-v1","1");localStorage.setItem("tk-theme",'"winter"')}var t=JSON.parse(localStorage.getItem("tk-theme")||'"winter"');if(["winter","dark","light","premium"].indexOf(t)<0)t="winter";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="winter"}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tech Kadak by Rohit Saini — Free Apps Hinglish Mein">
 <meta name="twitter:description" content="Tech Kadak by Rohit Saini — roz naye free/open-source apps, official download links aur Hinglish guides. Founder: Rohit Saini.">
@@ -33,7 +33,7 @@
 ]}
 </script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-<link rel="stylesheet" href="store.css?v=20261226a">
+<link rel="stylesheet" href="store.css?v=20261226winter">
 </head>
 <body>
 <header><div class="bar">
@@ -42,6 +42,7 @@
 <div class="actions"><a class="icon-btn" href="#/blog" aria-label="Notifications aur news">🔔</a><button class="icon-btn" id="searchBtn" aria-label="Search">🔍</button><button class="icon-btn" id="themeBtn" aria-label="Theme badlo: Dark, Light, Premium Glass">🌙</button><a class="avatar" href="#/profile" aria-label="Profile"><img src="wolf.webp" alt="Rauba Bhai"></a></div>
 </div></header>
 <main class="wrap" id="top">
+<div class="ticker" aria-label="Tech Kadak headlines"><div class="ticker-track" id="tickerTrack"></div></div>
 <div class="topsearch"><div class="searchbox"><span>🔍</span><input id="q" type="search" placeholder="Search apps, games, tools…" aria-label="App search" autocomplete="off"><div class="suggest" id="suggest"></div></div></div>
 <section class="hero"><div class="hero-grid"><div>
 <span class="badge">👑 Kadak Store</span>
@@ -89,5 +90,5 @@
 <div class="toast" id="toast"></div>
 <script src="data.js?v=20261226f" defer></script>
 <script src="ai-tools-data.js?v=20261226a" defer></script>
-<script src="store.js?v=20261226a" defer></script>
+<script src="store.js?v=20261226winter" defer></script>
 </body></html>

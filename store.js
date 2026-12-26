@@ -105,9 +105,9 @@ $('#searchBtn').onclick=()=>{location.hash='#/search'};
 $('#sortSel').onchange=e=>{sort=e.target.value;renderApps()};
 $('#moreBtn').onclick=()=>{shown+=24;renderApps()};
 /* theme */
-const THEMES=['dark','light','premium'];
-function syncTheme(){let t=document.documentElement.dataset.theme;if(!THEMES.includes(t)){t='dark';document.documentElement.dataset.theme=t}$('#themeBtn').textContent=t==='light'?'☀️':t==='premium'?'💎':'🌙';document.querySelector('meta[name=theme-color]').content=t==='light'?'#f3f7ee':t==='premium'?'#120826':'#050705'}
-$('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||'dark';const next=THEMES[(THEMES.indexOf(cur)+1)%3];document.documentElement.dataset.theme=next;localStorage.setItem('tk-theme',JSON.stringify(next));syncTheme();toast(next==='light'?'☀️ Light mode':next==='premium'?'💎 Premium Glass mode':'🌙 Dark Liquid Glass')};
+const THEMES=['winter','dark','light','premium'];
+function syncTheme(){let t=document.documentElement.dataset.theme;if(!THEMES.includes(t)){t='winter';document.documentElement.dataset.theme=t}$('#themeBtn').textContent=t==='winter'?'❄️':t==='light'?'☀️':t==='premium'?'💎':'🌙';document.querySelector('meta[name=theme-color]').content=t==='winter'?'#07182b':t==='light'?'#f3f7ee':t==='premium'?'#120826':'#050705'}
+$('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||'winter';const next=THEMES[(THEMES.indexOf(cur)+1)%THEMES.length];document.documentElement.dataset.theme=next;localStorage.setItem('tk-theme',JSON.stringify(next));syncTheme();toast(next==='winter'?'❄️ Winter Frozen mode':next==='light'?'☀️ Light mode':next==='premium'?'💎 Premium Glass mode':'🌙 Dark Liquid Glass');startSnow()};
 syncTheme();
 /* misc */
 $('#statApps').textContent=apps.length;$('#statCats').textContent=cats.length-1;$('#year').textContent=new Date().getFullYear();
@@ -274,3 +274,29 @@ renderAll();route();
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const sh=e.target.closest('#dShare,#dShare2');if(!sh)return;
  const url=location.href;try{navigator.share?navigator.share({title:document.title,url}):(navigator.clipboard.writeText(url),toast('🔗 Link copy ho gaya'))}catch(err){}});
+
+/* winter ticker + snowfall */
+(function(){
+ const heads=['👑 <b>Rohit Saini</b> — Founder, Tech Kadak','❄️ Winter Update aa gaya hai!','📱 Roz naye free open-source apps','⬇️ Har app ka official download link yahi','🤖 AI Tools tab live hai','🎮 Free games bhi milenge','📰 Blog mein Hinglish guides roz','⭐ Editor Picks check karo','🔥 Trending apps dekho','💚 Koi mod/cracked app nahi, sab safe','📸 Instagram @techkadak par roz reel','✈️ Telegram par daily apps','👑 Kadak Store app bhi download karo','🆕 Aaj ke naye apps neeche dekho'];
+ const tr=document.getElementById('tickerTrack');
+ if(tr){const html=heads.map(h=>`<span>${h}</span>`).join('<span>❄️</span>');tr.innerHTML=html+'<span>❄️</span>'+html+'<span>❄️</span>'}
+})();
+let snowRAF=null;
+function startSnow(){
+ const old=document.getElementById('snowCanvas');if(old)old.remove();
+ if(snowRAF)cancelAnimationFrame(snowRAF);
+ if(document.documentElement.dataset.theme!=='winter')return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.createElement('canvas');c.id='snowCanvas';document.body.appendChild(c);
+ const x=c.getContext('2d');let W,H,flakes=[];
+ function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+ size();addEventListener('resize',size);
+ const N=Math.min(80,Math.floor(innerWidth/6));
+ for(let i=0;i<N;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,s:.35+Math.random()*1.1,d:Math.random()*6.28});
+ function draw(){if(document.hidden){snowRAF=requestAnimationFrame(draw);return}
+  x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';
+  for(const f of flakes){f.y+=f.s;f.d+=.008;f.x+=Math.sin(f.d)*.45;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill()}
+  snowRAF=requestAnimationFrame(draw)}
+ draw();
+}
+startSnow();
