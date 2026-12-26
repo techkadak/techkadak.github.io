@@ -23,6 +23,7 @@ function guard() {
   const ads = fs.readFileSync(path.join(ROOT, 'ads.txt'), 'utf8');
   const need = [
     [idx.includes('ca-pub-2004047562046625'), 'AdSense code index.html mein nahi mila'],
+    [idx.includes('G-LV48S62J2P'), 'Google Analytics tag index.html mein nahi mila'],
     [idx.includes('google-site-verification'), 'Search Console meta gayab hai'],
     [idx.includes('p:domain_verify'), 'Pinterest p:domain_verify meta gayab hai'],
     [ads.includes('pub-2004047562046625'), 'ads.txt kharab hai'],

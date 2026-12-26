@@ -3,7 +3,7 @@
    Uske baad node tools/generate-seo.js (sitemap mein blog URLs jud jayenge). */
 const fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'..'),BASE='https://techkadak.co.in',DATE='2026-12-25';
-const ADS=`<meta name="google-adsense-account" content="ca-pub-2004047562046625">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2004047562046625" crossorigin="anonymous"></script>`;
+const ADS=`<meta name="google-adsense-account" content="ca-pub-2004047562046625">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2004047562046625" crossorigin="anonymous"></script>\n<!-- Google tag (gtag.js) -->\n<script async src="https://www.googletagmanager.com/gtag/js?id=G-LV48S62J2P"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LV48S62J2P');</script>`;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 function page({slug,title,desc,body,ld}){
  const url=slug?`${BASE}/blog/${slug}.html`:`${BASE}/blog/`;

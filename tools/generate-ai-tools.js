@@ -22,6 +22,9 @@ const html=`<!DOCTYPE html>
 <style>html{background:#050705}html[data-theme="light"]{background:#f3f7ee}html[data-theme="premium"]{background:#120826}</style><script>try{var t=JSON.parse(localStorage.getItem("tk-theme")||'"dark"');if(["dark","light","premium"].indexOf(t)<0)t="dark";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/seo.css?v=2">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2004047562046625" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LV48S62J2P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LV48S62J2P');</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head><body>
 <header class="bar"><a class="brand" href="/"><img src="/wolf.webp" alt="Tech Kadak" width="44" height="44">TECH&nbsp;<span>KADAK</span></a><nav><a href="/">Home</a><a href="/apps.html">Saare Apps</a><a href="/ai-tools.html">AI Tools</a><a href="/blog/">Blog</a><a href="/categories.html">Categories</a><a href="/rohit-saini.html">Rohit Saini</a></nav></header>
