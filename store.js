@@ -114,8 +114,7 @@ $('#statApps').textContent=apps.length;$('#statCats').textContent=cats.length-1;
 const toTop=$('#toTop');addEventListener('scroll',()=>toTop.classList.toggle('on',scrollY>700),{passive:true});
 toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $$('.dock a').forEach(a=>a.onclick=()=>{$$('.dock a').forEach(x=>x.classList.remove('on'));a.classList.add('on')});
-renderAll();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ===== MARKETPLACE ROUTER (static hash routes) ===== */
 /* catSlug upar defined hai (renderCats pehle call hota hai — TDZ se bachne ke liye) */
@@ -205,7 +204,7 @@ function searchPage(params){
 function blogCard(b){return `<article class="card blogcard"><h3><a href="#/blog/${esc(b.slug)}">${esc(b.title)}</a></h3><div class="cat">📅 ${esc(b.date)} · Rohit Saini</div><p class="tag" style="-webkit-line-clamp:3">${esc(b.body)}</p><div class="foot"><a class="install" href="#/blog/${esc(b.slug)}">Padho →</a></div></article>`}
 
 function aiToolCard(t){return `<article class="card ai-card"><a class="ai-main" href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener"><span class="app-ic emoji">${esc(t.emoji)}</span><span class="card-text"><span class="name-row"><b>${esc(t.name)}</b><em class="pill-new">FREE</em></span><span class="tag">${esc(t.tag)}</span><span class="meta-line">🤖 ${esc(t.cat)} · ${esc(host({link:t.url}))} ↗</span></span></a><details class="ai-how"><summary>Kaise use karein? 👇</summary><ol>${(t.steps||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="ai-limit">⚠️ Free limit: ${esc(t.limit)}</p><p class="ai-dhyan">🛡️ Dhyan rakho: ${esc(t.dhyan)}</p><a class="btn ai-open" href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">🌐 Official Website Kholo ↗</a></details></article>`}
-function aiToolsPage(){const tools=window.TK_AI_TOOLS||[];const cats2=[...new Set(tools.map(t=>t.cat))];
+function aiToolsPage(){if(!window.TK_AI_TOOLS){const sc=document.createElement('script');sc.src='ai-tools-data.js?v=20261227a';sc.onload=()=>route();document.head.appendChild(sc);return '<p class="note" style="text-align:center;margin:24px 0">🤖 AI Tools load ho rahe hain…</p>'}const tools=window.TK_AI_TOOLS||[];const cats2=[...new Set(tools.map(t=>t.cat))];
  return `${crumbs([['Home','#/'],['AI Tools']])}<div class="sec-head"><div><h2>🤖 Free AI Tools</h2><p>${tools.length} verified free AI websites — card dabao, seedha official website khulegi. Naye tools roz judte hain.</p></div></div>`+
  cats2.map(c=>`<section><div class="sec-head"><div><h2>${esc(c)}</h2></div></div><div class="grid">${tools.filter(t=>t.cat===c).map(aiToolCard).join('')}</div></section>`).join('')+
  `<p class="note" style="text-align:center;margin:18px 0">Sab tools ki official website par jaoge — koi fake link nahi. Free limit har tool ki apni hai, upar sach likha hai.</p>`}
@@ -291,7 +290,7 @@ function startSnow(){
  const x=c.getContext('2d');let W,H,flakes=[];
  function size(){W=c.width=innerWidth;H=c.height=innerHeight}
  size();addEventListener('resize',size);
- const N=Math.min(80,Math.floor(innerWidth/6));
+ const N=Math.min(36,Math.floor(innerWidth/12));
  for(let i=0;i<N;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,s:.35+Math.random()*1.1,d:Math.random()*6.28});
  function draw(){if(document.hidden){snowRAF=requestAnimationFrame(draw);return}
   x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';

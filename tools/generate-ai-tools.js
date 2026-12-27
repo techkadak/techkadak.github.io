@@ -29,7 +29,7 @@ const html=`<!DOCTYPE html>
 <meta property="og:type" content="website"><meta property="og:url" content="https://techkadak.co.in/ai-tools.html"><meta property="og:site_name" content="Tech Kadak by Rohit Saini"><meta property="og:image" content="https://techkadak.co.in/banner.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Free AI Tools | Tech Kadak by Rohit Saini"><meta name="twitter:description" content="Verified free AI websites — Hinglish guide ke saath, seedha official website par jao."><meta name="twitter:image" content="https://techkadak.co.in/banner.jpg"><meta name="theme-color" content="#050705">
 <link rel="icon" href="/logo.jpg" type="image/jpeg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>html{background:#050705}html[data-theme="light"]{background:#f3f7ee}html[data-theme="premium"]{background:#120826}</style><script>try{var t=JSON.parse(localStorage.getItem("tk-theme")||'"dark"');if(["dark","light","premium"].indexOf(t)<0)t="dark";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/seo.css?v=3">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2004047562046625" crossorigin="anonymous"></script>
@@ -40,7 +40,7 @@ const html=`<!DOCTYPE html>
 ${GTM_HEAD}
 </head><body>
 ${GTM_BODY}
-<header class="bar"><a class="brand" href="/"><img src="/logo.jpg" alt="Tech Kadak" width="44" height="44">TECH&nbsp;<span>KADAK</span></a><nav><a href="/">Home</a><a href="/apps.html">Saare Apps</a><a href="/ai-tools.html">AI Tools</a><a href="/blog/">Blog</a><a href="/categories.html">Categories</a><a href="/rohit-saini.html">Rohit Saini</a></nav></header>
+<header class="bar"><a class="brand" href="/"><img src="/logo.jpg" alt="Tech Kadak" width="44" height="44">TECH&nbsp;<span>KADAK</span></a><nav><a href="/">Home</a><a href="/apps.html">Saare Apps</a><a href="/compare/">Compare</a><a href="/ai-tools.html">AI Tools</a><a href="/blog/">Blog</a><a href="/categories.html">Categories</a><a href="/rohit-saini.html">Rohit Saini</a></nav></header>
 <main class="wrap">
 <p><a href="/">Home</a> › AI Tools</p>
 <h1>🤖 Free AI Tools</h1>
