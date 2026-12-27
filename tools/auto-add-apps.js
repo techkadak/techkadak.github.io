@@ -30,6 +30,8 @@ function guard() {
     [ads.includes('pub-2004047562046625'), 'ads.txt kharab hai'],
     [fs.existsSync(path.join(ROOT,'logo.jpg'))&&fs.existsSync(path.join(ROOT,'banner.jpg')), 'logo.jpg/banner.jpg gayab hai — broken image aa jayega'],
     [idx.includes('logo.jpg')&&idx.includes('banner.jpg'), 'index.html mein logo.jpg/banner.jpg reference gayab hai'],
+    [fs.readFileSync(path.join(ROOT,'store.css'),'utf8').includes('tkShine'), 'store.css se logo/banner premium animation (tkShine) gayab hai'],
+    [fs.readFileSync(path.join(ROOT,'seo.css'),'utf8').includes('tkRing'), 'seo.css se logo ring animation (tkRing) gayab hai'],
   ];
   for (const [ok, msg] of need) if (!ok) { console.error('GUARD FAIL:', msg, '— kuch nahi likha jayega.'); process.exit(2); }
 }

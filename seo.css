@@ -65,3 +65,12 @@ html[data-theme="light"] .crumbs a{color:#4d9a00}
  .dock a{padding:7px 10px;min-width:54px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Logo PRO / CRAZY premium (2026-12-27) — header logo rotating neon ring + glow ===== */
+@property --tk-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes tkRing{to{--tk-a:360deg}}
+@keyframes tkGlow{0%,100%{box-shadow:0 0 0 2px rgba(168,255,0,.25),0 0 14px rgba(168,255,0,.55),0 6px 18px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 2px rgba(0,229,255,.35),0 0 26px rgba(0,229,255,.75),0 6px 18px rgba(0,0,0,.45)}}
+.brand img{border:0;padding:2.5px;background:conic-gradient(from var(--tk-a),#a8ff00,#00e5ff,#ffffff,#7ee000,#a8ff00);animation:tkRing 4s linear infinite,tkGlow 3.2s ease-in-out infinite;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover img,.brand:focus-visible img{transform:scale(1.1) rotate(8deg)}
+.brand:active img{transform:scale(.95)}
+@media(prefers-reduced-motion:reduce){.brand img{animation:none!important;transition:none}}
