@@ -28,6 +28,7 @@ function guard() {
     [idx.includes('google-site-verification'), 'Search Console meta gayab hai'],
     [idx.includes('p:domain_verify'), 'Pinterest p:domain_verify meta gayab hai'],
     [ads.includes('pub-2004047562046625'), 'ads.txt kharab hai'],
+    [fs.existsSync(path.join(ROOT,'og-image.svg'))&&fs.existsSync(path.join(ROOT,'icon.svg')), 'og-image.svg/icon.svg gayab hai — broken image aa jayega'],
   ];
   for (const [ok, msg] of need) if (!ok) { console.error('GUARD FAIL:', msg, '— kuch nahi likha jayega.'); process.exit(2); }
 }

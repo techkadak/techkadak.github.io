@@ -25,7 +25,7 @@ const GTM_BODY=`<!-- Google Tag Manager (noscript) -->
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->`;
 function head({title,desc,url,img,type='website',ld}){
- return `<!DOCTYPE html>\n<html lang="hi">\n<head>\n<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">\n<meta name="robots" content="index,follow,max-image-preview:large">\n<meta name="author" content="Rohit Saini">\n<link rel="canonical" href="${url}">\n<meta property="og:title" content="${esc(title)}">\n<meta property="og:description" content="${esc(desc)}">\n<meta property="og:type" content="${type}"><meta property="og:url" content="${url}">\n<meta property="og:site_name" content="Tech Kadak by Rohit Saini">\n<meta property="og:image" content="${esc(img||BASE+'/wolf.webp')}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${esc(title)}">\n<meta name="twitter:description" content="${esc(desc)}">\n<meta name="twitter:image" content="${esc(img||BASE+'/wolf.webp')}">\n<meta name="theme-color" content="#050705">\n<link rel="icon" href="/icon.svg" type="image/svg+xml">\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">\n<style>html{background:#050705}html[data-theme="light"]{background:#f3f7ee}html[data-theme="premium"]{background:#120826}</style><script>try{var t=JSON.parse(localStorage.getItem("tk-theme")||'"dark"');if(["dark","light","premium"].indexOf(t)<0)t="dark";document.documentElement.dataset.theme=t}catch(e){}</script>\n<link rel="stylesheet" href="/seo.css?v=2">\n${ADS}\n${GTM_HEAD}\n${ld?`<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`:''}</head>\n<body>\n${GTM_BODY}\n<header class="bar"><a class="brand" href="/"><img src="/wolf.webp" alt="Tech Kadak" width="44" height="44">TECH&nbsp;<span>KADAK</span></a><nav><a href="/">Home</a><a href="/apps.html">Saare Apps</a><a href="/ai-tools.html">AI Tools</a><a href="/blog/">Blog</a><a href="/categories.html">Categories</a><a href="/rohit-saini.html">Rohit Saini</a></nav></header>\n<main class="wrap">\n`;
+ return `<!DOCTYPE html>\n<html lang="hi">\n<head>\n<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">\n<meta name="robots" content="index,follow,max-image-preview:large">\n<meta name="author" content="Rohit Saini">\n<link rel="canonical" href="${url}">\n<meta property="og:title" content="${esc(title)}">\n<meta property="og:description" content="${esc(desc)}">\n<meta property="og:type" content="${type}"><meta property="og:url" content="${url}">\n<meta property="og:site_name" content="Tech Kadak by Rohit Saini">\n<meta property="og:image" content="${esc(img||BASE+'/og-image.svg')}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${esc(title)}">\n<meta name="twitter:description" content="${esc(desc)}">\n<meta name="twitter:image" content="${esc(img||BASE+'/og-image.svg')}">\n<meta name="theme-color" content="#050705">\n<link rel="icon" href="/icon.svg" type="image/svg+xml">\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">\n<style>html{background:#050705}html[data-theme="light"]{background:#f3f7ee}html[data-theme="premium"]{background:#120826}</style><script>try{var t=JSON.parse(localStorage.getItem("tk-theme")||'"dark"');if(["dark","light","premium"].indexOf(t)<0)t="dark";document.documentElement.dataset.theme=t}catch(e){}</script>\n<link rel="stylesheet" href="/seo.css?v=2">\n${ADS}\n${GTM_HEAD}\n${ld?`<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`:''}</head>\n<body>\n${GTM_BODY}\n<header class="bar"><a class="brand" href="/"><img src="/icon.svg" alt="Tech Kadak" width="44" height="44">TECH&nbsp;<span>KADAK</span></a><nav><a href="/">Home</a><a href="/apps.html">Saare Apps</a><a href="/ai-tools.html">AI Tools</a><a href="/blog/">Blog</a><a href="/categories.html">Categories</a><a href="/rohit-saini.html">Rohit Saini</a></nav></header>\n<main class="wrap">\n`;
 }
 const foot=`</main>\n<footer class="wrap foot"><p>© Tech Kadak · <a href="/rohit-saini.html">Rohit Saini, Founder</a> · Roz free aur open-source Android apps, official download links aur Hinglish guides.</p><p><a href="/apps.html">Saare Free Apps</a> · <a href="/blog/">Blog &amp; Guides</a> · <a href="/categories.html">Categories</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a> · <a href="https://www.instagram.com/techkadak/" rel="noopener">Instagram @techkadak</a> · <a href="https://t.me/techkadak" rel="noopener">Telegram</a> · <a href="https://www.youtube.com/@techkadak" rel="noopener">YouTube</a></p></footer>\n<nav class="dock" aria-label="Main"><a href="/"><i>🏠</i>Home</a><a href="/apps.html" class="on"><i>📱</i>Apps</a><a href="/ai-tools.html"><i>🤖</i>AI Tools</a><a href="/categories.html"><i>🗂️</i>Categories</a><a href="/rohit-saini.html"><i>👑</i>Profile</a></nav>\n</body></html>\n`;
 const card=a=>`<a class="card" href="/apps/${a.slug}.html">${a.icon?`<img src="${esc(a.icon)}" alt="${esc(a.name)} icon" width="48" height="48" loading="lazy">`:`<span class="emo">${esc(a.emoji||'📱')}</span>`}<span><b>${esc(a.name)}</b><small>${esc(a.tag||a.cat)} · ✓ FREE</small></span></a>`;
@@ -36,11 +36,11 @@ const bcLd=items=>({"@type":"BreadcrumbList","itemListElement":items.map((c,i)=>
 for(const a of apps){
  const url=`${BASE}/apps/${a.slug}.html`;
  const title=trunc(`${a.name} Download Free — ${a.tag||a.cat} | Tech Kadak`,70);
- const desc=trunc(`${a.name}: ${a.desc} Official download link aur Hinglish guide Tech Kadak par, bilkul free.`,160);
+ const desc=trunc(`${a.name}: ${a.desc} Official download link aur Hinglish guide Tech Kadak par, bilkul free.`,155);
  const similar=apps.filter(x=>x.cat===a.cat&&x.slug!==a.slug).slice(0,6);
  const fresh=byDate.filter(x=>x.slug!==a.slug).slice(0,6);
  const ld={"@context":"https://schema.org","@graph":[
-  {"@type":"SoftwareApplication","name":a.name,"description":a.desc,"applicationCategory":a.cat,"operatingSystem":"Android","url":url,
+  {"@type":["SoftwareApplication","Product"],"name":a.name,"description":a.desc,"applicationCategory":a.cat,"operatingSystem":"Android","url":url,
    ...(a.icon?{"image":a.icon}:{}),...(a.link?{"downloadUrl":a.link}:{}),
    "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
    "author":{"@type":"Person","name":"Rohit Saini","url":BASE+"/rohit-saini.html"},
@@ -69,7 +69,7 @@ for(const a of apps){
 for(const c of cats){
  const list=apps.filter(a=>a.cat===c),url=`${BASE}/categories/${catSlug(c)}.html`;
  const title=trunc(`Free ${c} Android Apps (${list.length}) — Download | Tech Kadak`,70);
- const desc=trunc(`${list.length} free ${c} Android apps official download links aur Hinglish guides ke saath: ${list.slice(0,5).map(a=>a.name).join(', ')} aur bhi.`,160);
+ let desc=`${list.length} free ${c} Android apps official download links aur Hinglish guides ke saath: ${list.slice(0,5).map(a=>a.name).join(', ')} aur bhi.`; if(desc.length<125)desc+=' Roz naye free apps Tech Kadak par, bina mod ya cracked app ke.'; desc=trunc(desc,155);
  const ld={"@context":"https://schema.org","@graph":[
   {"@type":"CollectionPage","name":title,"description":desc,"url":url,
    "mainEntity":{"@type":"ItemList","numberOfItems":list.length,"itemListElement":list.map((a,i)=>({"@type":"ListItem","position":i+1,"name":a.name,"url":`${BASE}/apps/${a.slug}.html`}))}},
@@ -86,7 +86,7 @@ for(const c of cats){
 {
  const url=BASE+'/apps.html';
  const title=`Saare ${apps.length} Free Android Apps — Official Download Links | Tech Kadak`;
- const desc=trunc(`${apps.length} free aur open-source Android apps ek jagah — official download links, Hinglish guides, ${cats.length} categories. Roz naye apps Tech Kadak par.`,160);
+ const desc=trunc(`${apps.length} free aur open-source Android apps ek jagah — official download links, Hinglish guides, ${cats.length} categories. Roz naye apps Tech Kadak par.`,155);
  const ld={"@context":"https://schema.org","@graph":[
   {"@type":"CollectionPage","name":title,"description":desc,"url":url,
    "mainEntity":{"@type":"ItemList","numberOfItems":apps.length,"itemListElement":byDate.map((a,i)=>({"@type":"ListItem","position":i+1,"name":a.name,"url":`${BASE}/apps/${a.slug}.html`}))}},
@@ -101,7 +101,7 @@ for(const c of cats){
 {
  const url=BASE+'/categories.html';
  const title=`${cats.length} App Categories — Free Android Apps | Tech Kadak`;
- const desc=trunc(`Tools, AI, Music, Video, Gaming aur ${cats.length} categories mein ${apps.length} free Android apps official download links ke saath.`,160);
+ const desc=trunc(`Tools, AI, Music, Video, Gaming aur ${cats.length} categories mein ${apps.length} free Android apps official download links ke saath.`,155);
  let h=head({title,desc,url,ld:{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":url},bcLd([['Home','/'],['Categories']])]}});
  h+=crumbs([['Home','/'],['Categories']]);
  h+=`<h1>App Categories</h1><p>${cats.length} categories, ${apps.length} free apps. Apni pasand chuno:</p><div class="grid">${cats.map(c=>`<a class="card" href="/categories/${catSlug(c)}.html"><span class="emo">🗂️</span><span><b>${esc(c)}</b><small>${apps.filter(a=>a.cat===c).length} free apps</small></span></a>`).join('')}</div>`;
@@ -116,7 +116,7 @@ const urls=[
  [`${BASE}/rohit-saini.html`,today,'0.8'],[`${BASE}/privacy.html`,today,'0.3'],
  [`${BASE}/terms.html`,today,'0.3'],[`${BASE}/contact.html`,today,'0.4'],
  [`${BASE}/blog/`,today,'0.8'],
- ...(fs.existsSync(path.join(ROOT,'blog'))?fs.readdirSync(path.join(ROOT,'blog')).filter(f=>f.endsWith('.html')&&f!=='index.html').sort().map(f=>[`${BASE}/blog/${f}`,today,'0.7']):[]),
+ ...(fs.existsSync(path.join(ROOT,'blog'))?fs.readdirSync(path.join(ROOT,'blog')).filter(f=>f.endsWith('.html')&&f!=='index.html'&&!fs.readFileSync(path.join(ROOT,'blog',f),'utf8').includes('noindex')).sort().map(f=>[`${BASE}/blog/${f}`,today,'0.7']):[]),
  ...cats.map(c=>[`${BASE}/categories/${catSlug(c)}.html`,today,'0.7']),
  ...apps.map(a=>[`${BASE}/apps/${a.slug}.html`,a.date||today,'0.8'])];
 fs.writeFileSync(path.join(ROOT,'sitemap.xml'),
