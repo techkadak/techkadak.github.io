@@ -280,3 +280,8 @@ html:not([data-theme="winter"]) #snowCanvas{display:none}
  .icon-btn{width:36px;height:36px}
  .avatar{width:36px;height:36px}
 }
+
+/* Rohit ka naya logo + banner (2026-12-27) */
+.site-banner{margin:14px 0 6px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 34px rgba(0,0,0,.38);background:#050705}
+.site-banner img{width:100%;height:auto;display:block;aspect-ratio:1983/793;object-fit:contain}
+.wolf img{object-fit:contain;background:#050705}
