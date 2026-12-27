@@ -248,7 +248,7 @@ function route(){
    if(v){searchHist=[v,...searchHist.filter(x=>x!==v)].slice(0,10);lsSet('tk-search-hist',searchHist)}
    location.hash='#/search?q='+encodeURIComponent(v)+'&cat='+encodeURIComponent($('#scat').value)+'&sort='+$('#ssort').value};return}
  if(r==='profile'){const favList=apps.filter(a=>favs.has(a.slug));
-   return page(`${crumbs([['Home','#/'],['Profile']])}<section class="detail"><div class="d-head"><img class="app-ic" src="logo.jpg" alt="Rauba Bhai"><div><h1>Rohit Saini</h1><div class="cat">👑 Founder, Tech Kadak · @techkadak</div></div></div>
+   return page(`${crumbs([['Home','#/'],['Profile']])}<section class="detail"><div class="d-head"><img class="app-ic" src="logo-small.jpg" alt="Rauba Bhai"><div><h1>Rohit Saini</h1><div class="cat">👑 Founder, Tech Kadak · @techkadak</div></div></div>
    <div class="d-stats"><div><b>${favList.length}</b><small>Wishlist</small></div><div><b>${dlHist.length}</b><small>Downloads (device)</small></div><div><b>${recent.length}</b><small>Recently Viewed</small></div><div><b>${apps.length}</b><small>Free Apps</small></div></div>
    <div class="d-actions"><a class="btn" href="#/wishlist">❤️ Meri Wishlist</a><a class="btn ghost" href="rohit-saini.html">👑 Founder Profile</a><a class="btn ghost" href="#/about">ℹ️ About</a><a class="btn ghost" href="#/contact">💬 Contact</a></div></section>
    ${favList.length?`<section><div class="sec-head"><div><h2>❤️ Wishlist</h2></div></div><div class="grid">${favList.map(card).join('')}</div></section>`:''}`,'Profile | Tech Kadak')}

@@ -40,7 +40,7 @@ const html=`<!DOCTYPE html>
 ${GTM_HEAD}
 </head><body>
 ${GTM_BODY}
-<header class="bar"><a class="brand" href="/"><img src="/logo.jpg" alt="Tech Kadak" width="44" height="44">TECH&nbsp;<span>KADAK</span></a><nav><a href="/">Home</a><a href="/apps.html">Saare Apps</a><a href="/compare/">Compare</a><a href="/ai-tools.html">AI Tools</a><a href="/blog/">Blog</a><a href="/categories.html">Categories</a><a href="/rohit-saini.html">Rohit Saini</a></nav></header>
+<header class="bar"><a class="brand" href="/"><img src="/logo-small.jpg" alt="Tech Kadak" width="44" height="44">TECH&nbsp;<span>KADAK</span></a><nav><a href="/">Home</a><a href="/apps.html">Saare Apps</a><a href="/compare/">Compare</a><a href="/ai-tools.html">AI Tools</a><a href="/blog/">Blog</a><a href="/categories.html">Categories</a><a href="/rohit-saini.html">Rohit Saini</a></nav></header>
 <main class="wrap">
 <p><a href="/">Home</a> › AI Tools</p>
 <h1>🤖 Free AI Tools</h1>
