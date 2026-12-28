@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>App Add Karo — Tech Kadak Admin</title>
+<link rel="icon" href="/logo.jpg" type="image/jpeg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050807;color:#f2fff0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:22px 14px 60px;
+background-image:radial-gradient(600px 300px at 20% -5%,rgba(163,255,18,.16),transparent 60%),radial-gradient(600px 300px at 90% 0%,rgba(0,255,200,.10),transparent 60%)}
+.wrap{max-width:760px;margin:0 auto}
+.logo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #a3ff12;box-shadow:0 0 28px rgba(163,255,18,.45);display:block;margin:6px auto 14px}
+h1{text-align:center;font-size:30px;font-weight:900}
+h1 span{color:#a3ff12}
+.sub{text-align:center;color:#a9c4a4;margin:8px 0 22px;font-weight:600;line-height:1.55}
+.card{background:rgba(16,26,18,.72);border:1.5px solid rgba(163,255,18,.28);border-radius:26px;padding:24px 20px;margin-bottom:18px;backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.card h2{font-size:19px;margin-bottom:12px}
+label{display:block;font-weight:800;margin:0 0 8px;font-size:14.5px}
+textarea,input{width:100%;background:rgba(5,12,6,.85);border:1.5px solid rgba(163,255,18,.35);border-radius:16px;color:#f2fff0;padding:15px 16px;font-size:16px;outline:none;font-family:inherit}
+textarea{min-height:170px;resize:vertical;line-height:1.6}
+textarea:focus,input:focus{border-color:#a3ff12;box-shadow:0 0 0 3px rgba(163,255,18,.22)}
+.btn{width:100%;margin-top:16px;background:linear-gradient(135deg,#a3ff12,#5ee00a);color:#0a1400;border:0;border-radius:18px;padding:17px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(163,255,18,.35)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn2{width:100%;margin-top:10px;background:transparent;color:#a3ff12;border:1.5px solid rgba(163,255,18,.5);border-radius:16px;padding:13px;font-size:15px;font-weight:800;cursor:pointer}
+.msg{margin-top:14px;font-weight:800;line-height:1.6;min-height:24px;white-space:pre-line}
+.ok{color:#a3ff12}.err{color:#ff6b8a}.warn{color:#ffd84d}
+ol{margin:8px 0 0 20px;color:#c9dfc4;display:grid;gap:9px;line-height:1.6;font-weight:550}
+code{background:rgba(163,255,18,.12);border:1px solid rgba(163,255,18,.35);border-radius:8px;padding:2px 8px;font-size:13.5px;word-break:break-all;color:#d8ffb0}
+.note{background:rgba(163,255,18,.07);border:1.5px solid rgba(163,255,18,.3);border-radius:16px;padding:15px 17px;color:#c9dfc4;line-height:1.65;font-weight:550}
+.note b{color:#a3ff12}
+.small{font-size:13.5px;color:#8fae89;margin-top:10px;line-height:1.6}
+a{color:#a3ff12;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+<img class="logo" src="/logo.jpg" alt="Tech Kadak">
+<h1>App <span>Add</span> Karo</h1>
+<p class="sub">Bas app ka link paste karo, button dabao —<br>roz subah <b>8 baje</b> woh app website aur KadakStore app mein<br>poori detail ke saath khud aa jayega. 🌸</p>
+
+<div class="card">
+<h2>1️⃣ App ke links paste karo</h2>
+<label for="links">Ek line mein ek link (GitHub / F-Droid / Play Store)</label>
+<textarea id="links" placeholder="https://github.com/owner/repo&#10;https://f-droid.org/packages/com.example.app&#10;https://play.google.com/store/apps/details?id=com.example.app"></textarea>
+<button class="btn" id="addBtn">🚀 Website + App Mein Bhejo</button>
+<div class="msg" id="msg"></div>
+</div>
+
+<div class="card">
+<h2>2️⃣ Apni chaabi (GitHub token)</h2>
+<label for="token">Token yahan daalo — ye sirf tumhare phone/browser mein rehta hai, kahin bheja nahi jata</label>
+<input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+<button class="btn2" id="forgetBtn">Chaabi bhool jao (is phone se hata do)</button>
+<p class="small" id="tokenState"></p>
+</div>
+
+<div class="card">
+<h2>🔑 Chaabi (token) kaise banayein — sirf ek baar</h2>
+<ol>
+<li>Phone ya computer par <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">github.com/settings/tokens</a> kholo aur apne GitHub account (<b>techkadak</b>) se login karo.</li>
+<li><b>Generate new token</b> dabao.</li>
+<li>Token name mein likho: <code>techkadak-admin-add</code></li>
+<li>Expiration mein <b>1 year</b> (sabse lamba) chun lo.</li>
+<li><b>Repository access</b> mein <b>Only select repositories</b> chun kar sirf <code>techkadak.github.io</code> select karo.</li>
+<li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> ko <b>Read and write</b> kar do. Bas yahi ek permission chahiye, aur kuch mat badlo.</li>
+<li>Neeche <b>Generate token</b> dabao, token copy karo aur upar wale box mein paste kar do. <b>Token kisi ko mat bhejo, chat mein bhi nahi.</b></li>
+</ol>
+<p class="small">Ek baar token daal diya toh is phone mein yaad rahega. Agli baar sirf link paste karke button dabana hai.</p>
+</div>
+
+<div class="card note">
+<b>Sach wali baat:</b> Link dabate hi app turant nahi aayega. Roz subah <b>8 baje</b> wala system queue check karke naam, real icon, category, Hinglish detail aur limit bana kar website + KadakStore app mein add kar deta hai. Galat ya duplicate link hoga toh woh skip ho jayega, jhootha app nahi banega.
+</div>
+</div>
+
+<script>
+var REPO="techkadak/techkadak.github.io", FILE="apps-links.txt", BRANCH="main";
+var $=function(id){return document.getElementById(id)};
+var saved=localStorage.getItem("tk_admin_token")||"";
+if(saved){$("token").value=saved;$("tokenState").textContent="✅ Chaabi is phone mein saved hai. Agli baar daalne ki zaroorat nahi.";}
+$("token").addEventListener("change",function(){
+  var t=$("token").value.trim();
+  if(t){localStorage.setItem("tk_admin_token",t);$("tokenState").textContent="✅ Chaabi is phone mein save ho gayi.";}
+});
+$("forgetBtn").onclick=function(){
+  localStorage.removeItem("tk_admin_token");$("token").value="";
+  $("tokenState").textContent="Chaabi is phone se hata di gayi.";
+};
+function show(text,cls){var m=$("msg");m.textContent=text;m.className="msg "+(cls||"");}
+function norm(u){return u.trim().replace(/\/+$/,"").toLowerCase();}
+$("addBtn").onclick=async function(){
+  var token=$("token").value.trim();
+  if(!token){show("⚠️ Pehle neeche wale box mein apni chaabi (GitHub token) daalo.\nChaabi banane ke steps neeche diye hain.","warn");return;}
+  localStorage.setItem("tk_admin_token",token);
+  var lines=$("links").value.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+  var links=lines.filter(function(s){return /^https?:\/\/\S+$/.test(s);});
+  var bad=lines.length-links.length;
+  if(!links.length){show("⚠️ Box mein koi sahi link nahi mila. Ek line mein ek poora link paste karo.","warn");return;}
+  var btn=$("addBtn");btn.disabled=true;btn.textContent="Bhej raha hai…";
+  try{
+    var api="https://api.github.com/repos/"+REPO+"/contents/"+FILE+"?ref="+BRANCH;
+    var r=await fetch(api,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
+    if(r.status===401||r.status===403){show("❌ Chaabi galat hai ya permission kam hai.\nToken banate waqt Contents = Read and write kiya tha? Nayi chaabi bana kar phir try karo.","err");return;}
+    if(!r.ok){show("❌ GitHub se queue file nahi mili (error "+r.status+"). Thodi der baad phir try karo.","err");return;}
+    var data=await r.json();
+    var current=decodeURIComponent(escape(atob(data.content.replace(/\n/g,""))));
+    var existing={};
+    current.split(/\r?\n/).forEach(function(s){s=s.trim();if(s&&s[0]!=="#")existing[norm(s)]=1;});
+    var fresh=[],dup=[];
+    links.forEach(function(u){if(existing[norm(u)])dup.push(u);else{fresh.push(u);existing[norm(u)]=1;}});
+    if(!fresh.length){
+      show("ℹ️ Ye link pehle se queue mein hai, dobara nahi joda:\n"+dup.join("\n"),"warn");return;
+    }
+    var updated=current.replace(/\s*$/,"")+"\n"+fresh.join("\n")+"\n";
+    var put=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+FILE,{
+      method:"PUT",
+      headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},
+      body:JSON.stringify({message:"Admin page se "+fresh.length+" app link queue mein add",content:btoa(unescape(encodeURIComponent(updated))),sha:data.sha,branch:BRANCH})
+    });
+    if(!put.ok){show("❌ Link add nahi hua (error "+put.status+"). Chaabi ki permission check karo: Contents = Read and write.","err");return;}
+    var text="✅ Ho gaya! "+fresh.length+" link queue mein add ho gaya.\nRoz subah 8 baje website + KadakStore app mein poori detail ke saath aa jayega. 🌸";
+    if(dup.length)text+="\n\nℹ️ Ye pehle se queue mein tha, dobara nahi joda:\n"+dup.join("\n");
+    if(bad)text+="\n\n⚠️ "+bad+" line link nahi thi, woh chhod di.";
+    show(text,"ok");$("links").value="";
+  }catch(e){
+    show("❌ Internet/GitHub se connect nahi hua. Net check karke phir try karo.","err");
+  }finally{
+    btn.disabled=false;btn.textContent="🚀 Website + App Mein Bhejo";
+  }
+};
+</script>
+</body>
+</html>

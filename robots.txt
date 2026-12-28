@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /admin-add/
 Sitemap: https://techkadak.co.in/sitemap.xml
