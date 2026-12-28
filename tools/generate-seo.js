@@ -125,3 +125,6 @@ fs.writeFileSync(path.join(ROOT,'sitemap.xml'),
  urls.map(u=>`<url><loc>${u[0]}</loc><lastmod>${u[1]}</lastmod><priority>${u[2]}</priority></url>`).join('\n')+
  `\n</urlset>\n`);
 console.log(`apps=${apps.length} cats=${cats.length} sitemap=${urls.length} latest=${(latest.apps||[]).length}`);
+
+/* ---- catalog.json bhi saath regenerate karo (KadakStore app ka data) ---- */
+require('child_process').execFileSync(process.execPath,[path.join(__dirname,'generate-catalog.js')],{stdio:'inherit'});
