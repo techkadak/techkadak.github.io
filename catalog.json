@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T04:35:52.863Z",
+  "generatedAt": "2026-12-28T08:37:40.580Z",
   "source": "https://techkadak.co.in/data.js",
-  "totalApps": 349,
+  "totalApps": 352,
   "latestPost": {
     "title": "5 OPEN-SOURCE ANDROID APPS — PHONE MEIN WINDOWS + iPHONE!",
     "type": "reel",
@@ -20,25 +20,88 @@
   "trendingTop3": [
     {
       "rank": 1,
-      "slug": "openlauncher",
-      "name": "OpenLauncher",
-      "date": "2026-12-26"
+      "slug": "gkd",
+      "name": "GKD",
+      "date": "2026-12-20"
     },
     {
       "rank": 2,
-      "slug": "wrappli",
-      "name": "Wrappli",
-      "date": "2026-12-26"
+      "slug": "somn",
+      "name": "Somn",
+      "date": "2026-12-28"
     },
     {
       "rank": 3,
-      "slug": "bbm-tube",
-      "name": "BBM-Tube",
-      "date": "2026-12-27"
+      "slug": "feathertranskript",
+      "name": "FeatherTranskript",
+      "date": "2026-12-28"
     }
   ],
   "trendingDate": "2026-12-28",
   "apps": [
+    {
+      "slug": "defthand",
+      "name": "DeftHand",
+      "category": "AI",
+      "tag": "Bolkar ya likhkar phone khud chalao — AI phone agent",
+      "description": "DeftHand ek AI phone agent hai — bolkar ya likhkar batao kya karna hai, aur app khud phone chalata hai: app kholna, tap karna, type karna, kaam poora karna. Jo kaam roz repeat hota hai uska macro save kar lo, phir ek tap mein wahi kaam dobara ho jayega. Offline model ka option bhi hai, matlab bina internet ke bhi chal sakta hai.",
+      "link": "https://github.com/Joker-x-dev/DeftHand/releases",
+      "iconUrl": "https://techkadak.co.in/icons/defthand.svg",
+      "limit": "Ye abhi beta hai, isliye kabhi galat tap ya aadha kaam ho sakta hai — pehle chhote kaam par try karo. Accessibility permission chahiye, jo bahut taakatwar hoti hai. Banking, payment aur OTP wale kaam par ise bilkul mat chalao — paiso wala kaam hamesha khud haath se karo.",
+      "emoji": "🦝",
+      "dateAdded": "2026-12-28",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se DeftHand ka official GitHub Releases page kholo — kahin aur se mat lo.",
+        "Releases se latest APK lo, install karke accessibility permission do, phir chhota sa kaam bolkar/likhkar try karo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "Joker-x-dev/DeftHand"
+    },
+    {
+      "slug": "gitapps",
+      "name": "GitApps",
+      "category": "Store",
+      "tag": "GitHub ko apna app store banao — APK install + update check",
+      "description": "GitApps GitHub ko tumhara app store bana deta hai. Kisi open-source app ka GitHub repo add karo, app uske Releases se seedha APK install kar deta hai aur naya version aane par update bhi check kar leta hai. Play Store par jo apps nahi milte, unhe ek jagah se sambhalne ka sabse aasan tareeka hai.",
+      "link": "https://github.com/lhjyxy/GitApps/releases",
+      "iconUrl": "https://techkadak.co.in/icons/gitapps.svg",
+      "limit": "Ye Play Store nahi hai — GitHub par koi bhi app daal sakta hai, isliye install se pehle sahi developer aur official repo khud check karo. Anjaan repo ka APK kabhi mat lagao. Har app ka update tabhi milega jab developer Releases mein naya APK daalega.",
+      "emoji": "🐙",
+      "dateAdded": "2026-12-28",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se GitApps ka official GitHub Releases page kholo — kahin aur se mat lo.",
+        "Releases se latest APK lo, phir apne pasandeeda open-source app ka official GitHub repo add karke wahi se install karo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "lhjyxy/GitApps"
+    },
+    {
+      "slug": "dolphy-enhanced",
+      "name": "Dolphy Enhanced",
+      "category": "Tools",
+      "tag": "NFC, Bluetooth aur IR multi-tool — Flipper jaisa, phone mein",
+      "description": "Dolphy Enhanced phone ko NFC, Bluetooth aur IR (infrared) ka multi-tool bana deta hai, bilkul Flipper jaisa maza. NFC card/tag padho, Bluetooth device scan karo, IR se TV/AC jaise remote wale device control karo — sab ek hi app mein. Zyadaatar kaam ke liye root bhi nahi chahiye.",
+      "link": "https://github.com/cameleonnbss/dolphy-enhanced/releases",
+      "iconUrl": "https://techkadak.co.in/icons/dolphy-enhanced.svg",
+      "limit": "Sirf apne device aur apne card par use karo — dusre ke card, lock ya device par try karna galat bhi hai aur kanooni dikkat bhi de sakta hai. NFC aur IR ke liye phone mein woh hardware hona chahiye; har phone mein IR blaster nahi hota, to kuch feature tumhare phone par nahi chalenge.",
+      "emoji": "🐬",
+      "dateAdded": "2026-12-28",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Dolphy Enhanced ka official GitHub Releases page kholo — kahin aur se mat lo.",
+        "Releases se latest APK lo, phir NFC/Bluetooth/IR mein se jo feature chahiye use apne device par try karo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "cameleonnbss/dolphy-enhanced"
+    },
     {
       "slug": "feathertranskript",
       "name": "FeatherTranskript",
