@@ -37,3 +37,26 @@ export karta hai (copy/download karke Meeku ko bhejo, live ho jayega). Terms pag
 accessibility (skip link, focus, touch targets) aur mobile safe-area hardening bhi hai.
 Static limits wahi hain: asli backend/database/server login, email sending aur traffic ke liye
 Google Analytics/AdSense jodna padega.
+
+## catalog.json + Featured (sponsored) app
+- `catalog.json` — KadakStore app ka data, `data.js` se `node tools/generate-catalog.js`
+  banaata hai (daily auto-update khud regenerate + commit karta hai). Ismein saare apps,
+  date-seeded roz badalta Trending Top 3 aur `featured` field hota hai.
+- Featured/sponsored app lagana ho to website root mein `featured.json` banao —
+  generator use padhkar catalog ke `featured` mein daal dega, app ke top par dikhega.
+  File na ho ya `untilDate` guzar jaye to `featured: null` rehta hai.
+  Sample:
+  ```json
+  {
+    "name": "Example App",
+    "slug": "example-app",
+    "iconUrl": "https://example.com/icon.png",
+    "link": "https://github.com/example/app/releases/latest",
+    "tagline": "Ek line mein app kya karta hai",
+    "untilDate": "2027-01-31"
+  }
+  ```
+  Featured hatana ho to `featured.json` delete karke generator dobara chalao.
+- Icon rule: har app ka real official icon lazmi hai. Naya app bina real icon ke
+  auto-add nahi hota; `node tools/generate-catalog.js --check-icons` missing/dead
+  icon ki list report karta hai.

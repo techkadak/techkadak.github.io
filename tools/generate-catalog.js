@@ -13,7 +13,23 @@
      node tools/generate-catalog.js --date 2026-12-29   # kisi date ka top3 verify karo
      node tools/generate-catalog.js --out /tmp/catalog.json
    Daily auto-update: .github/workflows/auto-add-apps.yml roz auto-add ke
-   baad ise chalata hai aur catalog.json commit karta hai. */
+   baad ise chalata hai aur catalog.json commit karta hai.
+
+   FEATURED / SPONSORED APP (Rohit ke kehne par hi):
+   Website root mein featured.json rakho, generator use padhkar catalog.json
+   ke "featured" field mein daal deta hai — app ke top par sponsored app
+   dikhega. featured.json na ho / khaali ho / untilDate guzar gaya ho to
+   featured: null rehta hai. Sample featured.json:
+     {
+       "name": "Example App",
+       "slug": "example-app",
+       "iconUrl": "https://example.com/icon.png",
+       "link": "https://github.com/example/app/releases/latest",
+       "tagline": "Ek line mein app kya karta hai",
+       "untilDate": "2027-01-31"
+     }
+   Featured hatana ho to featured.json delete kar do ya untilDate guzarne do,
+   phir ye generator dobara chalao (daily auto-update khud bhi kar dega). */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 
@@ -128,11 +144,40 @@ const trendingTop3 = picked.map((a, i) => ({
   date: a.dateAdded,
 }));
 
+/* ---- featured / sponsored app: featured.json ho to padho, warna null ---- */
+function readFeatured() {
+  const featuredPath = path.join(ROOT, 'featured.json');
+  if (!fs.existsSync(featuredPath)) return null;
+  let raw;
+  try { raw = JSON.parse(fs.readFileSync(featuredPath, 'utf8')); }
+  catch (e) { console.warn('WARNING featured.json parse nahi hua, featured null rahega:', e.message); return null; }
+  if (!raw || typeof raw !== 'object') return null;
+  const featured = {
+    name: String(raw.name || ''),
+    slug: String(raw.slug || ''),
+    iconUrl: String(raw.iconUrl || ''),
+    link: String(raw.link || ''),
+    tagline: String(raw.tagline || ''),
+    untilDate: String(raw.untilDate || ''),
+  };
+  if (!featured.name || !featured.slug || !featured.link) {
+    console.warn('WARNING featured.json mein name/slug/link lazmi hai, featured null rahega.');
+    return null;
+  }
+  if (featured.untilDate && featured.untilDate < trendingDate) {
+    console.log(`featured "${featured.name}" ka untilDate ${featured.untilDate} guzar gaya — featured null.`);
+    return null;
+  }
+  return featured;
+}
+const featured = readFeatured();
+
 const catalog = {
   generatedAt: new Date().toISOString(),
   source: 'https://techkadak.co.in/data.js',
   totalApps: catalogApps.length,
   latestPost,
+  featured,
   trendingTop3,
   trendingDate,
   apps: catalogApps,
