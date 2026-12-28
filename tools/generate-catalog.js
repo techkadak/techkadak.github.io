@@ -160,16 +160,19 @@ function readFeaturedFile() {
   try { raw = JSON.parse(fs.readFileSync(featuredPath, 'utf8')); }
   catch (e) { console.warn('WARNING featured.json parse nahi hua, featured/headline null rahenge:', e.message); return { featured: null, headline: null }; }
   if (!raw || typeof raw !== 'object') return { featured: null, headline: null };
+  // KadakStore app ke Owner Promo screen ka export nested hota hai:
+  // { "featured": {...}, "headline": {...} } — woh bhi chalega, flat bhi.
+  const src = (raw.featured && typeof raw.featured === 'object') ? raw.featured : raw;
 
   let featured = null;
-  if (raw.name || raw.slug || raw.link) {
+  if (src.name || src.slug || src.link) {
     featured = {
-      name: String(raw.name || ''),
-      slug: String(raw.slug || ''),
-      iconUrl: String(raw.iconUrl || ''),
-      link: String(raw.link || ''),
-      tagline: String(raw.tagline || ''),
-      untilDate: String(raw.untilDate || ''),
+      name: String(src.name || ''),
+      slug: String(src.slug || ''),
+      iconUrl: String(src.iconUrl || ''),
+      link: String(src.link || ''),
+      tagline: String(src.tagline || ''),
+      untilDate: String(src.untilDate || ''),
     };
     if (!featured.name || !featured.slug || !featured.link) {
       console.warn('WARNING featured.json mein name/slug/link lazmi hai, featured null rahega.');
