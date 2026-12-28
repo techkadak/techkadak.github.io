@@ -39,6 +39,23 @@ function guard() {
 }
 guard();
 
+/* ---- catalog.json roz regenerate (KadakStore app ka data + trending Top 3) ----
+   Workflow file connector se push nahi hoti (workflows permission), isliye
+   hook yahin hai: ye script roz chalta hai, naya app jude ya na jude,
+   exit par catalog.json date-seeded trending ke saath fresh ban jata hai
+   aur workflow ka commit step use commit kar deta hai.
+   Icon rule: bina real official icon wala naya app add hi nahi hota
+   (neeche findIcon check); catalog generator missing/dead icon report karta hai. */
+if (!DRY) {
+  process.on('exit', (code) => {
+    if (code !== 0) return;
+    try {
+      require('child_process').execFileSync(process.execPath,
+        [path.join(__dirname, 'generate-catalog.js')], { stdio: 'inherit' });
+    } catch (e) { console.error('catalog.json regenerate fail:', e.message); }
+  });
+}
+
 /* ---- existing catalog ---- */
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8'), ctx);

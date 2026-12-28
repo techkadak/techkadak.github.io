@@ -142,3 +142,39 @@ fs.writeFileSync(outPath, JSON.stringify(catalog, null, 2) + '\n');
 console.log(`catalog.json: ${catalogApps.length} apps, trending pool ${trendingPool.length}, date ${trendingDate}`);
 console.log('trendingTop3:', trendingTop3.map(t => `${t.rank}. ${t.name} (${t.slug})`).join(' | '));
 console.log('likha:', outPath);
+
+/* ---- icon report: har app ka real official icon lazmi hai ----
+   Bina icon wala app app mein sirf letter dikhata hai. Naye apps auto-add
+   mein bina real icon ke add hi nahi hote (tools/auto-add-apps.js findIcon
+   check); yahan missing/dead ki list har generate par report hoti hai taaki
+   purane apps bhi pakde jayein. Dead check ke liye: --check-icons */
+const noIcon = catalogApps.filter(a => !a.iconUrl);
+if (noIcon.length) {
+  console.warn(`WARNING icon missing (${noIcon.length}): ${noIcon.map(a => `${a.slug} (${a.name})`).join(', ')}`);
+  console.warn('Inka real official icon data.js mein jodo — guess/fake icon kabhi nahi.');
+} else {
+  console.log('icon report: saare apps ke paas icon URL hai.');
+}
+if (process.argv.includes('--check-icons')) {
+  (async () => {
+    const withIcon = catalogApps.filter(a => a.iconUrl);
+    const dead = [];
+    let i = 0;
+    async function checkOne(a) {
+      try {
+        let r = await fetch(a.iconUrl, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'Mozilla/5.0 TechKadakIconCheck' } });
+        let ct = r.headers.get('content-type') || '';
+        if (!r.ok || !ct.startsWith('image/')) {
+          r = await fetch(a.iconUrl, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'Mozilla/5.0 TechKadakIconCheck', Range: 'bytes=0-1023' } });
+          ct = r.headers.get('content-type') || '';
+          try { await r.body?.cancel(); } catch {}
+        }
+        if (!((r.ok || r.status === 206) && ct.startsWith('image/'))) dead.push(`${a.slug} (${a.name}) http=${r.status} ${ct} ${a.iconUrl}`);
+      } catch (e) { dead.push(`${a.slug} (${a.name}) error=${e.cause?.code || e.name} ${a.iconUrl}`); }
+    }
+    async function worker() { while (i < withIcon.length) await checkOne(withIcon[i++]); }
+    await Promise.all(Array.from({ length: 24 }, worker));
+    console.log(`icon live-check: verified=${withIcon.length - dead.length} dead=${dead.length} missing=${noIcon.length} total=${catalogApps.length}`);
+    dead.forEach(d => console.warn('DEAD icon:', d));
+  })();
+}
