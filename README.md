@@ -60,3 +60,5 @@ Google Analytics/AdSense jodna padega.
 - Icon rule: har app ka real official icon lazmi hai. Naya app bina real icon ke
   auto-add nahi hota; `node tools/generate-catalog.js --check-icons` missing/dead
   icon ki list report karta hai.
+- Headline banner bhi usi `featured.json` se: `"headline": {"text": "Aaj ka khaas offer!", "untilDate": "2027-01-31"}`
+  — featured app ke bina sirf headline bhi chal sakti hai. Key na ho ya date guzar jaye to `headline: null`.

@@ -29,7 +29,15 @@
        "untilDate": "2027-01-31"
      }
    Featured hatana ho to featured.json delete kar do ya untilDate guzarne do,
-   phir ye generator dobara chalao (daily auto-update khud bhi kar dega). */
+   phir ye generator dobara chalao (daily auto-update khud bhi kar dega).
+
+   HEADLINE (Rohit ke kehne par hi): usi featured.json mein "headline" key
+   rakho — catalog ke "headline" field mein jayegi, app ke top par banner
+   text dikhega. Key na ho / untilDate guzar gaya ho to headline: null.
+   Featured app ke bina sirf headline bhi chal sakti hai (aur ulta bhi):
+     {
+       "headline": { "text": "Aaj ka khaas offer — sirf aaj!", "untilDate": "2027-01-31" }
+     } */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 
@@ -144,33 +152,49 @@ const trendingTop3 = picked.map((a, i) => ({
   date: a.dateAdded,
 }));
 
-/* ---- featured / sponsored app: featured.json ho to padho, warna null ---- */
-function readFeatured() {
+/* ---- featured / sponsored app + headline: featured.json ho to padho, warna null ---- */
+function readFeaturedFile() {
   const featuredPath = path.join(ROOT, 'featured.json');
-  if (!fs.existsSync(featuredPath)) return null;
+  if (!fs.existsSync(featuredPath)) return { featured: null, headline: null };
   let raw;
   try { raw = JSON.parse(fs.readFileSync(featuredPath, 'utf8')); }
-  catch (e) { console.warn('WARNING featured.json parse nahi hua, featured null rahega:', e.message); return null; }
-  if (!raw || typeof raw !== 'object') return null;
-  const featured = {
-    name: String(raw.name || ''),
-    slug: String(raw.slug || ''),
-    iconUrl: String(raw.iconUrl || ''),
-    link: String(raw.link || ''),
-    tagline: String(raw.tagline || ''),
-    untilDate: String(raw.untilDate || ''),
-  };
-  if (!featured.name || !featured.slug || !featured.link) {
-    console.warn('WARNING featured.json mein name/slug/link lazmi hai, featured null rahega.');
-    return null;
+  catch (e) { console.warn('WARNING featured.json parse nahi hua, featured/headline null rahenge:', e.message); return { featured: null, headline: null }; }
+  if (!raw || typeof raw !== 'object') return { featured: null, headline: null };
+
+  let featured = null;
+  if (raw.name || raw.slug || raw.link) {
+    featured = {
+      name: String(raw.name || ''),
+      slug: String(raw.slug || ''),
+      iconUrl: String(raw.iconUrl || ''),
+      link: String(raw.link || ''),
+      tagline: String(raw.tagline || ''),
+      untilDate: String(raw.untilDate || ''),
+    };
+    if (!featured.name || !featured.slug || !featured.link) {
+      console.warn('WARNING featured.json mein name/slug/link lazmi hai, featured null rahega.');
+      featured = null;
+    } else if (featured.untilDate && featured.untilDate < trendingDate) {
+      console.log(`featured "${featured.name}" ka untilDate ${featured.untilDate} guzar gaya — featured null.`);
+      featured = null;
+    }
   }
-  if (featured.untilDate && featured.untilDate < trendingDate) {
-    console.log(`featured "${featured.name}" ka untilDate ${featured.untilDate} guzar gaya — featured null.`);
-    return null;
+
+  let headline = null;
+  const rawHeadline = typeof raw.headline === 'string' ? { text: raw.headline } : raw.headline;
+  if (rawHeadline && typeof rawHeadline === 'object' && String(rawHeadline.text || '').trim()) {
+    headline = {
+      text: String(rawHeadline.text).trim(),
+      untilDate: String(rawHeadline.untilDate || ''),
+    };
+    if (headline.untilDate && headline.untilDate < trendingDate) {
+      console.log(`headline ka untilDate ${headline.untilDate} guzar gaya — headline null.`);
+      headline = null;
+    }
   }
-  return featured;
+  return { featured, headline };
 }
-const featured = readFeatured();
+const { featured, headline } = readFeaturedFile();
 
 const catalog = {
   generatedAt: new Date().toISOString(),
@@ -178,6 +202,7 @@ const catalog = {
   totalApps: catalogApps.length,
   latestPost,
   featured,
+  headline,
   trendingTop3,
   trendingDate,
   apps: catalogApps,
