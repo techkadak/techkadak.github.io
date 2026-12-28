@@ -1,0 +1,12 @@
+# Tech Kadak — App Link Queue
+# Yahan sirf app ka official link ek line mein daal do. Bas itna hi karna hai.
+# System khud: naam, real icon, category, Hinglish detail, limit, website page
+# aur KadakStore catalog update kar dega. Duplicate link dobara nahi judega.
+# Chalega: GitHub repo link, F-Droid link, Play Store link.
+# Example:
+# https://github.com/owner/repo
+# https://f-droid.org/packages/com.example.app
+# https://play.google.com/store/apps/details?id=com.example.app
+https://github.com/Joker-x-dev/DeftHand
+https://github.com/lhjyxy/GitApps
+https://github.com/cameleonnbss/dolphy-enhanced

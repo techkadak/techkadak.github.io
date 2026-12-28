@@ -56,6 +56,17 @@ if (!DRY) {
   });
 }
 
+/* ---- link queue: apps-links.txt ke link khud add karo (Rohit ka order) ----
+   Workflow file connector se push nahi hoti, isliye hook yahin hai:
+   roz ka auto-add chalte hi pehle queue process hoti hai, phir trending.
+   Queue fail ho to trending phir bhi chalta hai. */
+if (!DRY) {
+  try {
+    require('child_process').execFileSync(process.execPath,
+      [path.join(__dirname, 'add-from-links.js')], { stdio: 'inherit' });
+  } catch (e) { console.error('link queue fail (trending phir bhi chalega):', e.message); }
+}
+
 /* ---- existing catalog ---- */
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8'), ctx);
