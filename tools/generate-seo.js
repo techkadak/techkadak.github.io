@@ -40,7 +40,7 @@ for(const a of apps){
  const similar=apps.filter(x=>x.cat===a.cat&&x.slug!==a.slug).slice(0,6);
  const fresh=byDate.filter(x=>x.slug!==a.slug).slice(0,6);
  const ld={"@context":"https://schema.org","@graph":[
-  {"@type":["SoftwareApplication","Product"],"name":a.name,"description":a.desc,"applicationCategory":a.cat,"operatingSystem":"Android","url":url,
+  {"@type":"SoftwareApplication","name":a.name,"description":a.desc,"applicationCategory":a.cat,"operatingSystem":"Android","url":url,
    ...(a.icon?{"image":a.icon}:{}),...(a.link?{"downloadUrl":a.link}:{}),
    "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
    "author":{"@type":"Person","name":"Rohit Saini","url":BASE+"/rohit-saini.html"},
