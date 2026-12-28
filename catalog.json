@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T10:02:23.713Z",
+  "generatedAt": "2026-12-28T11:21:00.055Z",
   "source": "https://techkadak.co.in/data.js",
-  "totalApps": 357,
+  "totalApps": 367,
   "latestPost": {
     "title": "5 OPEN-SOURCE ANDROID APPS — PHONE MEIN WINDOWS + iPHONE!",
     "type": "reel",
@@ -39,6 +39,209 @@
   ],
   "trendingDate": "2026-12-28",
   "apps": [
+    {
+      "slug": "noice",
+      "name": "Noice",
+      "category": "Audio",
+      "tag": "Baarish, hawa, aag ki awaazein mila kar neend aur focus wala sound",
+      "description": "Noice mein baarish, hawa, aag, panchhi jaisi natural awaazein apni pasand se mila kar apna shaant sound banao — neend, padhai aur focus ke liye best. Sleep timer aur ready preset bhi milte hain, aur ads bilkul nahi hain.",
+      "link": "https://play.google.com/store/apps/details?id=com.github.ashutoshgngwr.noice",
+      "iconUrl": "https://raw.githubusercontent.com/trynoice/android-app/e92501c45ac81280de02736cc9872ef74b1be16f/fastlane/metadata/android/en-US/images/icon.png",
+      "limit": "Kuch sounds aur full offline playback premium mein hai. App kuch samay se update nahi hua, isliye naye Android par chhoti dikkat aa sakti hai.",
+      "emoji": "🌧️",
+      "dateAdded": "2026-12-28",
+      "trending": false,
+      "guide": [
+        "Upar wale Download button se Noice ka official Google Play page kholo — kahin aur se mat lo.",
+        "Wahan se latest version download/install karo. APK hai to phone 'unknown apps' permission mangega, sirf official link ke liye allow karo.",
+        "App kholo, 2-3 awaazein chuno, har ek ka volume set karo aur sleep timer laga kar so jao ya padhai karo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "play"
+    },
+    {
+      "slug": "monekin",
+      "name": "Monekin",
+      "category": "Finance",
+      "tag": "Kharcha, budget aur bachat ka hisaab — offline, bina account",
+      "description": "Monekin roz ke kharche, budget aur bachat ka poora hisaab phone mein hi rakhta hai — bina account, bina bank link, bina ads. Data tumhare phone mein rehta hai, kisi server par nahi jata, aur app bina internet ke bhi chalta hai.",
+      "link": "https://play.google.com/store/apps/details?id=com.monekin.app",
+      "iconUrl": "https://raw.githubusercontent.com/enrique-lozano/Monekin/007323e99712dae382b28ba843e6ba7ee6b89325/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "limit": "Bank se auto entry nahi hoti — har kharcha khud daalna padega. Backup bhi khud safe rakhna hoga, phone khoya to hisaab bhi gaya.",
+      "emoji": "💰",
+      "dateAdded": "2026-12-28",
+      "trending": false,
+      "guide": [
+        "Upar wale Download button se Monekin ka official Google Play page kholo — kahin aur se mat lo.",
+        "Wahan se latest version download/install karo. APK hai to phone 'unknown apps' permission mangega, sirf official link ke liye allow karo.",
+        "App kholo, apna pehla account (cash/bank) banao aur roz ka kharcha category ke saath daalna shuru karo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "play"
+    },
+    {
+      "slug": "wall-you",
+      "name": "Wall You",
+      "category": "Wallpaper",
+      "tag": "Bina ads ke sundar wallpaper, auto changer ke saath",
+      "description": "Wall You bina ads ke high-quality wallpaper deta hai — favourite save karo, filter lagao aur auto changer se roz apne aap naya wallpaper lagao. Privacy par dhyaan dene wala open-source app hai, Play Store par nahi milta.",
+      "link": "https://github.com/you-apps/WallYou/",
+      "iconUrl": "https://raw.githubusercontent.com/you-apps/WallYou/ae6c3a78597aa88f24804a9f6a6f3e88a8271115/fastlane/metadata/android/en-US/images/icon.png",
+      "limit": "Wallpaper online sources se aate hain, isliye internet lagega. Photo ka copyright uske malik ka rehta hai — bechne ya apna batane ke liye mat use karo.",
+      "emoji": "🖼️",
+      "dateAdded": "2026-12-28",
+      "trending": false,
+      "guide": [
+        "Upar wale Download button se Wall You ka official GitHub page (Releases se APK lo, ya F-Droid se lagao) kholo — kahin aur se mat lo.",
+        "Wahan se latest version download/install karo. APK hai to phone 'unknown apps' permission mangega, sirf official link ke liye allow karo.",
+        "App kholo, pasandeeda wallpaper chuno ya auto changer on karke roz naya wallpaper apne aap lagne do.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "you-apps/WallYou"
+    },
+    {
+      "slug": "acode",
+      "name": "Acode",
+      "category": "Developer",
+      "tag": "Phone par coding — HTML preview, Linux terminal, Git, bina root",
+      "description": "Acode phone ko chhota coding setup bana deta hai — code editor, HTML preview, bina root Linux terminal aur Git support, sab ek app mein. Seekhne aur chhote project ke liye laptop ki zaroorat nahi padegi.",
+      "link": "https://play.google.com/store/apps/details?id=com.foxdebug.acodefree",
+      "iconUrl": "https://raw.githubusercontent.com/Acode-Foundation/Acode/c5539c3e9890ad8c2f40f7ef5817190498048204/fastlane/metadata/android/en-US/images/icon.png",
+      "limit": "Free version mein ads aate hain, Pro paid hai. Phone ki chhoti screen par bade project mushkil hain — ye laptop ka poora badal nahi hai.",
+      "emoji": "💻",
+      "dateAdded": "2026-12-28",
+      "trending": false,
+      "guide": [
+        "Upar wale Download button se Acode ka official Google Play page kholo — kahin aur se mat lo.",
+        "Wahan se latest version download/install karo. APK hai to phone 'unknown apps' permission mangega, sirf official link ke liye allow karo.",
+        "App kholo, nayi file ya folder banao, code likho aur HTML preview se result turant dekho.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "play"
+    },
+    {
+      "slug": "kodi",
+      "name": "Kodi",
+      "category": "Video",
+      "tag": "Apni video, gaane aur photo ki TV-jaise sundar library",
+      "description": "Kodi tumhari apni video, gaane aur photo ko poster aur subtitle ke saath TV-jaise sundar library mein badal deta hai. Phone, TV ya computer — har jagah ek jaisa bada-screen wala maza milta hai.",
+      "link": "https://kodi.tv/download",
+      "iconUrl": "https://raw.githubusercontent.com/xbmc/xbmc/793fcc6e508b16af7204d8af5a50ff597baf6be3/media/icon256x256.png",
+      "limit": "Kodi ke andar koi free movie ya channel nahi milta — ye sirf tumhari apni files chalata hai. Free-movie wale add-on piracy aur virus ka risk hain, sirf official add-on hi lagao.",
+      "emoji": "📺",
+      "dateAdded": "2026-12-28",
+      "trending": false,
+      "guide": [
+        "Upar wale Download button se Kodi ka official official download page (kodi.tv) kholo — kahin aur se mat lo.",
+        "Wahan se latest version download/install karo. APK hai to phone 'unknown apps' permission mangega, sirf official link ke liye allow karo.",
+        "App kholo, apni video/gaano wala folder add karo, Kodi poster aur jaankari khud laga dega.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "web"
+    },
+    {
+      "slug": "retroarch",
+      "name": "RetroArch",
+      "category": "Gaming",
+      "tag": "Ek app mein Game Boy, SNES, PS1 jaise purane console",
+      "description": "RetroArch ek hi app mein Game Boy, SNES, PS1 jaise kai purane console chala deta hai — core download karo, save state se kahin bhi game roko aur wahi se shuru karo. Purane games ke shaukeeno ke liye ek hi jagah sab kuch.",
+      "link": "https://www.retroarch.com/",
+      "iconUrl": "https://raw.githubusercontent.com/libretro/RetroArch/a72a6593f26797a26a8e8c157d4a72d845364719/fastlane/metadata/android/en-US/images/icon.png",
+      "limit": "Pehli baar setup thoda uljha hua lagta hai. Game aur BIOS app mein nahi milte — sirf apne khareede hue game hi chalao, muft download piracy hai.",
+      "emoji": "🕹️",
+      "dateAdded": "2026-12-28",
+      "trending": false,
+      "guide": [
+        "Upar wale Download button se RetroArch ka official official website (retroarch.com) kholo — kahin aur se mat lo.",
+        "Wahan se latest version download/install karo. APK hai to phone 'unknown apps' permission mangega, sirf official link ke liye allow karo.",
+        "App kholo, Online Updater se apne console ka core download karo, phir apna khareeda hua game load karke khelo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "web"
+    },
+    {
+      "slug": "dolphin",
+      "name": "Dolphin",
+      "category": "Gaming",
+      "tag": "GameCube aur Wii games phone par, controller support ke saath",
+      "description": "Dolphin GameCube aur Wii ke games Android phone par chala deta hai, controller support ke saath. Jo games pehle bade console par khelte the, woh ab jeb mein aa jayenge — bas phone taakatwar hona chahiye.",
+      "link": "https://dolphin-emu.org/download",
+      "iconUrl": "https://raw.githubusercontent.com/dolphin-emu/dolphin/35ac3a3a4245b32ac52cca60a8d33a63e73018ac/Source/Android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "limit": "Powerful phone chahiye, phone garam hoga aur game file 1–5 GB tak ki hoti hai. Sirf apna khareeda game chalao — muft download piracy hai.",
+      "emoji": "🐬",
+      "dateAdded": "2026-12-28",
+      "trending": false,
+      "guide": [
+        "Upar wale Download button se Dolphin ka official official download page (dolphin-emu.org) kholo — kahin aur se mat lo.",
+        "Wahan se latest version download/install karo. APK hai to phone 'unknown apps' permission mangega, sirf official link ke liye allow karo.",
+        "App kholo, apne khareede hue game ki file wala folder chuno aur game list se tap karke khelo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "web"
+    },
+    {
+      "slug": "userland",
+      "name": "UserLAnd",
+      "category": "Developer",
+      "tag": "Bina root Ubuntu/Debian Linux desktop aur terminal phone par",
+      "description": "UserLAnd bina root kiye phone par Ubuntu, Debian jaisa asli Linux desktop aur terminal chala deta hai. Coding, Linux seekhna ya computer wale tools — sab phone se ho jayega, phone ki warranty ko koi khatra nahi.",
+      "link": "https://play.google.com/store/apps/details?id=tech.ula",
+      "iconUrl": "https://f-droid.org/repo/tech.ula/en-US/icon.png",
+      "limit": "Desktop setup mein lagbhag 1.5 GB jagah lagti hai aur slow phone par dheere chalega. Kuch feature Pro version mein paid hain.",
+      "emoji": "🐧",
+      "dateAdded": "2026-12-28",
+      "trending": false,
+      "guide": [
+        "Upar wale Download button se UserLAnd ka official Google Play page kholo — kahin aur se mat lo.",
+        "Wahan se latest version download/install karo. APK hai to phone 'unknown apps' permission mangega, sirf official link ke liye allow karo.",
+        "App kholo, Ubuntu ya Debian chuno, pehli baar setup download hoga — phir Linux desktop/terminal khul jayega.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "play"
+    },
+    {
+      "slug": "vectras-vm",
+      "name": "Vectras VM",
+      "category": "Tools",
+      "tag": "Phone mein nakli PC (QEMU VM) — purana Windows/Linux boot karo",
+      "description": "Vectras VM phone ke andar ek nakli PC bana deta hai (QEMU virtual machine) — purana Windows ya Linux ISO boot karke computer wala mahaul phone par chalao. Purane software aur experiment ke liye kamaal ka app hai.",
+      "link": "https://github.com/xoureldeen/Vectras-VM-Android",
+      "iconUrl": "https://raw.githubusercontent.com/xoureldeen/Vectras-VM-Android/7800ee20c630b147d1da2d86b95ba9f42edcf2e2/resources/vectras-icon.jpg",
+      "limit": "8 GB RAM wala achha phone chahiye; bahut dheere chalega, garam hoga aur battery tez khatm hogi. Windows aur uska licence apna hona chahiye, naye bade game nahi chalenge.",
+      "emoji": "🖥️",
+      "dateAdded": "2026-12-28",
+      "trending": false,
+      "guide": [
+        "Upar wale Download button se Vectras VM ka official GitHub page (Community Edition, Releases se APK lo) kholo — kahin aur se mat lo.",
+        "Wahan se latest version download/install karo. APK hai to phone 'unknown apps' permission mangega, sirf official link ke liye allow karo.",
+        "App kholo, nayi VM banao, apna Windows/Linux ISO chuno aur boot karo — pehli baar time lagega, sabr rakho.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "xoureldeen/Vectras-VM-Android"
+    },
+    {
+      "slug": "local-dream",
+      "name": "Local Dream",
+      "category": "AI",
+      "tag": "Bina internet, phone ke andar AI photo banao (Stable Diffusion)",
+      "description": "Local Dream bina internet ke phone ke andar hi AI photo banata hai — bas shabdon mein batao kya chahiye (prompt), aur Stable Diffusion model phone par hi image bana dega. Data kahin bahar nahi jata, poori privacy tumhare haath mein.",
+      "link": "https://github.com/xororz/local-dream",
+      "iconUrl": "https://raw.githubusercontent.com/xororz/local-dream/a85f7d3c4a92aa3ac3670c8f516069c6be436975/assets/icon.png",
+      "limit": "Tez speed sirf achhe Snapdragon wale phone par milti hai, model GBs mein download hota hai aur phone garam hoga. Asal insaan ki nakli photo ko sach bolna galat hai — AI photo ko AI hi batao.",
+      "emoji": "🎨",
+      "dateAdded": "2026-12-28",
+      "trending": false,
+      "guide": [
+        "Upar wale Download button se Local Dream ka official GitHub page (Releases se APK lo) kholo — kahin aur se mat lo.",
+        "Wahan se latest version download/install karo. APK hai to phone 'unknown apps' permission mangega, sirf official link ke liye allow karo.",
+        "App kholo, pehli baar AI model download karo, phir prompt likho aur bina internet ke photo banao.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "xororz/local-dream"
+    },
     {
       "slug": "simlinkx-app",
       "name": "SimLinkX App",
