@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T08:37:40.580Z",
+  "generatedAt": "2026-12-28T10:02:23.713Z",
   "source": "https://techkadak.co.in/data.js",
-  "totalApps": 352,
+  "totalApps": 357,
   "latestPost": {
     "title": "5 OPEN-SOURCE ANDROID APPS — PHONE MEIN WINDOWS + iPHONE!",
     "type": "reel",
@@ -20,25 +20,130 @@
   "trendingTop3": [
     {
       "rank": 1,
-      "slug": "gkd",
-      "name": "GKD",
-      "date": "2026-12-20"
+      "slug": "droidpod",
+      "name": "droidpod",
+      "date": "2026-12-27"
     },
     {
       "rank": 2,
-      "slug": "somn",
-      "name": "Somn",
-      "date": "2026-12-28"
+      "slug": "shizuku-next",
+      "name": "Shizuku-Next",
+      "date": "2026-12-20"
     },
     {
       "rank": 3,
-      "slug": "feathertranskript",
-      "name": "FeatherTranskript",
-      "date": "2026-12-28"
+      "slug": "ppsspp",
+      "name": "PPSSPP",
+      "date": "2026-12-20"
     }
   ],
   "trendingDate": "2026-12-28",
   "apps": [
+    {
+      "slug": "simlinkx-app",
+      "name": "SimLinkX App",
+      "category": "Privacy",
+      "tag": "Your Android phone's SIM on your iPhone, Apple Watch and Windows…",
+      "description": "SimLinkX App ek free open-source Android app hai (MIT license). Developer ke shabdon mein: \"Your Android phone's SIM on your iPhone, Apple Watch and Windows computer. Downloads, guides, transparency and feedback.\" Ye app Tech Kadak ke auto-update system ne GitHub par trending dekh kar, license aur official release check karke add kiya hai. Download hamesha official GitHub Releases se hi karo.",
+      "link": "https://github.com/SimLinkX/SimLinkX-App/releases/latest",
+      "iconUrl": "https://raw.githubusercontent.com/SimLinkX/SimLinkX-App/main/docs/images/icon.svg",
+      "limit": "Ye app auto-add hua hai — install se pehle official page par features aur permissions khud padh lo. Har phone par behaviour alag ho sakta hai, aur kuch features ke liye alag account ya setup lag sakta hai. Sirf official link se download karo, random APK sites se kabhi nahi.",
+      "emoji": "🔐",
+      "dateAdded": "2026-12-28",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se SimLinkX App ka official GitHub Releases page kholo aur latest APK download karo — sirf yahi official source hai.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo, jo permission maange woh padh kar hi allow karo.",
+        "Features official page par diye gaye hain — pehle wahi padh lo, phir use karo."
+      ],
+      "source": "github",
+      "repo": "SimLinkX/SimLinkX-App"
+    },
+    {
+      "slug": "codex-go",
+      "name": "Codex Go",
+      "category": "AI",
+      "tag": "Run Codex CLI on Android. Get Skydive-style live screen sharing…",
+      "description": "Codex Go ek free open-source Android app hai (Apache-2.0 license). Developer ke shabdon mein: \"Run Codex CLI on Android. Get Skydive-style live screen sharing and voice control with any supported model. No ChatGPT sign-in required. Let an AI agent use apps on virtual screens while you keep using your phone. Watch \" Ye app Tech Kadak ke auto-update system ne GitHub par trending dekh kar, license aur official release check karke add kiya hai. Download hamesha official GitHub Releases se hi karo.",
+      "link": "https://github.com/chongyangzhang92-hub/codex-go/releases/latest",
+      "iconUrl": "https://raw.githubusercontent.com/chongyangzhang92-hub/codex-go/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "limit": "Ye app auto-add hua hai — install se pehle official page par features aur permissions khud padh lo. Har phone par behaviour alag ho sakta hai, aur kuch features ke liye alag account ya setup lag sakta hai. Sirf official link se download karo, random APK sites se kabhi nahi.",
+      "emoji": "🤖",
+      "dateAdded": "2026-12-28",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Codex Go ka official GitHub Releases page kholo aur latest APK download karo — sirf yahi official source hai.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo, jo permission maange woh padh kar hi allow karo.",
+        "Features official page par diye gaye hain — pehle wahi padh lo, phir use karo."
+      ],
+      "source": "github",
+      "repo": "chongyangzhang92-hub/codex-go"
+    },
+    {
+      "slug": "bangumi",
+      "name": "Bangumi",
+      "category": "Tools",
+      "tag": ":electron: An unofficial https://bgm.tv ui first app client for…",
+      "description": "Bangumi ek free open-source Android app hai (MIT license). Developer ke shabdon mein: \":electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android\" Ye app Tech Kadak ke auto-update system ne GitHub par trending dekh kar, license aur official release check karke add kiya hai. Download hamesha official GitHub Releases se hi karo.",
+      "link": "https://github.com/czy0729/Bangumi/releases/latest",
+      "iconUrl": "https://raw.githubusercontent.com/czy0729/Bangumi/master/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "limit": "Ye app auto-add hua hai — install se pehle official page par features aur permissions khud padh lo. Har phone par behaviour alag ho sakta hai, aur kuch features ke liye alag account ya setup lag sakta hai. Sirf official link se download karo, random APK sites se kabhi nahi.",
+      "emoji": "🛠️",
+      "dateAdded": "2026-12-28",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Bangumi ka official GitHub Releases page kholo aur latest APK download karo — sirf yahi official source hai.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo, jo permission maange woh padh kar hi allow karo.",
+        "Features official page par diye gaye hain — pehle wahi padh lo, phir use karo."
+      ],
+      "source": "github",
+      "repo": "czy0729/Bangumi"
+    },
+    {
+      "slug": "rethink-app",
+      "name": "Rethink App",
+      "category": "Privacy",
+      "tag": "DNS over HTTPS / DNS over Tor / DNSCrypt client, WireGuard…",
+      "description": "Rethink App ek free open-source Android app hai (Apache-2.0 license). Developer ke shabdon mein: \"DNS over HTTPS / DNS over Tor / DNSCrypt client, WireGuard proxifier, firewall, and connection tracker for Android.\" Ye app Tech Kadak ke auto-update system ne GitHub par trending dekh kar, license aur official release check karke add kiya hai. Download hamesha official GitHub Releases se hi karo.",
+      "link": "https://github.com/celzero/rethink-app/releases/latest",
+      "iconUrl": "https://raw.githubusercontent.com/celzero/rethink-app/main/fastlane/metadata/android/en-US/images/icon.png",
+      "limit": "Ye app auto-add hua hai — install se pehle official page par features aur permissions khud padh lo. Har phone par behaviour alag ho sakta hai, aur kuch features ke liye alag account ya setup lag sakta hai. Sirf official link se download karo, random APK sites se kabhi nahi.",
+      "emoji": "🔐",
+      "dateAdded": "2026-12-28",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Rethink App ka official GitHub Releases page kholo aur latest APK download karo — sirf yahi official source hai.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo, jo permission maange woh padh kar hi allow karo.",
+        "Features official page par diye gaye hain — pehle wahi padh lo, phir use karo."
+      ],
+      "source": "github",
+      "repo": "celzero/rethink-app"
+    },
+    {
+      "slug": "lemuroid",
+      "name": "Lemuroid",
+      "category": "Games",
+      "tag": "All in one emulator on Android!",
+      "description": "Lemuroid ek free open-source Android app hai (GPL-3.0 license). Developer ke shabdon mein: \"All in one emulator on Android!\" Ye app Tech Kadak ke auto-update system ne GitHub par trending dekh kar, license aur official release check karke add kiya hai. Download hamesha official GitHub Releases se hi karo.",
+      "link": "https://github.com/Swordfish90/Lemuroid/releases/latest",
+      "iconUrl": "https://raw.githubusercontent.com/Swordfish90/Lemuroid/master/lemuroid-app/src/main/res/mipmap-xxxhdpi/lemuroid_launcher.png",
+      "limit": "Ye app auto-add hua hai — install se pehle official page par features aur permissions khud padh lo. Har phone par behaviour alag ho sakta hai, aur kuch features ke liye alag account ya setup lag sakta hai. Sirf official link se download karo, random APK sites se kabhi nahi.",
+      "emoji": "🎮",
+      "dateAdded": "2026-12-28",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Lemuroid ka official GitHub Releases page kholo aur latest APK download karo — sirf yahi official source hai.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo, jo permission maange woh padh kar hi allow karo.",
+        "Features official page par diye gaye hain — pehle wahi padh lo, phir use karo."
+      ],
+      "source": "github",
+      "repo": "Swordfish90/Lemuroid"
+    },
     {
       "slug": "defthand",
       "name": "DeftHand",
