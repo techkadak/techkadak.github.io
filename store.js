@@ -111,6 +111,8 @@ $('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||'w
 syncTheme();
 /* misc */
 $('#statApps').textContent=apps.length;$('#statCats').textContent=cats.length-1;$('#year').textContent=new Date().getFullYear();
+/* App count catalog.json se dynamic — auto-add ke baad homepage count purana na ho */
+fetch('catalog.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{const n=c&&(c.totalApps||(c.apps&&c.apps.length));if(n){$('#statApps').textContent=n;const l=$('#allAppsLink');if(l)l.textContent=`Saare ${n} Apps →`}}).catch(()=>{});
 const toTop=$('#toTop');addEventListener('scroll',()=>toTop.classList.toggle('on',scrollY>700),{passive:true});
 toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $$('.dock a').forEach(a=>a.onclick=()=>{$$('.dock a').forEach(x=>x.classList.remove('on'));a.classList.add('on')});
