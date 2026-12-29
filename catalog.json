@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T02:35:33.809Z",
+  "generatedAt": "2026-12-29T05:31:17.996Z",
   "source": "https://techkadak.co.in/data.js",
-  "totalApps": 372,
+  "totalApps": 377,
   "latestPost": {
     "title": "3 OPEN-SOURCE ANDROID APPS — PHONE KHUD CHALEGA!",
     "type": "reel",
@@ -18,25 +18,130 @@
   "trendingTop3": [
     {
       "rank": 1,
-      "slug": "antpod",
-      "name": "AntPod",
-      "date": "2026-12-28"
+      "slug": "gvoice-air",
+      "name": "GVoice-Air",
+      "date": "2026-12-26"
     },
     {
       "rank": 2,
-      "slug": "bbm-tube",
-      "name": "BBM-Tube",
-      "date": "2026-12-27"
+      "slug": "omalauncher",
+      "name": "Omalauncher",
+      "date": "2026-12-26"
     },
     {
       "rank": 3,
-      "slug": "simlinkx-app",
-      "name": "SimLinkX App",
+      "slug": "dolphy-enhanced",
+      "name": "Dolphy Enhanced",
       "date": "2026-12-28"
     }
   ],
   "trendingDate": "2026-12-29",
   "apps": [
+    {
+      "slug": "droidmony",
+      "name": "Droidmony",
+      "category": "Tools",
+      "tag": "HarmonyOS 7 Android phone mein app ki tarah — bina root, bina VM",
+      "description": "Droidmony Huawei ka HarmonyOS 7 tumhare Android phone par ek aam app ki tarah chala deta hai — na root chahiye, na virtual machine. HarmonyOS ki home screen, settings aur .hap apps seedha phone par khulte hain, graphics GPU se chalte hain aur speaker, camera, mic bhi kaam karte hain. Phone aur desktop HarmonyOS ke alag-alag container bhi rakh sakte ho. Free aur open-source hai (AGPL-3.0), abhi v0.1.0 aaya hai.",
+      "link": "https://github.com/NarYuki/Droidmony/releases",
+      "iconUrl": "https://techkadak.co.in/icons/droidmony.svg",
+      "limit": "Ye abhi work-in-progress hai, gadbad aa sakti hai. Sahi se sirf Snapdragon phone par chalta hai (kuch Mali GPU par trial chal raha hai) aur lagbhag 13 GB khaali jagah chahiye. HarmonyOS ke andar se call aur SMS nahi honge — SIM sirf status dikhayega. Bluetooth, NFC aur location bhi abhi nahi chalte.",
+      "emoji": "🤖",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Droidmony ka official GitHub Releases page kholo — kahin aur se mat lo.",
+        "Releases se latest APK lo — pehle check kar lo phone Snapdragon hai aur 13 GB jagah khaali hai, phir app kholkar HarmonyOS setup hone do.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "NarYuki/Droidmony"
+    },
+    {
+      "slug": "getter",
+      "name": "Getter",
+      "category": "Downloader",
+      "tag": "Ek app, har download — fast downloader + torrent + video + ad-block browser",
+      "description": "Getter ek hi app mein sab download ka kaam kar deta hai: ek file par 32 connection tak lagakar super fast download, torrent download hote-hote video dekhna, 1800+ sites se video download, aur ads-popups block karne wala browser. Material 3 design, 13 themes aur apne rang bhi bana sakte ho. Free aur open-source hai (GPL-3.0) — no ads, no tracking.",
+      "link": "https://github.com/Boostryx/getter/releases",
+      "iconUrl": "https://raw.githubusercontent.com/Boostryx/getter/main/docs/assets/logo.png",
+      "limit": "Sirf apni ya free/legal file hi download karo — copyright wali film, gaana ya paid cheez bina ijazat download karna galat hai aur kanooni dikkat de sakta hai. Torrent mein upload bhi hota hai, isliye mobile data par dhyan rakho, Wi-Fi best hai.",
+      "emoji": "⬇️",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Getter ka official GitHub Releases page kholo — kahin aur se mat lo.",
+        "Releases se apne phone ke hisaab ka latest APK lo (zyadaatar phones ke liye arm64-v8a), phir koi apni/free file ka link daalkar download try karo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "Boostryx/getter"
+    },
+    {
+      "slug": "openmanager",
+      "name": "OpenManager",
+      "category": "File Manager",
+      "tag": "Dual-panel file manager + APK editor — MT Manager jaisa power tool",
+      "description": "OpenManager ek dual-panel Android file manager hai jisme do folder ek saath kholkar copy-move aasan ho jata hai. Saath mein APK editor bhi hai — DEX/Smali aur HEX editor, Apktool, AntiSplit aur ARSC/AXML editor, matlab APK kholkar andar ki cheezein dekh-badal sakte ho. Shizuku aur Root support bhi milta hai. Free aur open-source hai (GPL-3.0).",
+      "link": "https://github.com/uamo11/OpenManager/releases",
+      "iconUrl": "https://raw.githubusercontent.com/uamo11/OpenManager/main/fastlane/metadata/android/en-US/images/icon.png",
+      "limit": "Ye advanced users ke liye hai. APK edit karte time galat badlav se app kharab ho sakta hai ya khulna band ho sakta hai — kuch bhi badalne se pehle original file ki copy zaroor bana lo. Sirf apne app/file par hi edit karo.",
+      "emoji": "🗂️",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se OpenManager ka official GitHub Releases page kholo — kahin aur se mat lo.",
+        "Releases se latest release APK lo, phir dual-panel mein apne folder kholo. APK edit karna ho to pehle us file ki copy bana lo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "uamo11/OpenManager"
+    },
+    {
+      "slug": "openmiuihome",
+      "name": "OpenMiuiHome",
+      "category": "Launcher",
+      "tag": "MIUI/HyperOS wali home screen, open-source — kisi bhi phone par",
+      "description": "OpenMiuiHome Xiaomi ke MIUI/HyperOS system launcher ko Compose mein dobara banaya gaya open-source version hai — wahi jaani-pehchani home screen wali feeling, bina Xiaomi phone ke. Free aur open-source hai (AGPL-3.0), isliye code sabke saamne hai aur koi chhupa tracking nahi.",
+      "link": "https://github.com/NEORUAA/OpenMiuiHome/releases",
+      "iconUrl": "https://raw.githubusercontent.com/NEORUAA/OpenMiuiHome/main/app/src/system/res/mipmap-nodpi/icon_launcher.png",
+      "limit": "Ye abhi early version hai (release-candidate chal raha hai), isliye home screen par gadbad, crash ya adhoore feature aa sakte hain. Default launcher badalne se pehle apna purana launcher hatana mat, taaki dikkat aaye to wapas ja sako.",
+      "emoji": "🏠",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se OpenMiuiHome ka official GitHub Releases page kholo — kahin aur se mat lo.",
+        "Releases se latest APK lo, install karke use default home app set karo — purana launcher rakho taaki wapas jaana aasan rahe.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "NEORUAA/OpenMiuiHome"
+    },
+    {
+      "slug": "musedive",
+      "name": "MuseDive",
+      "category": "AI",
+      "tag": "AI tumhara phone khud chalaye — bolo, Muse tap-swipe-type kar dega",
+      "description": "MuseDive tumhare phone ko tumhare apne Muse se jod deta hai — Muse se baat karo aur woh accessibility service se phone khud chalata hai: screen padhna, tap karna, swipe karna, type karna aur app kholna. Koi extra board ya gadget nahi chahiye, sirf ye app. Free aur open-source hai (Apache-2.0), ek independent community project hai.",
+      "link": "https://github.com/notef-neighbor/musedive-android/releases",
+      "iconUrl": "https://techkadak.co.in/icons/musedive.svg",
+      "limit": "Ye sabke liye nahi hai — tumhara apna Muse aur computer se pairing/setup chahiye, bina uske app kuch nahi karega. Screen ki jaankari aur screenshot tumhare Muse tak ja sakte hain, isliye paise wali app (banking, payment, OTP) isse bilkul door rakho aur sensitive app pehle exclude karo.",
+      "emoji": "🌀",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se MuseDive ka official GitHub Releases page kholo — kahin aur se mat lo.",
+        "Releases se latest APK lo, phir app ke setup se accessibility on karke apne Muse se pairing karo — pehle koi chhota, bina-paise-wala kaam try karo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "Update ke liye isi page par wapas aakar naya version check kar lo."
+      ],
+      "source": "github",
+      "repo": "notef-neighbor/musedive-android"
+    },
     {
       "slug": "kiwix",
       "name": "Kiwix",
