@@ -1,16 +1,18 @@
 {
-  "generatedAt": "2026-12-29T05:31:17.996Z",
+  "generatedAt": "2026-12-29T05:46:04.511Z",
   "source": "https://techkadak.co.in/data.js",
   "totalApps": 377,
   "latestPost": {
-    "title": "3 OPEN-SOURCE ANDROID APPS — PHONE KHUD CHALEGA!",
+    "title": "5 OPEN-SOURCE ANDROID APPS — PHONE KE ANDAR DOOSRA PHONE?!",
     "type": "reel",
-    "date": "2026-12-28",
-    "url": "https://www.instagram.com/reel/DhfJxO6vIXq/",
+    "date": "2026-12-29",
+    "url": "https://www.instagram.com/reel/DhhWwsSuyGa/",
     "apps": [
-      "defthand",
-      "gitapps",
-      "dolphy-enhanced"
+      "droidmony",
+      "getter",
+      "openmanager",
+      "openmiuihome",
+      "musedive"
     ]
   },
   "featured": null,
