@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T05:46:04.511Z",
+  "generatedAt": "2026-12-29T09:49:04.677Z",
   "source": "https://techkadak.co.in/data.js",
-  "totalApps": 377,
+  "totalApps": 382,
   "latestPost": {
     "title": "5 OPEN-SOURCE ANDROID APPS — PHONE KE ANDAR DOOSRA PHONE?!",
     "type": "reel",
@@ -20,25 +20,130 @@
   "trendingTop3": [
     {
       "rank": 1,
-      "slug": "gvoice-air",
-      "name": "GVoice-Air",
-      "date": "2026-12-26"
+      "slug": "rustdesk",
+      "name": "RustDesk",
+      "date": "2026-12-28"
     },
     {
       "rank": 2,
-      "slug": "omalauncher",
-      "name": "Omalauncher",
-      "date": "2026-12-26"
+      "slug": "ppsspp",
+      "name": "PPSSPP",
+      "date": "2026-12-20"
     },
     {
       "rank": 3,
-      "slug": "dolphy-enhanced",
-      "name": "Dolphy Enhanced",
-      "date": "2026-12-28"
+      "slug": "podroid",
+      "name": "Podroid",
+      "date": "2026-12-29"
     }
   ],
   "trendingDate": "2026-12-29",
   "apps": [
+    {
+      "slug": "ipabox",
+      "name": "IpaBox",
+      "category": "Launcher",
+      "tag": "Run decrypted iOS (.ipa) apps natively on Android with Vulkan GPU…",
+      "description": "IpaBox ek free open-source Android app hai (GPL-3.0 license). Developer ke shabdon mein: \"Run decrypted iOS (.ipa) apps natively on Android with Vulkan GPU acceleration, Home Screen shortcuts, and a Mac/PC debug bridge.\" Ye app Tech Kadak ke auto-update system ne GitHub par trending dekh kar, license aur official release check karke add kiya hai. Download hamesha official GitHub Releases se hi karo.",
+      "link": "https://github.com/wkbin/IpaBox/releases/latest",
+      "iconUrl": "https://raw.githubusercontent.com/wkbin/IpaBox/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "limit": "Ye app auto-add hua hai — install se pehle official page par features aur permissions khud padh lo. Har phone par behaviour alag ho sakta hai, aur kuch features ke liye alag account ya setup lag sakta hai. Sirf official link se download karo, random APK sites se kabhi nahi.",
+      "emoji": "🏠",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se IpaBox ka official GitHub Releases page kholo aur latest APK download karo — sirf yahi official source hai.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo, jo permission maange woh padh kar hi allow karo.",
+        "Features official page par diye gaye hain — pehle wahi padh lo, phir use karo."
+      ],
+      "source": "github",
+      "repo": "wkbin/IpaBox"
+    },
+    {
+      "slug": "ente",
+      "name": "Ente",
+      "category": "Photo",
+      "tag": "💚 End-to-end encrypted cloud for everything.",
+      "description": "Ente ek free open-source Android app hai (AGPL-3.0 license). Developer ke shabdon mein: \"💚 End-to-end encrypted cloud for everything.\" Ye app Tech Kadak ke auto-update system ne GitHub par trending dekh kar, license aur official release check karke add kiya hai. Download hamesha official GitHub Releases se hi karo.",
+      "link": "https://github.com/ente/ente/releases/latest",
+      "iconUrl": "https://raw.githubusercontent.com/ente/ente/main/android/apps/ensu/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "limit": "Ye app auto-add hua hai — install se pehle official page par features aur permissions khud padh lo. Har phone par behaviour alag ho sakta hai, aur kuch features ke liye alag account ya setup lag sakta hai. Sirf official link se download karo, random APK sites se kabhi nahi.",
+      "emoji": "🖼️",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Ente ka official GitHub Releases page kholo aur latest APK download karo — sirf yahi official source hai.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo, jo permission maange woh padh kar hi allow karo.",
+        "Features official page par diye gaye hain — pehle wahi padh lo, phir use karo."
+      ],
+      "source": "github",
+      "repo": "ente/ente"
+    },
+    {
+      "slug": "podroid",
+      "name": "Podroid",
+      "category": "Tools",
+      "tag": "A rootless Android app that boots Alpine Linux: run containers…",
+      "description": "Podroid ek free open-source Android app hai (GPL-2.0 license). Developer ke shabdon mein: \"A rootless Android app that boots Alpine Linux: run containers (Podman/Docker/LXC) and GUI desktop apps.\" Ye app Tech Kadak ke auto-update system ne GitHub par trending dekh kar, license aur official release check karke add kiya hai. Download hamesha official GitHub Releases se hi karo.",
+      "link": "https://github.com/ExTV/Podroid/releases/latest",
+      "iconUrl": "https://raw.githubusercontent.com/ExTV/Podroid/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "limit": "Ye app auto-add hua hai — install se pehle official page par features aur permissions khud padh lo. Har phone par behaviour alag ho sakta hai, aur kuch features ke liye alag account ya setup lag sakta hai. Sirf official link se download karo, random APK sites se kabhi nahi.",
+      "emoji": "🛠️",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Podroid ka official GitHub Releases page kholo aur latest APK download karo — sirf yahi official source hai.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo, jo permission maange woh padh kar hi allow karo.",
+        "Features official page par diye gaye hain — pehle wahi padh lo, phir use karo."
+      ],
+      "source": "github",
+      "repo": "ExTV/Podroid"
+    },
+    {
+      "slug": "apps-android-wikipedia",
+      "name": "Apps Android Wikipedia",
+      "category": "Tools",
+      "tag": "📱The official Wikipedia app for Android!",
+      "description": "Apps Android Wikipedia ek free open-source Android app hai (Apache-2.0 license). Developer ke shabdon mein: \"📱The official Wikipedia app for Android!\" Ye app Tech Kadak ke auto-update system ne GitHub par trending dekh kar, license aur official release check karke add kiya hai. Download hamesha official GitHub Releases se hi karo.",
+      "link": "https://github.com/wikimedia/apps-android-wikipedia/releases/latest",
+      "iconUrl": "https://raw.githubusercontent.com/wikimedia/apps-android-wikipedia/main/fastlane/metadata/android/en-US/images/icon.png",
+      "limit": "Ye app auto-add hua hai — install se pehle official page par features aur permissions khud padh lo. Har phone par behaviour alag ho sakta hai, aur kuch features ke liye alag account ya setup lag sakta hai. Sirf official link se download karo, random APK sites se kabhi nahi.",
+      "emoji": "🛠️",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Apps Android Wikipedia ka official GitHub Releases page kholo aur latest APK download karo — sirf yahi official source hai.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo, jo permission maange woh padh kar hi allow karo.",
+        "Features official page par diye gaye hain — pehle wahi padh lo, phir use karo."
+      ],
+      "source": "github",
+      "repo": "wikimedia/apps-android-wikipedia"
+    },
+    {
+      "slug": "apps2samsung",
+      "name": "Apps2Samsung",
+      "category": "Store",
+      "tag": "One-click app installer for Samsung TVs, projectors and smart…",
+      "description": "Apps2Samsung ek free open-source Android app hai (GPL-3.0 license). Developer ke shabdon mein: \"One-click app installer for Samsung TVs, projectors and smart monitors (Tizen) -Jellyfin, Moonlight, and the whole community catalog.\" Ye app Tech Kadak ke auto-update system ne GitHub par trending dekh kar, license aur official release check karke add kiya hai. Download hamesha official GitHub Releases se hi karo.",
+      "link": "https://github.com/Apps2Samsung/Apps2Samsung/releases/latest",
+      "iconUrl": "https://raw.githubusercontent.com/Apps2Samsung/Apps2Samsung/beta/fastlane/metadata/android/en-US/images/icon.png",
+      "limit": "Ye app auto-add hua hai — install se pehle official page par features aur permissions khud padh lo. Har phone par behaviour alag ho sakta hai, aur kuch features ke liye alag account ya setup lag sakta hai. Sirf official link se download karo, random APK sites se kabhi nahi.",
+      "emoji": "🛍️",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Apps2Samsung ka official GitHub Releases page kholo aur latest APK download karo — sirf yahi official source hai.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo, jo permission maange woh padh kar hi allow karo.",
+        "Features official page par diye gaye hain — pehle wahi padh lo, phir use karo."
+      ],
+      "source": "github",
+      "repo": "Apps2Samsung/Apps2Samsung"
+    },
     {
       "slug": "droidmony",
       "name": "Droidmony",
