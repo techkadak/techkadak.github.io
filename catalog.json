@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T15:46:32.507Z",
+  "generatedAt": "2026-12-29T02:35:33.809Z",
   "source": "https://techkadak.co.in/data.js",
-  "totalApps": 367,
+  "totalApps": 372,
   "latestPost": {
     "title": "3 OPEN-SOURCE ANDROID APPS — PHONE KHUD CHALEGA!",
     "type": "reel",
@@ -18,25 +18,130 @@
   "trendingTop3": [
     {
       "rank": 1,
-      "slug": "droidpod",
-      "name": "droidpod",
-      "date": "2026-12-27"
+      "slug": "antpod",
+      "name": "AntPod",
+      "date": "2026-12-28"
     },
     {
       "rank": 2,
-      "slug": "shizuku-next",
-      "name": "Shizuku-Next",
-      "date": "2026-12-20"
+      "slug": "bbm-tube",
+      "name": "BBM-Tube",
+      "date": "2026-12-27"
     },
     {
       "rank": 3,
-      "slug": "ppsspp",
-      "name": "PPSSPP",
-      "date": "2026-12-20"
+      "slug": "simlinkx-app",
+      "name": "SimLinkX App",
+      "date": "2026-12-28"
     }
   ],
-  "trendingDate": "2026-12-28",
+  "trendingDate": "2026-12-29",
   "apps": [
+    {
+      "slug": "kiwix",
+      "name": "Kiwix",
+      "category": "Reading",
+      "tag": "Poori Wikipedia bina internet — offline padho phone par",
+      "description": "Kiwix ek free open-source offline reader hai jisse Wikipedia, Wiktionary aur TED talks jaisi websites bina internet ke phone par padh sakte ho. Content highly compressed ZIM file mein download hota hai — ek baar Wi-Fi par le lo, phir airplane mode mein bhi padhai, exam revision ya safar mein kaam aata hai. GPL-3.0 licence, F-Droid par official standalone version available hai.",
+      "link": "https://f-droid.org/packages/org.kiwix.kiwixmobile.standalone/",
+      "iconUrl": "https://f-droid.org/repo/org.kiwix.kiwixmobile.standalone/en-US/icon.png",
+      "limit": "Android 7.1 ya upar chahiye aur app khud lagbhag 94 MB ka hai. Asli limit storage hai: Wikipedia ki ZIM file alag se download hogi — chhota pack kuch sau MB, bada pack kai GB tak ja sakta hai, isliye Wi-Fi aur khaali storage pehle check karo. Content purana snapshot hota hai, live Wikipedia jitna fresh nahi.",
+      "emoji": "📚",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Kiwix ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo aur library mein Wikipedia/Wiktionary ka chhota pack chuno (Wi-Fi par download karo).",
+        "Download complete hone ke baad internet band karke bhi articles search karke padho.",
+        "Storage kam ho to bada pack mat lo — pehle chhote pack se shuru karo."
+      ],
+      "source": "fdroid"
+    },
+    {
+      "slug": "klipino",
+      "name": "Klipino",
+      "category": "Productivity",
+      "tag": "Copy ki hui har cheez save — clipboard history offline, encrypted",
+      "description": "Klipino ek free open-source clipboard history manager hai: jo text ya photo copy karo, woh phone par hi save ho jata hai, baad mein search karke dobara paste kar sakte ho — kisi bhi keyboard ke saath. Pin, folders, Quick Settings tile aur widget milte hain. No ads, no telemetry, internet permission hi nahi, aur history AES-256 encryption se phone par hi rehti hai. GPL-3.0 licence, F-Droid par 26 December 2026 ko aaya.",
+      "link": "https://f-droid.org/packages/app.klipino/",
+      "iconUrl": "https://f-droid.org/repo/app.klipino/en-US/icon.png",
+      "limit": "Android 11 ya upar chahiye, app lagbhag 3.5 MB ka hai. Background mein copy record karne ke liye free Shizuku/Shizuku-Next helper wireless debugging se start karna padega — root nahi chahiye, lekin setup thoda technical hai aur kuch phones par restart ke baad helper dobara start karna pad sakta hai. Work profile supported nahi hai.",
+      "emoji": "📋",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Klipino ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "F-Droid se Klipino lagao, phir app ke setup guide se Shizuku-Next wireless debugging se start karo (root nahi lagega).",
+        "Kuch copy karo — woh history mein save ho jayega.",
+        "Quick Settings tile ya widget se purani copy search karke dobara paste karo."
+      ],
+      "source": "fdroid"
+    },
+    {
+      "slug": "mj-gallery",
+      "name": "MJ Gallery",
+      "category": "Gallery",
+      "tag": "Fast private gallery — photos phone se bahar nahi jaati",
+      "description": "MJ Gallery ek free open-source photo-video gallery hai jo hazaaron photos ke saath bhi fast rehti hai — Timeline, Albums, Folders, Memories, Search aur Trash ek tap par. Sabse badi baat: internet permission hi nahi hai, no ads, no tracking, photos device se bahar jaati hi nahi. Favorites, pinned albums aur lock ke peeche hide karna bhi milta hai. GPL-3.0 licence, F-Droid par 23 December 2026 ko aaya.",
+      "link": "https://f-droid.org/packages/com.mudlej.mjgallery/",
+      "iconUrl": "https://f-droid.org/repo/com.mudlej.mjgallery/en-US/icon.png",
+      "limit": "Android 11 ya upar chahiye, app lagbhag 6 MB ka hai aur sirf arm64 phones ke liye hai (zyadaatar naye phones). Ye naya app hai (1.x series), isliye Google Photos jaisi cloud backup ya AI search nahi milegi — sab kuch sirf phone par hai, backup khud rakhna padega. Interface abhi English/Arabic mein hai.",
+      "emoji": "🖼️",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se MJ Gallery ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "F-Droid se app lagao aur photos ki permission do.",
+        "Timeline/Albums mein apni photos dekho, pasandeeda ko favorite ya pin karo.",
+        "Private photos ko lock ke peeche hide karo — internet permission na hone se kuch bahar nahi jata."
+      ],
+      "source": "fdroid"
+    },
+    {
+      "slug": "geotag-camera",
+      "name": "GeoTag Camera",
+      "category": "Camera",
+      "tag": "Photo par location, address aur time ki stamp — GPS camera free",
+      "description": "GeoTag Camera ek free open-source GPS camera hai jo photo par location, address aur time ki stamp laga deta hai — field work, site visit, delivery proof ya sarkari kaam ki photo ke liye perfect. No ads, no tracking, no account. Photos gallery ke Pictures/GeoTagCamera folder mein save hoti hain aur har photo SHA-256 hash se sign hoti hai. GPL-3.0 licence, F-Droid par available hai.",
+      "link": "https://f-droid.org/packages/com.geotagcamera.geotagginglocationonphoto/",
+      "iconUrl": "https://f-droid.org/repo/com.geotagcamera.geotagginglocationonphoto/en-US/icon.png",
+      "limit": "Android 10 ya upar chahiye, app lagbhag 16 MB (arm64) ka hai. Location stamp ke liye GPS/location permission on rakhni padegi aur band kamre mein location galat ya slow aa sakti hai. Dhyan rahe: stamp wali photo share karne se tumhari exact location bhi share hoti hai — private jagah ki photo soch kar bhejo.",
+      "emoji": "📍",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se GeoTag Camera ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "F-Droid se app lagao aur camera + location permission do.",
+        "GPS lock hone ka wait karo, phir photo lo — location/address/time stamp ke saath save hogi.",
+        "In-app gallery mein din ke hisaab se photos dekho, maps mein kholo ya coordinates copy karo."
+      ],
+      "source": "fdroid"
+    },
+    {
+      "slug": "mewori",
+      "name": "Mewori",
+      "category": "Productivity",
+      "tag": "Planner, reminder aur diary ek app mein — sab offline, no account",
+      "description": "Mewori ek free open-source daily planner, reminder manager aur personal memory diary hai, sundar Material 3 design ke saath. Calendar, agenda notebook, habit tracking, mood diary, voice notes, stickers aur home-screen widgets — sab kuch phone par hi. No account, no ads, no cloud, no tracking, aur encrypted backup bhi milta hai. Apache-2.0 licence, F-Droid par available hai, sirf lagbhag 4 MB ka hai.",
+      "link": "https://f-droid.org/packages/com.tempestian.mewori/",
+      "iconUrl": "https://f-droid.org/repo/com.tempestian.mewori/en-US/icon.png",
+      "limit": "Android 8.0 ya upar chahiye. Ye abhi 0.6 series mein hai, matlab kuch bugs mil sakte hain — diary ka backup app ke andar se bana kar rakho. Cloud sync nahi hai, isliye phone kho gaya aur backup nahi liya to data gaya. Interface English/Turkish/German mein hai, Hindi abhi nahi.",
+      "emoji": "📓",
+      "dateAdded": "2026-12-29",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Mewori ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "F-Droid se app lagao aur apna pehla din ka plan banao.",
+        "Reminder/habit set karo aur home-screen widget lagao taaki roz dikhe.",
+        "Diary mein din ki yaadein likho aur time-time par encrypted backup le lo."
+      ],
+      "source": "fdroid"
+    },
     {
       "slug": "noice",
       "name": "Noice",
