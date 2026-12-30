@@ -1,0 +1,109 @@
+# PROPOSED workflow — ye file abhi live nahi hai.
+# Muse GitHub App ke paas workflows permission nahi hai, isliye ye
+# .github/workflows/auto-add-apps.yml mein connector se push nahi ho sakti.
+# Rohit ek baar GitHub par ye file wahan copy kar de (ya App ko workflows
+# permission de de), tab Issue se link daalne wala rasta chalu hoga.
+# Tab tak live workflow (roz 8 baje + apps-links.txt push) waise hi chal raha hai.
+name: Auto-add trending open-source apps
+
+# Roz subah 8:00 IST (02:30 UTC) khud chalta hai — kisi ki permission nahi lagti.
+# Links daalne ke tareeke (sab khud categorise + add ho jayenge):
+#  1. apps-links.txt mein link daal ke commit karo -> turant chalega
+#  2. GitHub Issue banao, title/body mein app link(s) -> turant chalega (sirf owner ka issue)
+#  3. Actions tab -> Run workflow -> links box mein link(s) daalo
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  push:
+    paths:
+      - 'apps-links.txt'
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      links:
+        description: 'App links (ek line mein ek, ya comma se alag)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-add-apps
+  cancel-in-progress: false
+
+jobs:
+  auto-add:
+    # Issue se sirf repo owner (Rohit) ke links chalenge — bahar wala spam nahi kar sakta
+    if: github.event_name != 'issues' || github.event.issue.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Guard — AdSense/ads.txt/verification metas safe hain?
+        run: |
+          grep -q 'ca-pub-2004047562046625' index.html
+          grep -q 'G-LV48S62J2P' index.html
+          grep -q 'GTM-WX9TS6T8' index.html
+          grep -q 'google-site-verification' index.html
+          grep -q 'p:domain_verify' index.html
+          grep -q 'pub-2004047562046625' ads.txt
+          echo "Guard OK"
+
+      - name: Issue / manual links queue mein daalo
+        if: github.event_name == 'issues' || inputs.links != ''
+        env:
+          ISSUE_TEXT: ${{ github.event.issue.title }} ${{ github.event.issue.body }}
+          INPUT_LINKS: ${{ inputs.links }}
+        run: |
+          printf '%s\n%s\n' "$ISSUE_TEXT" "$INPUT_LINKS" \
+            | grep -Eo 'https://(github\.com|f-droid\.org|play\.google\.com)/[^ )"<>]+' \
+            | sed 's/[.,;]*$//' >> apps-links.txt || true
+          echo "Queue ab:"; grep -v '^#' apps-links.txt | grep -v '^$' || true
+
+      - name: Naye trending apps dhoondo aur checks ke saath add karo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/auto-add-apps.js --max=5
+
+      - name: SEO pages + sitemap regenerate (sirf jab data badla ho)
+        run: |
+          if git diff --quiet -- data.js; then
+            echo "Aaj koi naya app nahi juda — SEO regenerate skip."
+          else
+            node tools/generate-seo.js
+          fi
+
+      - name: catalog.json regenerate (roz — trending Top 3 date se badalta hai)
+        run: node tools/generate-catalog.js
+
+      - name: Guard dobara + commit/push
+        run: |
+          grep -q 'ca-pub-2004047562046625' index.html
+          grep -q 'G-LV48S62J2P' index.html
+          grep -q 'GTM-WX9TS6T8' index.html
+          grep -q 'google-site-verification' index.html
+          grep -q 'p:domain_verify' index.html
+          grep -q 'pub-2004047562046625' ads.txt
+          if git diff --quiet; then
+            echo "Koi change nahi, commit skip."
+            exit 0
+          fi
+          git config user.name "techkadak-auto"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Auto-update: naye trending open-source apps ($(date -u +%F))"
+          git push
+
+      - name: Issue band karo report ke saath
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "Link queue process ho gaya ✅ Website khud update ho gayi hai. Report: tools/apps-links-report.md — jo link fail hua woh queue mein bacha hai, agli baar phir try hoga."
+          gh issue close ${{ github.event.issue.number }}

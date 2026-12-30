@@ -13,15 +13,23 @@ const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/
 const todayIST = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
 const RISKY = /\b(mod apk|cracked|premium unlocked|vanced|revanced|cheat|aimbot|spyware|stalker|keylogger|nsfw|porn)\b/i;
 const CATMAP = [
-  [/launcher|home screen/i, 'Launcher'], [/music|audio player|podcast/i, 'Music'], [/video player|media player/i, 'Video'],
-  [/photo|gallery|image editor|camera/i, 'Photo'], [/note|markdown|diary/i, 'Notes'], [/browser/i, 'Browser'],
-  [/keyboard/i, 'Keyboard'], [/weather/i, 'Weather'], [/fitness|health|workout/i, 'Health'], [/file manager/i, 'Files'],
-  [/password|authenticator|2fa|privacy|encryption/i, 'Privacy'], [/vpn|proxy|network/i, 'Network'],
-  [/\bai\b|artificial intelligence|llm|chatbot|agent/i, 'AI'], [/game/i, 'Games'], [/wallpaper/i, 'Wallpaper'],
-  [/email|mail client/i, 'Email'], [/rss|news reader/i, 'News'], [/pdf/i, 'PDF Tools'], [/map|navigation|gps/i, 'Maps'],
-  [/calendar|task|todo|reminder/i, 'Productivity'], [/download/i, 'Download'], [/store|app store/i, 'Store'],
+  [/app store|fdroid|f-droid|store client/i, 'Store'],
+  [/launcher|home screen/i, 'Launcher'], [/music|audio player|podcast|radio|lyrics/i, 'Music'],
+  [/video player|media player|youtube|streaming/i, 'Video'],
+  [/photo|gallery|image editor|camera|wallpaper/i, 'Photo'], [/note|markdown|diary|journal/i, 'Notes'],
+  [/browser/i, 'Browser'], [/keyboard/i, 'Keyboard'], [/weather/i, 'Weather'],
+  [/fitness|health|workout|step counter/i, 'Health'], [/file manager|file explorer/i, 'Files'],
+  [/password|authenticator|2fa|totp|privacy|encryption|vault/i, 'Privacy'],
+  [/vpn|proxy|network|dns|firewall/i, 'Network'],
+  [/\bai\b|artificial intelligence|llm|chatbot|agent/i, 'AI'], [/game|puzzle|chess|sudoku/i, 'Games'],
+  [/email|mail client/i, 'Email'], [/rss|news reader|feed reader/i, 'News'], [/pdf|document scanner/i, 'PDF Tools'],
+  [/map|navigation|gps|offline maps/i, 'Maps'], [/calendar|task|todo|reminder|habit/i, 'Productivity'],
+  [/download|downloader/i, 'Download'],
+  [/chat|messenger|messaging|matrix|xmpp/i, 'Chat'], [/dialer|phone app|contacts|sms/i, 'Phone'],
+  [/calculator|converter|unit/i, 'Tools'], [/terminal|code editor|developer/i, 'Developer'],
+  [/expense|budget|finance|money tracker/i, 'Finance'], [/book|ebook|reader|comic/i, 'Reading'],
 ];
-const EMOJI = { AI: '🤖', Launcher: '🏠', Music: '🎵', Video: '🎬', Photo: '🖼️', Notes: '📝', Browser: '🌐', Keyboard: '⌨️', Weather: '🌦️', Health: '💪', Files: '🗂️', Privacy: '🔐', Network: '🌐', Games: '🎮', Wallpaper: '🖼️', Email: '✉️', News: '📰', 'PDF Tools': '📄', Maps: '🗺️', Productivity: '✅', Download: '⬇️', Store: '🛍️', Tools: '🛠️' };
+const EMOJI = { AI: '🤖', Launcher: '🏠', Music: '🎵', Video: '🎬', Photo: '🖼️', Notes: '📝', Browser: '🌐', Keyboard: '⌨️', Weather: '🌦️', Health: '💪', Files: '🗂️', Privacy: '🔐', Network: '🌐', Games: '🎮', Wallpaper: '🖼️', Email: '✉️', News: '📰', 'PDF Tools': '📄', Maps: '🗺️', Productivity: '✅', Download: '⬇️', Store: '🛍️', Tools: '🛠️', Chat: '💬', Phone: '📞', Developer: '💻', Finance: '💰', Reading: '📚' };
 
 async function iconLive(url) {
   try {
@@ -64,8 +72,8 @@ async function findGithubIcon(full, branch) {
   return (await iconLive(url)) ? url : null;
 }
 
-function makeEntry({ name, descEn, link, icon, source }) {
-  const hay = name + ' ' + descEn;
+function makeEntry({ name, descEn, link, icon, source, topics = [] }) {
+  const hay = name + ' ' + descEn + ' ' + topics.join(' ');
   const cat = (CATMAP.find(([re]) => re.test(hay)) || [null, 'Tools'])[1];
   const clean = descEn.replace(/\s+/g, ' ').trim().slice(0, 220);
   return {
@@ -96,7 +104,7 @@ async function fromGithub(url) {
   const icon = await findGithubIcon(full, repo.default_branch);
   if (!icon) return { error: 'real icon nahi mila — guess nahi kiya' };
   const name = repo.name.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).trim();
-  return { entry: makeEntry({ name, descEn: repo.description, link: `https://github.com/${full}/releases/latest`, icon, source: 'GitHub' }), repo: full };
+  return { entry: makeEntry({ name, descEn: repo.description, link: `https://github.com/${full}/releases/latest`, icon, source: 'GitHub', topics: repo.topics || [] }), repo: full };
 }
 async function fromFdroid(url) {
   const m = url.match(/f-droid\.org\/(?:[a-z-]+\/)?packages\/([\w.]+)/i);
@@ -104,10 +112,23 @@ async function fromFdroid(url) {
   const id = m[1].replace(/\/$/, '');
   const data = await api(`https://f-droid.org/api/v1/packages/${id}`);
   if (!data || !data.packageName) return { error: 'F-Droid par package nahi mila' };
-  const icon = `https://f-droid.org/repo/${id}/en-US/icon.png`;
+  // Asli naam/description/icon F-Droid page ke og tags se (package-id se guess nahi)
+  let name = '', desc = '', icon = `https://f-droid.org/repo/${id}/en-US/icon.png`;
+  try {
+    const r = await fetch(`https://f-droid.org/en/packages/${id}/`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (r.ok) {
+      const html = await r.text();
+      const og = p => (html.match(new RegExp(`<meta property="og:${p}" content="([^"]+)"`)) || [])[1] || '';
+      name = og('title').replace(/\s*\|\s*F-Droid.*$/i, '').trim();
+      desc = og('description').trim();
+      if (og('image')) icon = og('image');
+    }
+  } catch {}
+  if (!name) name = id.split('.').pop().replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  if (!desc) desc = `Free open-source Android app on F-Droid (${id}).`;
+  if (RISKY.test(name + ' ' + desc)) return { error: 'risky type (mod/cracked)' };
   if (!(await iconLive(icon))) return { error: 'real icon nahi mila — guess nahi kiya' };
-  const name = id.split('.').pop().replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-  return { entry: makeEntry({ name, descEn: `Free open-source Android app on F-Droid (${id}).`, link: `https://f-droid.org/packages/${id}`, icon, source: 'F-Droid' }) };
+  return { entry: makeEntry({ name, descEn: desc, link: `https://f-droid.org/packages/${id}`, icon, source: 'F-Droid' }) };
 }
 async function fromPlay(url) {
   const m = url.match(/play\.google\.com\/store\/apps\/details\?id=([\w.]+)/i);
@@ -139,12 +160,12 @@ async function fromPlay(url) {
   const haveRepo = new Set(existing.map(a => { const m = (a.link || '').match(/github\.com\/([^/]+)\/([^/]+)/i); return m ? `${m[1]}/${m[2]}`.toLowerCase() : ''; }).filter(Boolean));
   const haveLink = new Set(existing.map(a => (a.link || '').toLowerCase().replace(/\/$/, '')));
 
-  const added = [], report = [`# Link Queue Report — ${todayIST}`, ''];
+  const added = [], done = new Set(), report = [`# Link Queue Report — ${todayIST}`, ''];
   for (const link of links) {
     const norm = link.toLowerCase().replace(/\/$/, '');
     const repoM = link.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
     if (haveLink.has(norm) || (repoM && haveRepo.has(`${repoM[1]}/${repoM[2].replace(/\.git$/, '')}`.toLowerCase()))) {
-      report.push(`- SKIP (pehle se catalog mein hai): ${link}`); continue;
+      report.push(`- SKIP (pehle se catalog mein hai): ${link}`); done.add(link); continue;
     }
     let res;
     if (/github\.com/i.test(link)) res = await fromGithub(link);
@@ -154,13 +175,20 @@ async function fromPlay(url) {
     if (res.error) { report.push(`- SKIP (${res.error}): ${link}`); continue; }
     const e = res.entry;
     if (haveSlug.has(e.slug) || haveName.has(e.name.toLowerCase().replace(/[^a-z0-9]/g, ''))) {
-      report.push(`- SKIP (duplicate naam/slug ${e.name}): ${link}`); continue;
+      report.push(`- SKIP (duplicate naam/slug ${e.name}): ${link}`); done.add(link); continue;
     }
-    added.push(e); haveSlug.add(e.slug);
+    added.push(e); haveSlug.add(e.slug); done.add(link);
     report.push(`- ADD: ${e.name} (${e.cat}) — ${link}`);
     console.log(`QUEUE ADD: ${e.name}`);
   }
   fs.writeFileSync(path.join(__dirname, 'apps-links-report.md'), report.join('\n') + '\n');
+  // Queue khud saaf: add/duplicate link hat jaye, fail wala agli baar ke liye bache
+  if (done.size) {
+    const kept = fs.readFileSync(queueFile, 'utf8').split('\n')
+      .filter(l => !done.has(l.trim()));
+    fs.writeFileSync(queueFile, kept.join('\n').replace(/\n{3,}/g, '\n\n'));
+    console.log(`Queue saaf: ${done.size} link hataye, ${links.length - done.size} bache.`);
+  }
   if (!added.length) { console.log(`Link queue: koi naya app nahi juda (${links.length} link check hue). Report: tools/apps-links-report.md`); return; }
   let src = fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8');
   if (!src.includes('window.TK_APPS=[')) { console.error('data.js format samajh nahi aaya — ruk gaya.'); process.exit(2); }

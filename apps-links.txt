@@ -1,7 +1,9 @@
 # Tech Kadak — App Link Queue
-# Yahan sirf app ka official link ek line mein daal do. Bas itna hi karna hai.
-# System khud: naam, real icon, category, Hinglish detail, limit, website page
-# aur KadakStore catalog update kar dega. Duplicate link dobara nahi judega.
+# Bas app ka official link ek line mein daal do. Bas itna hi karna hai.
+# Website khud: naam, real icon, category, Hinglish detail, limit, guide,
+# SEO page, sitemap aur KadakStore catalog update kar degi.
+# Duplicate/mod/cracked/dead link khud skip ho jayega (report: tools/apps-links-report.md).
+# Add/duplicate link queue se khud hat jayega, fail wala agli baar ke liye bachega.
 # Chalega: GitHub repo link, F-Droid link, Play Store link.
 # Example:
 # https://github.com/owner/repo
