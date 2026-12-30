@@ -11,24 +11,28 @@ const CAT_ICON={'All Apps':'📱',Tools:'🔧',AI:'🤖','AI Tools':'🤖',Gamin
 const catIcon=c=>CAT_ICON[c]||'📦';
 function iconHTML(a){const ic=safeUrl(a.icon,1);return ic?`<img class="app-ic" src="${esc(ic)}" alt="${esc(a.name)} icon" loading="lazy" decoding="async" data-e="${esc(a.emoji||'📱')}" onerror="var s=document.createElement('span');s.className='app-ic emoji';s.textContent=this.dataset.e;this.replaceWith(s)">`:`<span class="app-ic emoji">${esc(a.emoji||'📱')}</span>`}
 function host(a){try{return new URL(a.link).hostname.replace('www.','')}catch(e){return ''}}
+function srcLabel(a){try{const h=new URL(a.link).hostname;if(h.includes('github'))return'GitHub';if(h.includes('f-droid'))return'F-Droid';return h.replace('www.','')}catch(e){return'Official'}}
+const KS_BANNER=`<section class="ks-install" aria-label="KadakStore app install"><img src="logo-small.jpg" alt="KadakStore app"><div><h2>📱 KadakStore App Install Karo</h2><p>Saare apps ek app mein · v3.23.0 · 211 MB · bilkul FREE</p></div><a class="ks-btn" href="https://github.com/techkadak/kadakstore-oss/releases/latest" target="_blank" rel="noopener">INSTALL</a></section>`;
 function srcName(a){try{const u=new URL(a.link);const p=u.pathname.split('/').filter(Boolean);return u.hostname.includes('github')&&p[0]?p[0]:u.hostname.replace('www.','')}catch(e){return 'Official'}}
-function card(a){
+function card(a,rank){
  const isNew=a.date===latestDate;
- return `<article class="card list-card">
+ return `<article class="card list-card">${rank?`<span class="rank">${rank}</span>`:''}
  <a class="card-main" href="#/app/${esc(a.slug)}">${iconHTML(a)}<span class="card-text">
  <span class="name-row"><b>${esc(a.name)}</b>${isNew?'<em class="pill-new">NEW</em>':''}</span>
+ <span class="meta-line">${esc(a.cat)} · ${esc(srcLabel(a))}${a.date?' · '+esc(a.date):''}</span>
  <span class="tag">${esc(a.tag||a.desc||'')}</span>
- <span class="meta-line">✓ FREE · ${esc(a.cat)} · ${esc(srcName(a))}${a.date?' · '+esc(a.date):''}</span>
  </span></a>
  <span class="card-side"><button class="fav ${favs.has(a.slug)?'on':''}" data-fav="${esc(a.slug)}" aria-label="Wishlist">${favs.has(a.slug)?'♥':'♡'}</button>
- ${safeUrl(a.link)?`<a class="dl-circle" href="#/download/${esc(a.slug)}" aria-label="${esc(a.name)} download">⬇</a>`:'<span class="dl-circle off">…</span>'}</span></article>`;
+ ${safeUrl(a.link)?`<a class="dl-circle" href="#/download/${esc(a.slug)}" aria-label="${esc(a.name)} download">GET</a>`:'<span class="dl-circle off">…</span>'}</span></article>`;
 }
-function pickCard(a){
- const isNew=a.date===latestDate;
- return `<article class="card pick-card">${isNew?'<span class="newbadge">👑 NEW</span>':''}
- <a class="pick-main" href="#/app/${esc(a.slug)}">${iconHTML(a)}<b>${esc(a.name)}</b><small>${esc(a.cat)} · ✓ FREE</small></a>
- <div class="foot">${safeUrl(a.link)?`<a class="install" href="#/download/${esc(a.slug)}">⬇ Download</a>`:'<span class="install off">Link jald</span>'}
+function pickCard(a,rank){return card(a,rank)}
+function bigCard(a){
+ return `<article class="big-card"><a class="big-main" href="#/app/${esc(a.slug)}">${iconHTML(a)}<b>${esc(a.name)}</b><small class="big-tag">${esc(a.tag||a.cat)}</small><small class="meta-line">${esc(a.cat)} · ${esc(srcLabel(a))}${a.date?' · '+esc(a.date):''}</small></a>
+ <div class="big-foot">${safeUrl(a.link)?`<a class="install" href="#/download/${esc(a.slug)}">⬇ Download</a>`:'<span class="install off">Link jald</span>'}
  <button class="fav ${favs.has(a.slug)?'on':''}" data-fav="${esc(a.slug)}" aria-label="Wishlist">${favs.has(a.slug)?'♥':'♡'}</button></div></article>`;
+}
+function arrivalCard(a){
+ return `<a class="arrival-card" href="#/app/${esc(a.slug)}">${iconHTML(a)}<b>${esc(a.name)}</b></a>`;
 }
 function bind(root){root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openApp(b.dataset.open));
  root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash='#/app/'+encodeURIComponent(b.dataset.go)});
@@ -37,8 +41,9 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 /* categories */
 const cats=['All Apps',...[...new Set(apps.map(a=>a.cat))].sort((x,y)=>apps.filter(a=>a.cat===y).length-apps.filter(a=>a.cat===x).length)];
 function renderCats(){
- $('#catTiles').innerHTML=cats.slice(0,14).map(c=>`<a class="tile ${c===cat?'on':''}" href="${c==='All Apps'?'#/apps':'#/category/'+catSlug(c)}"><span>${catIcon(c)}</span>${esc(c)}<br><small>${c==='All Apps'?apps.length:apps.filter(a=>a.cat===c).length} apps</small></a>`).join('');
- $('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${esc(c)}">${catIcon(c)} ${esc(c)}</button>`).join('');
+ $('#catTiles').innerHTML=cats.slice(1,7).map(c=>`<a class="tile" href="#/category/${catSlug(c)}"><span>${catIcon(c)}</span>${esc(c)}<small>${apps.filter(a=>a.cat===c).length} free apps</small></a>`).join('');
+ const cp=$('#catPatti');if(cp)cp.innerHTML=cats.slice(0,14).map(c=>`<a class="${c==='All Apps'?'on':''}" href="${c==='All Apps'?'#/apps':'#/category/'+catSlug(c)}">${c==='All Apps'?'All':esc(c)} <b>${c==='All Apps'?apps.length:apps.filter(a=>a.cat===c).length}</b></a>`).join('');
+ $('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${esc(c)}">${c==='All Apps'?'All':esc(c)} <b>${c==='All Apps'?apps.length:apps.filter(a=>a.cat===c).length}</b></button>`).join('');
  $$('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;shown=24;renderCats();renderApps();$('#apps').scrollIntoView({behavior:'smooth'})});
 }
 function filtered(){
@@ -56,11 +61,11 @@ function renderApps(){
 }
 function renderRows(){
  const latest=(LATEST.apps||[]).map(s=>apps.find(a=>a.slug===s)).filter(Boolean);
- $('#latestGrid').innerHTML=latest.map(pickCard).join('');bind($('#latestGrid'));
- if(LATEST.title)$('#latestMeta').textContent=`"${LATEST.title}" · ${LATEST.date||''} · Reel ke apps seedha yahin se download karo ↓`;
+ $('#latestGrid').innerHTML=latest.map(a=>card(a)).join('');bind($('#latestGrid'));
+ if(LATEST.title){const rt=$('#reelTitle');if(rt)rt.textContent=LATEST.title;const lm=$('#latestMeta');if(lm)lm.textContent=`${LATEST.date||''} · Reel ke apps seedha yahin se download karo ↓`}
  if(safeUrl(LATEST.url))$('#latestPostLink').href=LATEST.url;
  const today=[...apps].filter(a=>a.cat!=='Tech Kadak').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,10);
- $('#todayGrid').innerHTML=today.map(pickCard).join('');bind($('#todayGrid'));
+ $('#todayGrid').innerHTML=today.map(arrivalCard).join('');
  const own=apps.filter(a=>a.cat==='Tech Kadak');
  $('#ownGrid').innerHTML=own.map(card).join('');bind($('#ownGrid'));
  const favList=apps.filter(a=>favs.has(a.slug));
@@ -110,9 +115,9 @@ function syncTheme(){let t=document.documentElement.dataset.theme;if(!THEMES.inc
 $('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||'winter';const next=THEMES[(THEMES.indexOf(cur)+1)%THEMES.length];document.documentElement.dataset.theme=next;localStorage.setItem('tk-theme',JSON.stringify(next));syncTheme();toast(next==='winter'?'❄️ Winter Frozen mode':next==='light'?'☀️ Light mode':next==='premium'?'💎 Premium Glass mode':'🌙 Dark Liquid Glass');startSnow()};
 syncTheme();
 /* misc */
-$('#statApps').textContent=apps.length;$('#statCats').textContent=cats.length-1;$('#year').textContent=new Date().getFullYear();
+$('#statApps').textContent=apps.length;$('#statCats').textContent=cats.length-1;const hc=$('#heroCount');if(hc)hc.textContent=apps.length;const sc=$('#searchCount');if(sc)sc.textContent=apps.length+' FREE';$('#year').textContent=new Date().getFullYear();
 /* App count catalog.json se dynamic — auto-add ke baad homepage count purana na ho */
-fetch('catalog.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{const n=c&&(c.totalApps||(c.apps&&c.apps.length));if(n){$('#statApps').textContent=n;const l=$('#allAppsLink');if(l)l.textContent=`Saare ${n} Apps →`}}).catch(()=>{});
+fetch('catalog.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{const n=c&&(c.totalApps||(c.apps&&c.apps.length));if(n){$('#statApps').textContent=n;const hc=$('#heroCount');if(hc)hc.textContent=n;const sc=$('#searchCount');if(sc)sc.textContent=n+' FREE';const l=$('#allAppsLink');if(l)l.textContent=`Saare ${n} Apps →`}}).catch(()=>{});
 const toTop=$('#toTop');addEventListener('scroll',()=>toTop.classList.toggle('on',scrollY>700),{passive:true});
 toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $$('.dock a').forEach(a=>a.onclick=()=>{$$('.dock a').forEach(x=>x.classList.remove('on'));a.classList.add('on')});
@@ -133,12 +138,12 @@ const BLOG=[...(window.TK_NEWS||[]).map((n,i)=>({slug:'news-'+i,title:'📰 '+n.
 function trendingList(n=15){return [...apps].sort((a,b)=>((clicks[b.slug]||0)-(clicks[a.slug]||0))||(b.date||'').localeCompare(a.date||'')).slice(0,n)}
 function crumbs(items){return `<nav class="crumbs">${items.map((x,i)=>i<items.length-1?`<a href="${esc(x[1])}">${esc(x[0])}</a> › `:`<span>${esc(x[0])}</span>`).join('')}</nav>`}
 function listPage(title,sub,list,crumb){
- return `${crumbs(crumb)}<div class="sec-head"><div><h2>${title}</h2><p>${esc(sub)} · ${list.length} apps</p></div></div>
+ return `${crumbs(crumb)}${KS_BANNER}<div class="sec-head" style="margin-top:18px"><div><h2>${title}</h2><p>${esc(sub)} · ${list.length} apps</p></div></div>
  <div class="grid">${list.map(card).join('')||'<div class="empty">😕 Yahan abhi kuch nahi hai.</div>'}</div>`;
 }
 function detailPage(a){
  recent=[a.slug,...recent.filter(s=>s!==a.slug)].slice(0,10);lsSet('tk-recent',recent);
- const rel=apps.filter(x=>x.cat===a.cat&&x.slug!==a.slug).slice(0,8);
+ const rel=apps.filter(x=>x.cat===a.cat&&x.slug!==a.slug).slice(0,6);
  const src=host(a)||'Official source';
  document.title=`${a.name} — Free Download | Tech Kadak`;
  return `<div class="d-topbar"><button class="icon-btn" onclick="history.back()" aria-label="Back">←</button>
@@ -146,21 +151,14 @@ function detailPage(a){
  <button class="icon-btn fav ${favs.has(a.slug)?'on':''}" data-fav="${esc(a.slug)}" aria-label="Wishlist">${favs.has(a.slug)?'♥':'♡'}</button></span></div>
  ${crumbs([['Home','#/'],['Apps','#/apps'],[a.cat,'#/category/'+catSlug(a.cat)],[a.name]])}
  <section class="detail"><div class="d-head">${iconHTML(a)}<div style="min-width:0"><h1>${esc(a.name)}</h1>
- <div class="cat">${esc(srcName(a))} · official source</div>
- <div class="d-chips"><a class="chip" href="#/category/${catSlug(a.cat)}">${catIcon(a.cat)} ${esc(a.cat)}</a>${a.date===latestDate?'<span class="chip pick">👑 Today\'s Pick</span>':''}<span class="chip">✓ FREE</span></div>
+ <div class="cat">${esc(a.cat)} · ${esc(srcLabel(a))}${a.date?' · '+esc(a.date):''}</div>
+ <div class="d-chips"><span class="chip">✓ FREE</span><span class="chip">Official Link</span><span class="chip">No Mod</span>${a.date===latestDate?'<span class="chip">🆕 Naya</span>':''}</div>
  </div></div>
- <div class="d-stats">
- <div><b>₹0</b><small>Free App</small></div>
- <div><b>${a.date?esc(a.date.slice(8,10)+'/'+a.date.slice(5,7)+'/'+a.date.slice(2,4)):'—'}</b><small>Added on Tech Kadak</small></div>
- <div><b>${esc(src.replace(/\.com$/,''))}</b><small>Official Source</small></div>
- <div><b>${clicks[a.slug]||0}</b><small>Downloads (is device)</small></div>
- </div>
- <div class="d-actions">${safeUrl(a.link)?`<a class="btn dl-big" href="#/download/${esc(a.slug)}">⬇ DOWNLOAD LATEST VERSION</a>`:'<span class="btn ghost">Download link jald aa raha hai</span>'}</div>
- <p class="note" style="text-align:center">Latest version official source (${esc(src)}) par milega · koi fake button nahi</p>
- <h3>About this app</h3><p><b>${esc(a.tag||'')}</b></p>
- <details class="readmore"><summary>Read More</summary><p>${esc(a.desc||'')}</p>
- ${a.limit?`<div class="limit">⚠️ <b>Limit:</b> ${esc(a.limit)}</div>`:''}
- ${a.guide?.length?`<h3>📖 Kaise use karein</h3><ol>${a.guide.map(g=>`<li>${esc(g)}</li>`).join('')}</ol>`:''}</details>
+ <div class="d-actions">${safeUrl(a.link)?`<a class="btn dl-big" href="#/download/${esc(a.slug)}">⬇ DOWNLOAD — Official ${esc(srcLabel(a))} Se</a>`:'<span class="btn ghost">Download link jald aa raha hai</span>'}</div>
+ <div class="d-actions"><button class="btn ghost" style="flex:1" data-fav="${esc(a.slug)}">${favs.has(a.slug)?'♥ Wishlist Mein Hai':'♡ Wishlist Mein Daalo'}</button></div>
+ <div class="box"><h3>Ye app kya karta hai?</h3><p><b>${esc(a.tag||'')}</b></p><p>${esc(a.desc||'')}</p></div>
+ ${a.guide?.length?`<div class="box"><h3>📖 Hinglish Guide — Step by Step</h3><ol>${a.guide.map(g=>`<li>${esc(g)}</li>`).join('')}</ol></div>`:''}
+ ${a.limit?`<div class="box limit-box"><h3>⚠️ Sach Sun Lo — Limit</h3><p>${esc(a.limit)}</p></div>`:''}
  <h3>ℹ️ App Information</h3><table class="info">
  <tr><td>App Name</td><td>${esc(a.name)}</td></tr>
  <tr><td>Category</td><td>${esc(a.cat)}</td></tr>
@@ -169,12 +167,12 @@ function detailPage(a){
  <tr><td>Download Source</td><td>${esc(src)} (official)</td></tr>
  </table>
  <p class="note">Version, size aur rating ki jaankari official source par hai — yahan fake stats nahi dikhate.</p>
- <div class="d-actions"><button class="btn ghost" data-fav="${esc(a.slug)}">${favs.has(a.slug)?'♥ Wishlist mein hai':'♡ Wishlist'}</button>
- <button class="btn ghost" id="dShare2">↗ Share</button>
+ <div class="d-actions"><button class="btn ghost" id="dShare2">↗ Share</button>
  <a class="btn ghost" href="apps/${esc(a.slug)}.html">🔗 App Page</a>
  ${safeUrl(a.link)?`<a class="btn ghost" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener">🌐 Official Website</a>`:''}</div>
  </section>
- ${rel.length?`<section><div class="sec-head"><div><h2>🔗 Similar Apps</h2><p>${esc(a.cat)} category se</p></div></div><div class="grid">${rel.map(card).join('')}</div></section>`:''}`;
+ ${KS_BANNER}
+ ${rel.length?`<section><div class="sec-head"><div><h2>Isi Category Ke Apps</h2><p>${esc(a.cat)} category se</p></div><a class="viewall" href="#/category/${catSlug(a.cat)}">Saare →</a></div><div class="grid">${rel.map(x=>card(x)).join('')}</div></section>`:''}`;
 }
 function downloadPage(a){
  const src=host(a)||'official source';
@@ -213,7 +211,7 @@ function aiToolsPage(){if(!window.TK_AI_TOOLS){const sc=document.createElement('
 function route(){
  const h=location.hash||'#/';
  const seg=h.startsWith('#/')?h.slice(2).split(/[/?]/)[0]:h.slice(1);
- const navH='#/'+({app:'apps',download:'apps',category:'categories',search:'apps',games:'games','ai-tools':'ai-tools',profile:'profile',wishlist:'profile',top:'trending',latest:'',kadakstore:'apps',topdl:'trending',trending:'trending'}[seg]??seg);
+ const navH='#/'+({app:'apps',download:'apps',category:'categories',search:'apps',games:'games','ai-tools':'ai-tools',profile:'profile',wishlist:'wishlist',downloads:'downloads',games:'games',top:'trending',latest:'',kadakstore:'apps',topdl:'trending',trending:'trending'}[seg]??seg);
  $$('.topnav a,.dock a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===navH||(navH==='#/'&&a.getAttribute('href')==='#/')));
  const rv=$('#routeView'),home=document.querySelector('main');
  const showHome=(anchor)=>{rv.style.display='none';home.style.display='';document.title='TECH KADAK — Kadak Store | Free Apps, Guides aur Tech News | Rohit Saini';
@@ -224,12 +222,23 @@ function route(){
  const page=(html,title)=>{home.style.display='none';rv.style.display='';rv.innerHTML=html;document.title=title||'TECH KADAK — Kadak Store | Free Apps, Guides aur Tech News | Rohit Saini';bind(rv);scrollTo({top:0})};
  if(!parts.length)return showHome('');
  const r=parts[0];let arg=parts[1];try{arg=decodeURIComponent(arg||'')}catch(e){}
- if(r==='apps'){const c0=params.get('cat')||'All Apps';const list=apps.filter(a=>c0==='All Apps'||a.cat===c0).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-   return page(`<div class="d-topbar"><button class="icon-btn" onclick="history.back()" aria-label="Back">←</button><h1 class="page-title">Apps</h1><a class="icon-btn" href="#/search" aria-label="Search">🔍</a></div>
-   <div class="chips">${cats.slice(0,16).map(c=>`<a class="chip ${c===c0?'on':''}" href="#/apps${c==='All Apps'?'':'?cat='+encodeURIComponent(c)}">${esc(c)}</a>`).join('')}</div>
-   <div class="sec-head"><div><h2>All Apps (${list.length})</h2><p>${esc(c0)} · Sort: Latest</p></div></div>
-   <div class="grid">${list.slice(0,80).map(card).join('')}</div>
-   ${list.length>80?'<p class="note" style="text-align:center;margin-top:16px">Aur apps ke liye category ya search use karo 🔍</p>':''}`,'All Apps | Tech Kadak')}
+ if(r==='apps'){const c0=params.get('cat')||'All Apps';const sort0=params.get('sort')||'new';
+   let list=apps.filter(a=>c0==='All Apps'||a.cat===c0);
+   if(sort0==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
+   else if(sort0==='trending')list=trendingList(apps.length).filter(a=>c0==='All Apps'||a.cat===c0);
+   else list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+   const tab=(v,label)=>`<a class="tab ${sort0===v?'on':''}" href="#/apps?sort=${v}${c0==='All Apps'?'':'&cat='+encodeURIComponent(c0)}">${label}</a>`;
+   page(`<div class="d-topbar"><button class="icon-btn" onclick="history.back()" aria-label="Back">←</button><h1 class="page-title">Apps</h1><a class="icon-btn" href="#/search" aria-label="Search">🔍</a></div>
+   ${KS_BANNER}
+   <div class="tabs">${tab('new','🆕 Naye')}${tab('trending','🔥 Trending')}${tab('az','A–Z')}</div>
+   <div class="chips" style="margin-top:10px">${cats.slice(0,16).map(c=>`<a class="chip ${c===c0?'on':''}" href="#/apps?sort=${sort0}${c==='All Apps'?'':'&cat='+encodeURIComponent(c)}">${c==='All Apps'?'All':esc(c)} <b>${c==='All Apps'?apps.length:apps.filter(a=>a.cat===c).length}</b></a>`).join('')}</div>
+   <div class="sec-head"><div><h2>Saare ${list.length} Apps</h2><p>${esc(c0)} · ${sort0==='az'?'A–Z':sort0==='trending'?'Trending pehle':'Naye pehle'}</p></div><a class="viewall" href="#/wishlist">Wishlist ♡</a></div>
+   <div class="grid" id="appsRouteGrid">${list.slice(0,60).map(a=>card(a)).join('')}</div>
+   ${list.length>60?`<button class="btn ghost more" id="appsMoreBtn">Aur Apps Dikhao ↓ (${list.length-60} bache)</button>`:''}`,'All Apps | Tech Kadak');
+   let shownApps=60;const mb=$('#appsMoreBtn');
+   if(mb)mb.onclick=()=>{const g=$('#appsRouteGrid');g.insertAdjacentHTML('beforeend',list.slice(shownApps,shownApps+60).map(a=>card(a)).join(''));shownApps+=60;bind(g);
+     if(shownApps>=list.length)mb.style.display='none';else mb.textContent=`Aur Apps Dikhao ↓ (${list.length-shownApps} bache)`};
+   return}
  if(r==='categories')return showHome('categories');
  if(r==='today')return showHome('today');
  if(r==='about')return showHome('about');
@@ -258,6 +267,9 @@ function route(){
    return page(`${crumbs([['Home','#/'],['Wishlist']])}<div class="sec-head"><div><h2>❤️ Meri Wishlist</h2><p>${favList.length} saved apps · is device par save hote hain</p></div></div>
    <div class="grid">${favList.map(card).join('')||'<div class="empty">Wishlist khaali hai. Kisi app par ♡ dabao.</div>'}</div>
    ${dlHist.length?`<section><div class="sec-head"><div><h2>⬇️ Download History (is device)</h2></div></div><div class="grid">${[...new Set(dlHist.map(d=>d.slug))].map(bySlug).filter(Boolean).map(card).join('')}</div></section>`:''}`)}
+ if(r==='downloads'){const dl=[...new Set(dlHist.map(d=>d.slug))].map(bySlug).filter(Boolean);
+   return page(`${crumbs([['Home','#/'],['Downloads']])}${KS_BANNER}<div class="sec-head" style="margin-top:18px"><div><h2>⬇️ Mere Downloads</h2><p>${dl.length?dl.length+' apps is device se download kiye':'Abhi is device par koi download nahi — trending apps dekho'}</p></div></div>
+   <div class="grid">${(dl.length?dl:trendingList(10)).map(a=>card(a)).join('')}</div>`,'Downloads | Tech Kadak')}
  if(r==='blog'&&!arg)return page(`${crumbs([['Home','#/'],['Blog']])}<div class="sec-head"><div><h2>📰 Blog & App News</h2></div></div><div class="grid">${BLOG.map(blogCard).join('')}</div>`);
  if(r==='blog'){const b=BLOG.find(x=>x.slug===arg);return page(b?`${crumbs([['Home','#/'],['Blog','#/blog'],[b.title]])}<section class="detail"><h1>${esc(b.title)}</h1><p class="cat">📅 ${esc(b.date)} · Rohit Saini, Founder Tech Kadak</p><p>${esc(b.body)}</p><div class="d-actions"><a class="btn" href="#/apps">Apps Dekho →</a><a class="btn ghost" href="#/blog">← Saare Posts</a></div></section>`:listPage('😕 Post nahi mila','',[],[['Home','#/'],['404']]),b?b.title+' | Tech Kadak':undefined)}
  return page(listPage('😕 404 — Page nahi mila','Home se shuru karo',[],[['Home','#/'],['404']]));
@@ -265,11 +277,11 @@ function route(){
 /* home extra rows + blog */
 const _renderRows=renderRows;
 renderRows=function(){_renderRows();
- const tg=$('#trendGrid');if(tg){tg.innerHTML=trendingList(12).map(card).join('');bind(tg)}
- const tp=$('#topGrid');if(tp){const t=trendingList(12).filter(a=>clicks[a.slug]);tp.innerHTML=(t.length?t:trendingList(10)).map(card).join('');bind(tp);
+ const tg=$('#trendGrid');if(tg){tg.innerHTML=trendingList(6).map(bigCard).join('');bind(tg)}
+ const tp=$('#topGrid');if(tp){const t=trendingList(12).filter(a=>clicks[a.slug]);tp.innerHTML=(t.length?t:trendingList(6)).slice(0,6).map((a,i)=>card(a,i+1)).join('');bind(tp);
    if(!t.length)$('#topMeta').textContent='Abhi clicks nahi — trending picks dikha rahe hain'}
  const rg=$('#recentGrid');if(rg){const rl=recent.map(bySlug).filter(Boolean);$('#recentSec').style.display=rl.length?'':'none';rg.innerHTML=rl.map(card).join('');bind(rg)}
- const bg=$('#blogGrid');if(bg)bg.innerHTML=BLOG.map(blogCard).join('');
+ const bg=$('#blogGrid');if(bg)bg.innerHTML=BLOG.slice(0,4).map(blogCard).join('');
 };
 renderAll();route();
 addEventListener('hashchange',route);
@@ -278,7 +290,7 @@ document.addEventListener('click',e=>{const sh=e.target.closest('#dShare,#dShare
 
 /* winter ticker + snowfall */
 (function(){
- const heads=['👑 <b>Rohit Saini</b> — Founder, Tech Kadak','❄️ Winter Update aa gaya hai!','📱 Roz naye free open-source apps','⬇️ Har app ka official download link yahi','🤖 AI Tools tab live hai','🎮 Free games bhi milenge','📰 Blog mein Hinglish guides roz','⭐ Editor Picks check karo','🔥 Trending apps dekho','💚 Koi mod/cracked app nahi, sab safe','📸 Instagram @techkadak par roz reel','✈️ Telegram par daily apps','👑 Kadak Store app bhi download karo','🆕 Aaj ke naye apps neeche dekho'];
+ const heads=['👑 <b>Rohit Saini</b> — Founder, Tech Kadak','🆕 New Arrivals roz judte hain','📱 Roz naye free open-source apps','⬇️ Har app ka official download link yahi','🤖 AI Tools tab live hai','🎮 Free games bhi milenge','📰 Blog mein Hinglish guides roz','⭐ Editor Picks check karo','🔥 Trending apps dekho','💚 Koi mod/cracked app nahi, sab safe','📸 Instagram @techkadak par roz reel','✈️ Telegram par daily apps','👑 Kadak Store app bhi download karo','🆕 Aaj ke naye apps neeche dekho'];
  const tr=document.getElementById('tickerTrack');
  if(tr){const html=heads.map(h=>`<span>${h}</span>`).join('<span>❄️</span>');tr.innerHTML=html+'<span>❄️</span>'+html+'<span>❄️</span>'}
 })();

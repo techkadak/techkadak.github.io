@@ -31,7 +31,7 @@ const html=`<!DOCTYPE html>
 <link rel="icon" href="/logo.jpg" type="image/jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>html{background:#050705}html[data-theme="light"]{background:#f3f7ee}html[data-theme="premium"]{background:#120826}</style><script>try{var t=JSON.parse(localStorage.getItem("tk-theme")||'"dark"');if(["dark","light","premium"].indexOf(t)<0)t="dark";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/seo.css?v=3">
+<link rel="stylesheet" href="/seo.css?v=4">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2004047562046625" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LV48S62J2P"></script>
@@ -40,7 +40,7 @@ const html=`<!DOCTYPE html>
 ${GTM_HEAD}
 </head><body>
 ${GTM_BODY}
-<header class="bar"><a class="brand" href="/"><img src="/logo-small.jpg" alt="Tech Kadak" width="44" height="44">TECH&nbsp;<span>KADAK</span></a><nav><a href="/">Home</a><a href="/apps.html">Saare Apps</a><a href="/compare/">Compare</a><a href="/ai-tools.html">AI Tools</a><a href="/blog/">Blog</a><a href="/categories.html">Categories</a><a href="/rohit-saini.html">Rohit Saini</a></nav></header>
+<header class="bar"><a class="brand" href="/"><img src="/logo-small.jpg" alt="Tech Kadak" width="44" height="44"><span class="brand-text"><span>TECH&nbsp;<span>KADAK</span></span><span class="founder-line">👑 Founder: <b>Rohit Saini</b> · Roz free apps</span></span></a><nav><a href="/">Home</a><a href="/apps.html">Saare Apps</a><a href="/compare/">Compare</a><a href="/ai-tools.html">AI Tools</a><a href="/blog/">Blog</a><a href="/categories.html">Categories</a><a href="/rohit-saini.html">Rohit Saini</a></nav></header>
 <main class="wrap">
 <p><a href="/">Home</a> › AI Tools</p>
 <h1>🤖 Free AI Tools</h1>
@@ -48,7 +48,7 @@ ${GTM_BODY}
 ${cats.map(c=>`<h2>${esc(c)}</h2><div class="grid">${tools.filter(t=>t.cat===c).map(card).join('')}</div>`).join('')}
 </main>
 <footer class="wrap foot"><p>© Tech Kadak · <a href="/rohit-saini.html">Rohit Saini, Founder</a> · Roz free AI tools aur open-source Android apps, official links aur Hinglish guides.</p><p><a href="/apps.html">Saare Free Apps</a> · <a href="/ai-tools.html">AI Tools</a> · <a href="/blog/">Blog &amp; Guides</a> · <a href="/categories.html">Categories</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p></footer>
-<nav class="dock" aria-label="Main"><a href="/"><i>🏠</i>Home</a><a href="/apps.html"><i>📱</i>Apps</a><a href="/ai-tools.html" class="on"><i>🤖</i>AI Tools</a><a href="/categories.html"><i>🗂️</i>Categories</a><a href="/rohit-saini.html"><i>👑</i>Profile</a></nav>
+<nav class="dock" aria-label="Main"><a href="/"><i>🏠</i>Home</a><a href="/apps.html"><i>▦</i>Apps</a><a href="/categories/gaming.html"><i>🎮</i>Games</a><a href="/#/wishlist"><i>🤍</i>Favorites</a><a href="/#/downloads"><i>⬇️</i>Downloads</a></nav>
 </body></html>
 `;
 fs.writeFileSync(path.join(ROOT,'ai-tools.html'),html);
