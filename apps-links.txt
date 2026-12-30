@@ -9,6 +9,3 @@
 # https://github.com/owner/repo
 # https://f-droid.org/packages/com.example.app
 # https://play.google.com/store/apps/details?id=com.example.app
-https://github.com/Joker-x-dev/DeftHand
-https://github.com/lhjyxy/GitApps
-https://github.com/cameleonnbss/dolphy-enhanced
