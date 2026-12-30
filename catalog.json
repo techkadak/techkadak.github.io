@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T12:05:54.850Z",
+  "generatedAt": "2026-12-30T19:00:13.960Z",
   "source": "https://techkadak.co.in/data.js",
   "totalApps": 399,
   "latestPost": {
@@ -72,24 +72,24 @@
   "trendingTop3": [
     {
       "rank": 1,
-      "slug": "saber",
-      "name": "Saber",
+      "slug": "daily-you",
+      "name": "Daily You",
       "date": "2026-12-28"
     },
     {
       "rank": 2,
-      "slug": "openmiuihome",
-      "name": "OpenMiuiHome",
-      "date": "2026-12-29"
+      "slug": "ente",
+      "name": "Ente",
+      "date": "2026-12-30"
     },
     {
       "rank": 3,
-      "slug": "klipino",
-      "name": "Klipino",
-      "date": "2026-12-29"
+      "slug": "rustdesk",
+      "name": "RustDesk",
+      "date": "2026-12-28"
     }
   ],
-  "trendingDate": "2026-12-30",
+  "trendingDate": "2026-12-31",
   "apps": [
     {
       "slug": "windroid",
