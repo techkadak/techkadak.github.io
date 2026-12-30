@@ -199,11 +199,34 @@ function readFeaturedFile() {
 }
 const { featured, headline } = readFeaturedFile();
 
+/* ---- reels.json: KadakStore "Aaj ki Reel" section ka data ----
+   Roz nayi reel post ho to reels.json mein sabse upar entry jodo
+   (title, date, url, cover, apps slugs) — app bina update ke
+   nayi reel dikha dega. File na ho/galat ho to reels: [] */
+function readReelsFile() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'reels.json'), 'utf8'));
+    const list = Array.isArray(raw) ? raw : raw.reels;
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter(r => r && r.url && Array.isArray(r.apps) && r.apps.length)
+      .map(r => ({
+        title: String(r.title || ''),
+        date: String(r.date || ''),
+        url: String(r.url),
+        cover: String(r.cover || ''),
+        apps: r.apps.map(String),
+      }));
+  } catch (_) { return []; }
+}
+const reels = readReelsFile();
+
 const catalog = {
   generatedAt: new Date().toISOString(),
   source: 'https://techkadak.co.in/data.js',
   totalApps: catalogApps.length,
   latestPost,
+  reels,
   featured,
   headline,
   trendingTop3,

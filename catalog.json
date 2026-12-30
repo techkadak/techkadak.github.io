@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T06:49:22.604Z",
+  "generatedAt": "2026-12-30T07:56:05.189Z",
   "source": "https://techkadak.co.in/data.js",
   "totalApps": 394,
   "latestPost": {
@@ -20,6 +20,53 @@
       "reprise"
     ]
   },
+  "reels": [
+    {
+      "title": "Phone mein DOOSRA phone?! 10 FREE open-source apps",
+      "date": "2026-12-30",
+      "url": "https://www.instagram.com/reel/DhkCb94PzEy/",
+      "cover": "",
+      "apps": [
+        "chromium",
+        "oneos",
+        "taku-os",
+        "stradaos",
+        "hacbox",
+        "tvbee-sender",
+        "modavd",
+        "nook",
+        "navi",
+        "reprise"
+      ]
+    },
+    {
+      "title": "WhatsApp message SAB padh lete hain?! 6 FREE apps",
+      "date": "2026-12-30",
+      "url": "https://www.instagram.com/reel/DhjttnkPP-M/",
+      "cover": "",
+      "apps": [
+        "kyuubimask",
+        "imgedt",
+        "mpx-player",
+        "koler",
+        "album-jigsaw-puzzle",
+        "cassettecat"
+      ]
+    },
+    {
+      "title": "5 FREE open-source apps jo phone badal denge",
+      "date": "2026-12-29",
+      "url": "https://www.instagram.com/reel/DhhWwsSuyGa/",
+      "cover": "",
+      "apps": [
+        "droidmony",
+        "getter",
+        "openmanager",
+        "openmiuihome",
+        "musedive"
+      ]
+    }
+  ],
   "featured": null,
   "headline": null,
   "trendingTop3": [
