@@ -1,19 +1,23 @@
 {
-  "generatedAt": "2026-12-30T03:45:52.846Z",
+  "generatedAt": "2026-12-30T06:49:22.604Z",
   "source": "https://techkadak.co.in/data.js",
-  "totalApps": 388,
+  "totalApps": 394,
   "latestPost": {
-    "title": "6 OPEN-SOURCE ANDROID APPS — NAYI REEL KE APPS",
+    "title": "10 OPEN-SOURCE ANDROID APPS — NAYI REEL KE APPS",
     "type": "reel",
     "date": "2026-12-30",
-    "url": "https://www.instagram.com/reel/DhjttnkPP-M/",
+    "url": "https://www.instagram.com/reel/DhkCb94PzEy/",
     "apps": [
-      "kyuubimask",
-      "imgedt",
-      "mpx-player",
-      "koler",
-      "album-jigsaw-puzzle",
-      "cassettecat"
+      "chromium",
+      "oneos",
+      "taku-os",
+      "stradaos",
+      "hacbox",
+      "tvbee-sender",
+      "modavd",
+      "nook",
+      "navi",
+      "reprise"
     ]
   },
   "featured": null,
@@ -21,25 +25,157 @@
   "trendingTop3": [
     {
       "rank": 1,
-      "slug": "bbm-tube",
-      "name": "BBM-Tube",
-      "date": "2026-12-27"
+      "slug": "videomator",
+      "name": "Videomator",
+      "date": "2026-12-28"
     },
     {
       "rank": 2,
-      "slug": "bangumi",
-      "name": "Bangumi",
+      "slug": "rethink-app",
+      "name": "Rethink App",
       "date": "2026-12-28"
     },
     {
       "rank": 3,
-      "slug": "saber",
-      "name": "Saber",
+      "slug": "antpod",
+      "name": "AntPod",
       "date": "2026-12-28"
     }
   ],
   "trendingDate": "2026-12-30",
   "apps": [
+    {
+      "slug": "oneos",
+      "name": "OneOS",
+      "category": "Root",
+      "tag": "Rooted Samsung mein One UI ke saath doosra Android, bina flashing",
+      "description": "OneOS ek free open-source experiment hai jo rooted Samsung Galaxy mein One UI ke saath-saath doosra Android system chalata hai — bina kuch flash kiye. One UI installed rehta hai, doosra system phone ke folder mein rehta hai, aur OneOS app se dono ke beech switch kar sakte ho. Wapas aane ke liye 'Back to One UI' ya Volume Up + Volume Down 3 second dabao.",
+      "link": "https://github.com/fahadalijaved/OneOS",
+      "iconUrl": "https://raw.githubusercontent.com/fahadalijaved/OneOS/main/docs/images/redesign/oneos-icon.png",
+      "limit": "Sirf rooted Samsung Galaxy ke liye hai (KernelSU par tested), har model supported nahi — pehle repo ki device list check karo. Ye experimental hai: data kharab ho sakta hai, isliye pehle pura backup lo aur screen lock hatao. Apne main/banking phone par try mat karo.",
+      "emoji": "📱",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se OneOS ka official GitHub page kholo aur pehle device list mein apna Samsung model confirm karo.",
+        "Phone rooted hona chahiye (KernelSU tested hai). Pehle accounts, photos aur data ka pura backup lo, phir screen lock (PIN/pattern/fingerprint) hatao.",
+        "Apne phone series ke hisaab se sahi OneOS APK latest release se download karke install karo aur root manager mein allow karo.",
+        "App mein Systems kholo, apne phone ke liye bana system Wi-Fi par download karo (3.3–5.9 GB tak ho sakta hai), phir Set up karo — phone plug-in rakho.",
+        "Switch dabakar doosre system mein jao. Wapas aane ke liye 'Back to One UI' dabao ya Volume Up + Volume Down 3 second dabaye rakho."
+      ],
+      "source": "github",
+      "repo": "fahadalijaved/OneOS"
+    },
+    {
+      "slug": "taku-os",
+      "name": "Taku OS",
+      "category": "AI",
+      "tag": "AI agents ke liye bana Android system",
+      "description": "Taku OS ek free open-source Android system hai jo AI agents ke liye bana hai — AI sirf ek app ke andar nahi, pure system ke andar kaam karta hai. Agent alag-alag apps mein kaam kar sakta hai, maangne par naye apps bana sakta hai aur background mein kaam sambhal sakta hai, woh bhi permission ki hadd ke andar. Ye Android 17 par bana hai aur aam Android apps bhi chalata hai.",
+      "link": "https://github.com/Taku-OS/taku-os",
+      "iconUrl": "https://raw.githubusercontent.com/Taku-OS/taku-os/main/system/assistant/res/mipmap-xxxhdpi/ic_launcher.png",
+      "limit": "Aam user ke liye nahi hai — ye research preview / experiment hai. Asli phone par abhi sirf Pixel 9 (unlocked bootloader) verified hai, ya phir emulator par try karo. AI chalane ke liye apni model API key ya ChatGPT subscription jodna padega. Apne main/banking phone par install mat karo.",
+      "emoji": "🤖",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Taku OS ka official GitHub page kholo aur pehle supported device/emulator wala hissa dhyaan se padho.",
+        "Sabse safe tareeka emulator hai (Apple Silicon Mac, ARM64 Linux, ya Windows x86_64 preview) — latest release se image download karo.",
+        "Pixel 9 hai to official quickstart guide follow karo: pehle backup, bootloader unlock, phir flashing. Bootloader dobara lock kabhi mat karna.",
+        "System boot hone ke baad apni model API key ya ChatGPT subscription jodo, tabhi on-device agent chalega.",
+        "Pehle chhote kaam dekar test karo — ye early development hai, kuch cheezein toot sakti hain."
+      ],
+      "source": "github",
+      "repo": "Taku-OS/taku-os"
+    },
+    {
+      "slug": "stradaos",
+      "name": "StradaOS",
+      "category": "Launcher",
+      "tag": "Car ki purani Android screen ko fresh home screen do",
+      "description": "StradaOS car ki Android screen ke liye ek free, bina ads wala open-source launcher hai — purani screen ko nayi jaan mil jaati hai. Offline map aur navigation (OpenStreetMap), bade music controls, speedometer, weather aur apne hisaab ke shortcuts milte hain. Ye aam app ki tarah install hota hai, system ko chhuta nahi — pasand na aaye to hata do, sab pehle jaisa ho jayega.",
+      "link": "https://github.com/lordnordic-debug/StradaOS",
+      "iconUrl": "https://raw.githubusercontent.com/lordnordic-debug/StradaOS/main/fastlane/metadata/android/en-US/images/icon.png",
+      "limit": "Har car model par pakka chalega, ye guarantee nahi — screen asli Android honi chahiye (Android 4.1+), sirf MP5 wali screen nahi chalegi. Kuch extra themes paid hain, lekin basic features free hain. Dhyaan rahe: official source sirf GitHub repo, Google Play aur stradaos.org hain — stradaos.com inka nahi hai.",
+      "emoji": "🚗",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se StradaOS ka official GitHub page kholo aur latest release se StradaOS APK download karo.",
+        "APK ko car ki screen mein copy karo (USB se laaye ho to pehle internal memory mein daalo), phir Settings → Security → Unknown sources on karke install karo.",
+        "Home button dabao aur StradaOS → Always chuno. Setup wizard baaki cheezein samjha dega.",
+        "Offline navigation ke liye apne desh ka map app ke andar se free download kar lo.",
+        "Driving ke time screen se experiment bilkul mat karo — setup hamesha parked car mein karo."
+      ],
+      "source": "github",
+      "repo": "lordnordic-debug/StradaOS"
+    },
+    {
+      "slug": "hacbox",
+      "name": "HacBox",
+      "category": "Network",
+      "tag": "sing-box proxy/VPN client — Android, Windows aur Linux",
+      "description": "HacBox ek free open-source proxy client hai jo sing-box core par chalta hai aur Android, Windows aur Linux teeno par milta hai. VLESS, VMess, Shadowsocks, Trojan, Hysteria2, WireGuard jaise kai protocols support karta hai, subscription import aur per-app proxy bhi hai. Android par ye VPN (TUN) mode mein chalta hai, matlab chune hue apps ka traffic tumhare proxy se jayega.",
+      "link": "https://github.com/hacrubin/HacBox",
+      "iconUrl": "https://raw.githubusercontent.com/hacrubin/HacBox/main/desktop/build/icons/512x512.png",
+      "limit": "Ye one-click free VPN nahi hai — apni config/subscription khud samajhkar lagani padegi, server bhi khud arrange karna hoga. Android 8.0+ chahiye. Bina samjhe kisi anjaan ki config mat lagao, tumhara traffic usi server se guzrega.",
+      "emoji": "🛡️",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se HacBox ka official GitHub page kholo aur Releases se apne platform ka package lo — Android ke liye arm64 APK.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "Apni subscription link ya config QR/scan se import karo — sirf apni ya bharosemand config hi lagao.",
+        "Node chuno, phir VPN (TUN) mode on karo aur Android ki VPN permission do.",
+        "Chaho to per-app proxy set karo taaki sirf chune hue apps hi proxy se jayein, baaki seedha chalein."
+      ],
+      "source": "github",
+      "repo": "hacrubin/HacBox"
+    },
+    {
+      "slug": "tvbee-sender",
+      "name": "TVBee Sender",
+      "category": "Tools",
+      "tag": "Sirf 1.4 MB — phone se Android TV par apps bhejo",
+      "description": "TVBee Sender (TVBee Assistant) Android TV ke liye sirf 1.4 MB ka halka open-source client hai — TV par apps install karna aasan bana deta hai. TV par 4-digit code daalo ya phone se 6-digit code ke through apps push karo, bina ads aur bina login ke. Purane Android TV boxes par bhi chalta hai, Android 4.4 se 15+ tak support hai.",
+      "link": "https://github.com/aitvbee/tvbee-sender",
+      "iconUrl": "https://send.tvbee.net/favicon.png",
+      "limit": "Phone aur TV dono ka same Wi-Fi par hona zaroori hai aasan setup ke liye. Pehli baar TV par install USB ya file manager se karna pad sakta hai, aur 'unknown sources' allow karna hoga. Samsung (Tizen) aur LG (webOS) TV par APK install nahi hota — ye sirf Android TV/box ke liye hai.",
+      "emoji": "🐝",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se TVBee Sender ka official GitHub page kholo aur TV wala APK download karo.",
+        "Pehli baar APK ko USB ya file manager se Android TV/box par install karo, 'unknown sources' allow karke.",
+        "Phone aur TV ko same Wi-Fi par rakho, phir TV par dikha 4-digit code ya 6-digit push code use karo.",
+        "Phone se jo app bhejna hai chuno — TV par download aur install ki progress dikhegi.",
+        "Install ke baad TV par app kholo aur check kar lo. Agli baar se code wala tareeka hi kaafi hai."
+      ],
+      "source": "github",
+      "repo": "aitvbee/tvbee-sender"
+    },
+    {
+      "slug": "modavd",
+      "name": "ModAVD",
+      "category": "Developer",
+      "tag": "PC par Android 17 emulator, open-source",
+      "description": "ModAVD ek free open-source Android emulator hai jo computer par Android 17 chalata hai — phone apps aur games badi screen par test/use kar sakte ho. Naye Android instances banao, multi-instance chalao, aur ARM64-only apps bhi iske translation layer se chal sakte hain. Ye Google ke open-source Android Emulator par bana hai.",
+      "link": "https://github.com/ModAVD/ModAVD",
+      "iconUrl": "https://raw.githubusercontent.com/ModAVD/ModAVD/main/assets/logo.png",
+      "limit": "Ye phone app nahi hai, computer ke liye hai — Windows 10/11 (x64) par proper release hai, macOS/Linux abhi experimental hain. Emulator heavy hota hai, achha PC aur khaali disk space chahiye. Har game/app smooth chalega, iski guarantee nahi.",
+      "emoji": "🖥️",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se ModAVD ka official GitHub page kholo aur Releases se apne computer ke hisaab ka package lo.",
+        "Windows par package download karke install/extract karo — pehle disk space check kar lo, emulator bada hota hai.",
+        "ModAVD manager kholo aur naya Android 17 instance banao.",
+        "Instance start karke apni app/game install karo aur test karo.",
+        "Kaam ho jaye to instance band kar do taaki PC ke resources free ho jayein."
+      ],
+      "source": "github",
+      "repo": "ModAVD/ModAVD"
+    },
     {
       "slug": "kyuubimask",
       "name": "KyuubiMask",
