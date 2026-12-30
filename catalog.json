@@ -1,18 +1,19 @@
 {
-  "generatedAt": "2026-12-30T02:34:46.148Z",
+  "generatedAt": "2026-12-30T03:45:52.846Z",
   "source": "https://techkadak.co.in/data.js",
-  "totalApps": 382,
+  "totalApps": 388,
   "latestPost": {
-    "title": "5 OPEN-SOURCE ANDROID APPS — PHONE KE ANDAR DOOSRA PHONE?!",
+    "title": "6 OPEN-SOURCE ANDROID APPS — NAYI REEL KE APPS",
     "type": "reel",
-    "date": "2026-12-29",
-    "url": "https://www.instagram.com/reel/DhhWwsSuyGa/",
+    "date": "2026-12-30",
+    "url": "https://www.instagram.com/reel/DhjttnkPP-M/",
     "apps": [
-      "droidmony",
-      "getter",
-      "openmanager",
-      "openmiuihome",
-      "musedive"
+      "kyuubimask",
+      "imgedt",
+      "mpx-player",
+      "koler",
+      "album-jigsaw-puzzle",
+      "cassettecat"
     ]
   },
   "featured": null,
@@ -20,25 +21,151 @@
   "trendingTop3": [
     {
       "rank": 1,
-      "slug": "unicanta",
-      "name": "Unicanta",
-      "date": "2026-12-26"
+      "slug": "bbm-tube",
+      "name": "BBM-Tube",
+      "date": "2026-12-27"
     },
     {
       "rank": 2,
-      "slug": "musedive",
-      "name": "MuseDive",
-      "date": "2026-12-29"
+      "slug": "bangumi",
+      "name": "Bangumi",
+      "date": "2026-12-28"
     },
     {
       "rank": 3,
-      "slug": "reprise",
-      "name": "Reprise",
-      "date": "2026-12-30"
+      "slug": "saber",
+      "name": "Saber",
+      "date": "2026-12-28"
     }
   ],
   "trendingDate": "2026-12-30",
   "apps": [
+    {
+      "slug": "kyuubimask",
+      "name": "KyuubiMask",
+      "category": "Privacy",
+      "tag": "Notification ka message chhupa do — sirf \"New notification\" dikhega",
+      "description": "KyuubiMask ek free open-source privacy app hai jo notification ka asal message chhupa deta hai — screen par sirf \"New notification\" dikhta hai, chahe WhatsApp ho ya Telegram. Koi paas khada ho to tumhara private message nahi padh sakta. Sabse khaas baat: is app ke paas internet permission hi nahi hai, to tumhara data phone se bahar ja hi nahi sakta. MIT licence, F-Droid par available hai, size sirf lagbhag 2.2 MB.",
+      "link": "https://f-droid.org/packages/com.rtneg.kyuubimask/",
+      "iconUrl": "https://f-droid.org/repo/com.rtneg.kyuubimask/en-US/icon.png",
+      "limit": "Android 8.0 ya upar chahiye. Notification access permission deni padegi — bina uske app kaam nahi karega. Asal message dekhne ke liye woh app kholna padega jiska notification aaya hai.",
+      "emoji": "🙈",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se KyuubiMask ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time \"unknown apps\" permission sirf is official link ke liye allow karo.",
+        "App kholo aur notification access permission allow karo — yahi is app ka kaam hai.",
+        "Ab koi bhi notification aaye, screen par sirf \"New notification\" dikhega, asal message nahi.",
+        "Message padhna ho to seedha woh app kholo jiska notification aaya tha."
+      ],
+      "source": "fdroid"
+    },
+    {
+      "slug": "imgedt",
+      "name": "ImgEdt",
+      "category": "Photo Editor",
+      "tag": "Photo editor + gallery — har edit undo, koi ad ya tracking nahi",
+      "description": "ImgEdt ek free open-source photo editor aur gallery hai jisme har edit undo ho sakta hai — galti ho jaye to peeche jaakar theek kar lo, asal photo kharab nahi hoti. Koi ad nahi, koi tracking nahi, aur internet permission bhi nahi hai, to tumhari photos phone se bahar jaati hi nahi. Size sirf lagbhag 397 KB hai. GPL-3.0 licence, F-Droid par available hai.",
+      "link": "https://f-droid.org/packages/com.imgedt.app/",
+      "iconUrl": "https://f-droid.org/repo/com.imgedt.app/en-US/icon.png",
+      "limit": "Android 5.0 ya upar chahiye. Ye naya beta app hai (version 0.5.0), isliye bade editors jitne filters aur features abhi nahi hain — halki-phulki editing ke liye best hai.",
+      "emoji": "🪄",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se ImgEdt ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time \"unknown apps\" permission sirf is official link ke liye allow karo.",
+        "App kholo, gallery se photo chuno aur edit shuru karo.",
+        "Koi edit pasand na aaye to undo karke peeche chale jao — asal photo safe rehti hai.",
+        "Edit ho jaye to photo save kar lo. Update ke liye isi F-Droid page par wapas aao."
+      ],
+      "source": "fdroid"
+    },
+    {
+      "slug": "mpx-player",
+      "name": "MPx Player",
+      "category": "Video",
+      "tag": "mpv wala media player — jo video doosre player nahi chala paate, ye chala dega",
+      "description": "MPx Player ek free open-source media player hai jo mashhoor mpv engine par bana hai. Jo video formats doosre player chala nahi paate ya atak-atak kar chalate hain, MPx Player unhe bhi chala deta hai — network par rakha video bhi play ho jata hai. Koi ad ya account nahi. GPL-3.0 licence, F-Droid par available hai.",
+      "link": "https://f-droid.org/packages/com.mpx.player/",
+      "iconUrl": "https://f-droid.org/repo/com.mpx.player/en-US/icon.png",
+      "limit": "Android 7.0 ya upar chahiye aur size bada hai — lagbhag 22 MB. App abhi tezi se ban raha hai, isliye kabhi-kabhi chhota bug aa sakta hai; update karte rehna.",
+      "emoji": "🎬",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se MPx Player ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time \"unknown apps\" permission sirf is official link ke liye allow karo.",
+        "App kholo aur phone mein rakha koi video chuno — jo format doosre player mein nahi chala, woh yahan try karo.",
+        "Network wala video chalana ho to uska link app mein daalo.",
+        "Update ke liye isi F-Droid page par wapas aakar naya version check karo."
+      ],
+      "source": "fdroid"
+    },
+    {
+      "slug": "koler",
+      "name": "Koler",
+      "category": "Communication",
+      "tag": "Swipe wala sundar phone dialer — upar swipe call, side swipe delete",
+      "description": "Koler ek free open-source phone dialer hai jo swipe gestures se chalta hai: number par upar swipe karo to call lag jati hai, side swipe karo to number delete ho jata hai. Design saaf-suthra aur sundar hai, koi ad ya faltu cheez nahi. GPL-3.0 licence, F-Droid par available hai, size lagbhag 3.5 MB.",
+      "link": "https://f-droid.org/packages/com.chooloo.www.koler/",
+      "iconUrl": "https://f-droid.org/repo/com.chooloo.www.koler/en-US/icon.png",
+      "limit": "Naye version ke liye Android 10 ya upar chahiye. Spam call pehchanne wala caller ID feature nahi hai, aur poora kaam karne ke liye ise default dialer banana padega.",
+      "emoji": "📞",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Koler ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time \"unknown apps\" permission sirf is official link ke liye allow karo.",
+        "App kholo aur use apna default dialer banao — bina iske call wala kaam poora nahi hoga.",
+        "Number likho, upar swipe karo — call lag jayegi. Galat number ho to side swipe se delete kar do.",
+        "Pasand na aaye to phone settings se purana dialer wapas default bana sakte ho."
+      ],
+      "source": "fdroid"
+    },
+    {
+      "slug": "album-jigsaw-puzzle",
+      "name": "Album Jigsaw Puzzle",
+      "category": "Games",
+      "tag": "Apni photo ko jigsaw puzzle bana do — 12 se 96 pieces tak",
+      "description": "Album Jigsaw Puzzle ek free open-source game hai jo tumhari apni photo ko jigsaw puzzle mein badal deta hai. Puzzle 12 pieces se lekar 96 pieces tak ka bana sakte ho — halka ya mushkil, jaisa mood ho. Progress save rehta hai, to adhoora puzzle baad mein poora kar sakte ho. Koi ad nahi, koi account nahi. AGPL-3.0 licence, F-Droid par available hai, size lagbhag 1.7 MB.",
+      "link": "https://f-droid.org/packages/dev.daniel.jigsaw/",
+      "iconUrl": "https://f-droid.org/repo/dev.daniel.jigsaw/en-US/icon.png",
+      "limit": "Android 8.0 ya upar chahiye. App English/German mein hai (Hindi nahi hai) aur sabse bada puzzle 96 pieces ka hi banta hai.",
+      "emoji": "🧩",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Album Jigsaw Puzzle ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time \"unknown apps\" permission sirf is official link ke liye allow karo.",
+        "App kholo aur apni gallery se koi photo chuno.",
+        "Pieces ki sankhya chuno — 12 se 96 ke beech, jitna mushkil chahiye utna.",
+        "Puzzle adhoora chhodna pade to fikar mat karo, progress save rehta hai — baad mein wahi se shuru karo."
+      ],
+      "source": "fdroid"
+    },
+    {
+      "slug": "cassettecat",
+      "name": "CassetteCat",
+      "category": "Music",
+      "tag": "Apne gaano wala music player — synced lyrics, equalizer, internet radio",
+      "description": "CassetteCat ek free open-source music player hai tumhare apne gaano ke liye: synced lyrics (gaane ke saath-saath shabd chalte hain), equalizer, internet radio aur Android Auto support — sab ek app mein. Koi ad nahi, koi account nahi. GPL-3.0 licence, F-Droid par available hai, size lagbhag 8 MB.",
+      "link": "https://f-droid.org/packages/in.caffeinelabs.cassettecat/",
+      "iconUrl": "https://f-droid.org/repo/in.caffeinelabs.cassettecat/en-US/icon.png",
+      "limit": "Android 8.0 ya upar chahiye. Sach ye hai: ye Spotify nahi hai — gaane tumhare apne phone mein ya tumhare apne server par hone chahiye, online gaane isme nahi milte.",
+      "emoji": "🎧",
+      "dateAdded": "2026-12-30",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se CassetteCat ka official F-Droid page kholo aur wahi se latest version download karo — kahin aur se mat lo.",
+        "Install karte time \"unknown apps\" permission sirf is official link ke liye allow karo.",
+        "App kholo — phone mein rakhe gaane apne aap library mein aa jayenge, koi sign-in nahi lagega.",
+        "Gaana chalao aur synced lyrics dekho; awaaz apne hisaab se equalizer se set karo.",
+        "Internet radio ya Android Auto use karna ho to woh option bhi app ke andar hi milega."
+      ],
+      "source": "fdroid"
+    },
     {
       "slug": "chromium",
       "name": "Chromium",
