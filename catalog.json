@@ -1,21 +1,34 @@
 {
-  "generatedAt": "2026-12-31T11:29:40.603Z",
+  "generatedAt": "2026-12-31T18:00:18.438Z",
   "source": "https://techkadak.co.in/data.js",
-  "totalApps": 408,
+  "totalApps": 413,
   "latestPost": {
-    "title": "5 OPEN-SOURCE ANDROID APPS — SAAL KA AAKHRI DIN, ADS ABHI BHI?!",
+    "title": "5 OPEN-SOURCE ANDROID APPS — 2027 MEIN PHONE BOLNE SE CHALEGA!",
     "type": "reel",
-    "date": "2026-12-31",
-    "url": "https://www.instagram.com/reel/DhnHq1QTm9D/",
+    "date": "2027-01-01",
+    "url": "https://www.instagram.com/reel/Dhn0MJ9TDLn/",
     "apps": [
-      "tvbee-store",
-      "asterwake",
-      "uac-sni-spoofer",
-      "mymusic",
-      "txtshr"
+      "tara",
+      "ir-blaster-remote",
+      "norm",
+      "pexiov",
+      "metrowin-keyboard"
     ]
   },
   "reels": [
+    {
+      "title": "2027 mein phone bolne se chalega! 5 FREE open-source apps",
+      "date": "2027-01-01",
+      "url": "https://www.instagram.com/reel/Dhn0MJ9TDLn/",
+      "cover": "",
+      "apps": [
+        "tara",
+        "ir-blaster-remote",
+        "norm",
+        "pexiov",
+        "metrowin-keyboard"
+      ]
+    },
     {
       "title": "Saal ka aakhri din, ads abhi bhi?! 5 FREE open-source apps",
       "date": "2026-12-31",
@@ -80,25 +93,129 @@
   "trendingTop3": [
     {
       "rank": 1,
-      "slug": "defthand",
-      "name": "DeftHand",
-      "date": "2026-12-28"
+      "slug": "sim-air",
+      "name": "SIM-Air",
+      "date": "2026-12-27"
     },
     {
       "rank": 2,
-      "slug": "kiwix",
-      "name": "Kiwix",
-      "date": "2026-12-29"
+      "slug": "alh-pro-mobile",
+      "name": "ALH Pro Mobile",
+      "date": "2026-12-25"
     },
     {
       "rank": 3,
-      "slug": "txtshr",
-      "name": "txtshr",
-      "date": "2026-12-31"
+      "slug": "bbm-tube",
+      "name": "BBM-Tube",
+      "date": "2026-12-27"
     }
   ],
   "trendingDate": "2026-12-31",
   "apps": [
+    {
+      "slug": "tara",
+      "name": "Tara",
+      "category": "AI",
+      "tag": "Bolo, aur AI assistant phone ke apps khud chala degi — na account, na subscription",
+      "description": "Tara ek free open-source AI voice assistant hai: tum bolo aur ye tumhare phone ke apps khud chala deti hai. Account nahi banana, subscription nahi hai. 2027 mein phone ko ungliyon se ghisne ki jagah bol ke chalane wala idea yahi hai. Apache-2.0 licence.",
+      "link": "https://github.com/akhileshchandaluri/Tara/releases",
+      "iconUrl": "https://raw.githubusercontent.com/akhileshchandaluri/Tara/main/docs/images/icon.png",
+      "limit": "Sach ye hai: app lagbhag 113 MB ki hai aur Android 9 ya usse upar chahiye. AI assistant ko phone chalane ke liye accessibility jaisi permissions deni padti hain — sirf official link se lo aur permission samajh ke do.",
+      "emoji": "🎙️",
+      "dateAdded": "2027-01-01",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Tara ka official GitHub releases page kholo aur latest APK download karo — kahin aur se mat lo.",
+        "Install karte time 'unknown apps' permission sirf is official link ke liye allow karo.",
+        "App kholo aur jo permissions maange, padh ke allow karo — bina inke ye apps nahi chala payegi.",
+        "Bol ke ek chhota kaam de ke test karo, jaise koi app kholna."
+      ],
+      "source": "github",
+      "repo": "akhileshchandaluri/Tara"
+    },
+    {
+      "slug": "ir-blaster-remote",
+      "name": "IR Blaster Remote",
+      "category": "Tools",
+      "tag": "Phone hi remote ban jayega — light, TV, AC sab bed se chalega",
+      "description": "IR Blaster Remote ek free open-source app hai jo tumhare phone ko universal remote bana deta hai: light, TV, AC sab phone se chalega, bed se uthna nahi padega. Apna custom remote bana sakte ho aur .ir files import bhi hoti hain. F-Droid par available hai.",
+      "link": "https://f-droid.org/packages/org.nslabs.ir_blaster/",
+      "iconUrl": "https://f-droid.org/repo/org.nslabs.ir_blaster/en-US/icon.png",
+      "limit": "Sach ye hai: phone mein IR blaster hardware hona hi chahiye — har phone mein nahi hota. Aur light bhi remote wali (IR) honi chahiye, aam bulb nahi chalega.",
+      "emoji": "📡",
+      "dateAdded": "2027-01-01",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se F-Droid par IR Blaster Remote ka official page kholo aur app install karo.",
+        "App kholo — agar phone mein IR blaster nahi hai to app khud bata dega.",
+        "Apni light/TV/AC ka remote chuno ya custom remote banao, .ir file import bhi kar sakte ho.",
+        "Device ki taraf phone point karke button test karo."
+      ],
+      "source": "fdroid"
+    },
+    {
+      "slug": "norm",
+      "name": "Norm",
+      "category": "Productivity",
+      "tag": "Resolution tootega nahi — habit tracker streak aur widget se roz yaad dilayega",
+      "description": "Norm ek free open-source habit tracker hai jo New Year resolution ko roz ki aadat banane mein madad karta hai: streak ginna, home screen widget se yaad dilana, sab kuch offline. Na ads, na account. GPL-3.0 licence.",
+      "link": "https://github.com/tusharonly/norm/releases",
+      "iconUrl": "https://raw.githubusercontent.com/tusharonly/norm/main/public/icon.png",
+      "limit": "Sach ye hai: ye sirf yaad dilayega aur streak dikhayega — aadat tumhe khud nibhani padegi. Data phone mein hi rehta hai, to phone badlo to backup ka dhyaan rakho.",
+      "emoji": "✅",
+      "dateAdded": "2027-01-01",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Norm ka official GitHub releases page kholo aur latest APK download karo.",
+        "Install karke app kholo — account banane ki zaroorat nahi hai.",
+        "Apni pehli aadat banao, jaise roz padhai ya exercise, aur din chuno.",
+        "Home screen par widget lagao taaki streak roz dikhe aur chain na toote."
+      ],
+      "source": "github",
+      "repo": "tusharonly/norm"
+    },
+    {
+      "slug": "pexiov",
+      "name": "Pexiov",
+      "category": "Art",
+      "tag": "Anime art aur manga ke liye liquid-glass premium app",
+      "description": "Pexiov anime art aur manga pasand karne walon ke liye ek free open-source app hai, liquid-glass design ke saath jo dekhne mein ekdam premium lagta hai. Pixiv ki art browse karne ke liye banaya gaya unofficial client hai. AGPL-3.0 licence.",
+      "link": "https://github.com/Rinrroy/Pexiov/releases",
+      "iconUrl": "https://raw.githubusercontent.com/Rinrroy/Pexiov/main/app/src/main/res/drawable-nodpi/app_icon.png",
+      "limit": "Sach ye hai: Android 13 ya usse upar chahiye. Ye unofficial client hai — kuch features ke liye Pixiv login lagega, aur service badle to app kabhi ruk bhi sakta hai.",
+      "emoji": "🎨",
+      "dateAdded": "2027-01-01",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se Pexiov ka official GitHub releases page kholo aur latest APK download karo.",
+        "Install karo — phone Android 13 ya upar hona chahiye.",
+        "App kholo aur anime art/manga browse karo.",
+        "Bookmark jaise features ke liye apne Pixiv account se login karo."
+      ],
+      "source": "github",
+      "repo": "Rinrroy/Pexiov"
+    },
+    {
+      "slug": "metrowin-keyboard",
+      "name": "MetroWin Keyboard",
+      "category": "Keyboard",
+      "tag": "Windows Phone wala keyboard wapas — swipe typing, translation, GIF, sab kuch",
+      "description": "MetroWin Keyboard purane Windows Phone wale keyboard ko Android par wapas lata hai: swipe typing, translation, GIF aur clipboard ke saath. Jo type karte ho woh phone mein hi rehta hai, tracking nahi hai. GPL-3.0 licence.",
+      "link": "https://github.com/developerkenshi-coder/MetroWin-Keyboard/releases",
+      "iconUrl": "https://raw.githubusercontent.com/developerkenshi-coder/MetroWin-Keyboard/main/app/src/main/res/drawable-nodpi/proj_launcher_icon.png",
+      "limit": "Sach ye hai: keyboard badalna matlab har typing is app se guzregi — sirf official link se lo. Naya keyboard hai, to kuch phones par chhoti gadbad aa sakti hai; purana keyboard hamesha wapas chuna ja sakta hai.",
+      "emoji": "⌨️",
+      "dateAdded": "2027-01-01",
+      "trending": true,
+      "guide": [
+        "Upar wale Download button se MetroWin Keyboard ka official GitHub releases page kholo aur latest APK download karo.",
+        "Install karke phone ki Settings mein keyboard enable karo.",
+        "Default keyboard MetroWin chuno.",
+        "Swipe typing, translation aur GIF try karo — pasand na aaye to Settings se purana keyboard wapas chun lo."
+      ],
+      "source": "github",
+      "repo": "developerkenshi-coder/MetroWin-Keyboard"
+    },
     {
       "slug": "tvbee-store",
       "name": "TVBee Store",
