@@ -47,7 +47,7 @@ for(const [sa,sb,topic,va,vb,salah] of PAIRS){
   [`${b.name} ki sabse badi limit kya hai?`,b.limit||`${b.name} ki koi khaas limit catalog mein note nahi hai.`]];
  const ld={"@context":"https://schema.org","@graph":[
   {"@type":"Article","headline":title,"description":desc,"url":url,"inLanguage":"hi",
-   "author":{"@type":"Person","name":"Rohit Saini","url":BASE+"/rohit-saini.html"},
+   "author":{"@type":"Person","@id":BASE+"/#rohit-saini","name":"Rohit Saini","url":BASE+"/rohit-saini.html"},
    "publisher":{"@type":"Organization","name":"Tech Kadak","url":BASE+"/","logo":BASE+"/logo.jpg"}},
   {"@type":"FAQPage","mainEntity":faq.map(f=>({"@type":"Question","name":f[0],"acceptedAnswer":{"@type":"Answer","text":f[1]}}))},
   {"@type":"BreadcrumbList","itemListElement":[

@@ -98,7 +98,7 @@ fs.mkdirSync(path.join(ROOT,'blog'),{recursive:true});
 for(const p of posts){
  const ld={"@context":"https://schema.org","@graph":[
   {"@type":"Article","headline":p.h1,"description":p.desc,"datePublished":DATE,"dateModified":DATE,
-   "author":{"@type":"Person","name":"Rohit Saini","url":BASE+"/rohit-saini.html"},
+   "author":{"@type":"Person","@id":BASE+"/#rohit-saini","name":"Rohit Saini","url":BASE+"/rohit-saini.html"},
    "publisher":{"@type":"Organization","name":"Tech Kadak","url":BASE+"/"},
    "mainEntityOfPage":`${BASE}/blog/${p.slug}.html`},
   bc([['Home','/'],['Blog','/blog/'],[p.h1]])]};

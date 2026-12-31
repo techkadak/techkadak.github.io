@@ -45,7 +45,7 @@ for(const a of apps){
   {"@type":"SoftwareApplication","name":a.name,"description":a.desc,"applicationCategory":a.cat,"operatingSystem":"Android","url":url,
    ...(a.icon?{"image":a.icon}:{}),...(a.link?{"downloadUrl":a.link}:{}),
    "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
-   "author":{"@type":"Person","name":"Rohit Saini","url":BASE+"/rohit-saini.html"},
+   "author":{"@type":"Person","@id":BASE+"/#rohit-saini","name":"Rohit Saini","url":BASE+"/rohit-saini.html"},
    "publisher":{"@type":"Organization","name":"Tech Kadak","url":BASE+"/"}},
   bcLd([['Home','/'],['Apps','/apps.html'],[a.cat,`/categories/${catSlug(a.cat)}.html`],[a.name]])]};
  const faq=[
@@ -116,7 +116,7 @@ for(const c of cats){
 const today=new Date().toISOString().slice(0,10);
 const urls=[
  [`${BASE}/`,today,'1.0'],[`${BASE}/apps.html`,today,'0.9'],[`${BASE}/ai-tools.html`,today,'0.9'],[`${BASE}/categories.html`,today,'0.8'],
- [`${BASE}/rohit-saini.html`,today,'0.8'],[`${BASE}/about.html`,today,'0.6'],[`${BASE}/privacy.html`,today,'0.3'],
+ [`${BASE}/rohit-saini.html`,today,'0.9'],[`${BASE}/about.html`,today,'0.6'],[`${BASE}/privacy.html`,today,'0.3'],
  [`${BASE}/terms.html`,today,'0.3'],[`${BASE}/contact.html`,today,'0.4'],
  [`${BASE}/blog/`,today,'0.8'],[`${BASE}/compare/`,today,'0.8'],
  ...(fs.existsSync(path.join(ROOT,'compare'))?fs.readdirSync(path.join(ROOT,'compare')).filter(f=>f.endsWith('.html')&&f!=='index.html').sort().map(f=>[`${BASE}/compare/${f}`,today,'0.8']):[]),
