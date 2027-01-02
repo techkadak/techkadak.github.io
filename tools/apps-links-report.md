@@ -1,5 +1,2 @@
-# Link Queue Report — 2026-12-30
+# Link Queue Report — 2027-01-02
 
-- SKIP (pehle se catalog mein hai): https://github.com/Joker-x-dev/DeftHand
-- SKIP (pehle se catalog mein hai): https://github.com/lhjyxy/GitApps
-- SKIP (pehle se catalog mein hai): https://github.com/cameleonnbss/dolphy-enhanced
