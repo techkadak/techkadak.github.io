@@ -30,8 +30,8 @@ function guard() {
     [ads.includes('pub-2004047562046625'), 'ads.txt kharab hai'],
     [fs.existsSync(path.join(ROOT,'logo.jpg'))&&fs.existsSync(path.join(ROOT,'banner.jpg')), 'logo.jpg/banner.jpg gayab hai — broken image aa jayega'],
     [idx.includes('logo.jpg')&&idx.includes('banner.jpg'), 'index.html mein logo.jpg/banner.jpg reference gayab hai'],
-    [fs.existsSync(path.join(ROOT,'logo-small.jpg'))&&fs.existsSync(path.join(ROOT,'banner-small.jpg'))&&fs.existsSync(path.join(ROOT,'banner-mobile.jpg')), 'optimized logo-small/banner-small/banner-mobile gayab hai — srcset broken image dega'],
-    [idx.includes('logo-small.jpg')&&idx.includes('banner-mobile.jpg 800w')&&idx.includes('banner-small.jpg 1200w')&&idx.includes('banner.jpg 1983w'), 'index.html mein optimized srcset gayab hai'],
+    [fs.existsSync(path.join(ROOT,'logo-small.jpg'))&&fs.existsSync(path.join(ROOT,'hero-banner.svg'))&&fs.existsSync(path.join(ROOT,'hero-banner-mobile.svg')), 'logo-small/hero-banner/hero-banner-mobile gayab hai — hero broken image dega'],
+    [idx.includes('logo-small.jpg')&&idx.includes('hero-banner.svg')&&idx.includes('hero-banner-mobile.svg'), 'index.html mein hero banner (hero-banner.svg/hero-banner-mobile.svg) reference gayab hai'],
     [fs.readFileSync(path.join(ROOT,'store.css'),'utf8').includes('tkShine'), 'store.css se logo/banner premium animation (tkShine) gayab hai'],
     [fs.readFileSync(path.join(ROOT,'seo.css'),'utf8').includes('tkRing'), 'seo.css se logo ring animation (tkRing) gayab hai'],
   ];
